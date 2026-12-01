@@ -1,0 +1,173 @@
+{
+  "version": 8,
+  "name": "Annual coal capacity (million tonnes a year)",
+  "metadata": {
+    "description": "How large each mine or mine project is, by its stated annual production capacity in Mtpa."
+  },
+  "sources": {
+    "mines": {
+      "type": "vector",
+      "url": "pmtiles://../coal-mines.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "mines-nocapacity",
+      "type": "circle",
+      "source": "mines",
+      "source-layer": "coal-mines",
+      "paint": {
+        "circle-color": "#c9c2b6",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.84,
+          3,
+          1.4,
+          6,
+          2.2,
+          10,
+          4.5,
+          14,
+          6.75
+        ],
+        "circle-opacity": 0.35,
+        "circle-stroke-color": "#2a1c10",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.2,
+          8,
+          0.5,
+          14,
+          0.9
+        ],
+        "circle-stroke-opacity": 0.55
+      },
+      "filter": [
+        "!=",
+        [
+          "typeof",
+          [
+            "get",
+            "capacity_mtpa"
+          ]
+        ],
+        "number"
+      ]
+    },
+    {
+      "id": "mines-capacity",
+      "type": "circle",
+      "source": "mines",
+      "source-layer": "coal-mines",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "capacity_mtpa"
+          ],
+          "#ffffd4",
+          1,
+          "#fed98e",
+          3,
+          "#fe9929",
+          10,
+          "#d95f0e",
+          20,
+          "#993404"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.2,
+          3,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "get",
+              "capacity_mtpa"
+            ],
+            0,
+            1.5,
+            20,
+            4.0
+          ],
+          10,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "get",
+              "capacity_mtpa"
+            ],
+            0,
+            4,
+            20,
+            13
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": "#2a1c10",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.2,
+          8,
+          0.5,
+          14,
+          0.9
+        ],
+        "circle-stroke-opacity": 0.55
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "capacity_mtpa"
+        ]
+      },
+      "filter": [
+        "==",
+        [
+          "typeof",
+          [
+            "get",
+            "capacity_mtpa"
+          ]
+        ],
+        "number"
+      ]
+    }
+  ]
+}

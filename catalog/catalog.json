@@ -1,0 +1,97 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "global-energy-monitor",
+  "title": "Global Energy Monitor trackers",
+  "description": "Asset-level data on the world's energy infrastructure from [Global Energy Monitor](https://globalenergymonitor.org/) (GEM), mirrored as cloud-native GeoParquet and PMTiles with map styles. Each collection is one GEM tracker release: power plants of every fuel, coal mines with mapped mine boundaries, gas pipelines and LNG terminals, each with status, capacity, owner and GEM's own IDs for joining across trackers. GEM researches every record from government, company and media sources and releases the data under CC BY 4.0. This is a mirror; GEM's tracker pages are the authoritative source and the place to download the original workbooks. Read the [agent guide](AGENTS.md) before you query.",
+  "updated": "2026-12-01T13:33:22Z",
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor/catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "root",
+      "href": "./catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://globalenergymonitor.org/download-data",
+      "type": "text/html",
+      "title": "Global Energy Monitor download page (upstream source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor/catalog.json",
+      "type": "text/html",
+      "title": "Global Energy Monitor trackers in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-energy-monitor",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "child",
+      "href": "./power-plants/collection.json",
+      "type": "application/json",
+      "title": "Global Integrated Power Tracker, September 2026: power plant units and phases worldwide"
+    },
+    {
+      "rel": "child",
+      "href": "./coal-mines/collection.json",
+      "type": "application/json",
+      "title": "Global Coal Mine Tracker: coal mines and mine boundaries (August 2026)"
+    },
+    {
+      "rel": "child",
+      "href": "./gas-pipelines/collection.json",
+      "type": "application/json",
+      "title": "Global Gas Infrastructure Tracker: gas pipelines (November 2025)"
+    },
+    {
+      "rel": "child",
+      "href": "./lng-terminals/collection.json",
+      "type": "application/json",
+      "title": "LNG terminals (units): Global Gas Infrastructure Tracker, October 2026"
+    }
+  ]
+}

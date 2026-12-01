@@ -1,0 +1,194 @@
+{
+  "version": 8,
+  "name": "LNG terminals by FID status",
+  "metadata": {
+    "portolan:collection": "lng-terminals"
+  },
+  "sources": {
+    "lng-terminals": {
+      "type": "vector",
+      "url": "pmtiles://../lng-terminals.pmtiles",
+      "attribution": "\u00a9 Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "fid",
+      "type": "circle",
+      "source": "lng-terminals",
+      "source-layer": "lng-terminals",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "fidstatus"
+          ],
+          "FID",
+          "#c2188a",
+          "Pre-FID",
+          "#00a5c4",
+          "#b8b3c4"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacityinmtpa"
+              ],
+              2
+            ],
+            0,
+            1.5,
+            5,
+            2.5,
+            20,
+            4
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacityinmtpa"
+              ],
+              2
+            ],
+            0,
+            3,
+            5,
+            5,
+            20,
+            9
+          ],
+          9,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacityinmtpa"
+              ],
+              2
+            ],
+            0,
+            5,
+            5,
+            9,
+            20,
+            16
+          ]
+        ],
+        "circle-opacity": 0.92,
+        "circle-stroke-color": "#2a0a3a",
+        "circle-stroke-width": 0.7,
+        "circle-stroke-opacity": 0.8
+      },
+      "layout": {
+        "circle-sort-key": [
+          "-",
+          0,
+          [
+            "coalesce",
+            [
+              "get",
+              "capacityinmtpa"
+            ],
+            2
+          ]
+        ]
+      },
+      "filter": [
+        "match",
+        [
+          "get",
+          "fidstatus"
+        ],
+        [
+          "FID",
+          "Pre-FID"
+        ],
+        true,
+        false
+      ]
+    },
+    {
+      "id": "context",
+      "type": "circle",
+      "source": "lng-terminals",
+      "source-layer": "lng-terminals",
+      "paint": {
+        "circle-color": "#b8b3c4",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          1.2,
+          5,
+          2.5,
+          9,
+          4
+        ],
+        "circle-opacity": 0.5,
+        "circle-stroke-color": "#2a0a3a",
+        "circle-stroke-width": 0,
+        "circle-stroke-opacity": 0
+      },
+      "layout": {
+        "circle-sort-key": [
+          "-",
+          0,
+          [
+            "coalesce",
+            [
+              "get",
+              "capacityinmtpa"
+            ],
+            2
+          ]
+        ]
+      },
+      "filter": [
+        "match",
+        [
+          "get",
+          "fidstatus"
+        ],
+        [
+          "FID",
+          "Pre-FID"
+        ],
+        false,
+        true
+      ]
+    }
+  ]
+}

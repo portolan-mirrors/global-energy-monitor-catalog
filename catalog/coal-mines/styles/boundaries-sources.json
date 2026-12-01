@@ -1,0 +1,200 @@
+{
+  "version": 8,
+  "name": "Mine boundaries and methane sources",
+  "metadata": {
+    "description": "Where GEM mapped mine boundaries and likely methane sources (drainage, ventilation and other) for a subset of mines."
+  },
+  "sources": {
+    "mines": {
+      "type": "vector",
+      "url": "pmtiles://../coal-mines.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "mines-context",
+      "type": "circle",
+      "source": "mines",
+      "source-layer": "coal-mines",
+      "paint": {
+        "circle-color": "#9a8c6a",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.72,
+          3,
+          1.2,
+          6,
+          1.8,
+          10,
+          3.0,
+          14,
+          4.5
+        ],
+        "circle-opacity": 0.45,
+        "circle-stroke-color": "#2a1c10",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.2,
+          8,
+          0.5,
+          14,
+          0.9
+        ],
+        "circle-stroke-opacity": 0.55
+      }
+    },
+    {
+      "id": "boundary-fill",
+      "type": "fill",
+      "source": "mines",
+      "source-layer": "coal-mine-boundaries",
+      "filter": [
+        "==",
+        [
+          "get",
+          "mine_feature_category"
+        ],
+        "mine boundary"
+      ],
+      "paint": {
+        "fill-color": "#c9a46a",
+        "fill-opacity": 0.3
+      }
+    },
+    {
+      "id": "boundary-line",
+      "type": "line",
+      "source": "mines",
+      "source-layer": "coal-mine-boundaries",
+      "filter": [
+        "==",
+        [
+          "get",
+          "mine_feature_category"
+        ],
+        "mine boundary"
+      ],
+      "paint": {
+        "line-color": "#6b3a1e",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          12,
+          1.6
+        ],
+        "line-opacity": 0.85
+      }
+    },
+    {
+      "id": "sources",
+      "type": "circle",
+      "source": "mines",
+      "source-layer": "coal-mine-boundaries",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "zoom"
+          ],
+          [
+            "match",
+            [
+              "get",
+              "mine_feature_category"
+            ],
+            "degasification system",
+            "#1b6b8f",
+            "ventilation system",
+            "#c2185b",
+            "other",
+            "#9a8c6a",
+            "#c9c2b6"
+          ],
+          13,
+          [
+            "match",
+            [
+              "get",
+              "mine_feature_category"
+            ],
+            "degasification system",
+            "#1b6b8f",
+            "ventilation system",
+            "#c2185b",
+            "other",
+            "#9a8c6a",
+            "#c9c2b6"
+          ]
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.32,
+          3,
+          2.2,
+          6,
+          3.4,
+          10,
+          6.5,
+          14,
+          9.75
+        ],
+        "circle-opacity": 0.9,
+        "circle-stroke-color": "#2a1c10",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.2,
+          8,
+          0.5,
+          14,
+          0.9
+        ],
+        "circle-stroke-opacity": 0.55
+      },
+      "filter": [
+        "!=",
+        [
+          "get",
+          "mine_feature_category"
+        ],
+        "mine boundary"
+      ],
+      "minzoom": 5
+    }
+  ]
+}

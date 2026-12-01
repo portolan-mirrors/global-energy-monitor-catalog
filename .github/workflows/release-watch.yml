@@ -1,0 +1,102 @@
+name: GEM release watch
+
+# GEM's downloads sit behind a registration form, so no job can fetch a new
+# workbook. This job reads each tracker page's "most recent release" sentence
+# (tools/check_releases.py) and keeps ONE open issue listing the collections
+# that are behind, with the download page for each. A maintainer then drops
+# the new file into sources/ and runs tools/refresh.py (see AGENTS.md).
+#
+# It also commits nothing, so it gives GitHub no repository activity: the
+# weekly drift check below keeps the schedule alive past the 60-day rule only
+# if something else commits. Watch for a disabled schedule.
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compare mirrored releases with GEM's tracker pages
+        id: check
+        run: |
+          set +e
+          python tools/check_releases.py --json > releases.json
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          python tools/check_releases.py || true
+
+      - name: Open, update or close the release issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATUS: ${{ steps.check.outputs.status }}
+        run: |
+          title="New GEM tracker release available"
+          existing=$(gh issue list --state open --search "in:title \"$title\"" --json number -q '.[0].number')
+          if [ "$STATUS" = "0" ]; then
+            if [ -n "$existing" ]; then gh issue close "$existing" -c "All mirrored collections match GEM's tracker pages again."; fi
+            exit 0
+          fi
+          python - <<'EOF' > body.md
+          import json
+          r = json.load(open("releases.json"))["results"]
+          print("tools/check_releases.py found collections behind GEM, or a page it could not read.\n")
+          print("| Collection | Mirrored | GEM page says | Download page |\n|---|---|---|---|")
+          for x in r:
+              if x.get("behind") or "error" in x:
+                  print(f"| `{x['id']}` | {x.get('mirrored','')} | {x.get('live', x.get('error'))} | {x.get('page','')} |")
+          print("\nTo refresh: download the new file from the page (GEM asks for a short registration),")
+          print("put it in `sources/`, run `python tools/refresh.py <id>`, upload data with")
+          print("`python tools/upload_data.py --confirm`, and open a PR. Merging publishes the metadata.")
+          EOF
+          if [ -n "$existing" ]; then gh issue edit "$existing" --body-file body.md
+          else gh issue create --title "$title" --body-file body.md --label refresh || gh issue create --title "$title" --body-file body.md
+          fi
+
+  drift:
+    # Published metadata must match the default branch (git-backed-catalog
+    # skill). Also reruns every documented query against the live bucket.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install duckdb
+      - name: Bucket matches main, and documented queries run live
+        id: drift
+        env:
+          GEM_QUERY_REMOTE: "1"
+        run: |
+          python tools/check_sync.py
+          python tests/test_queries.py
+      - name: Report a failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Published catalog drifted from main or a documented query failed"
+          existing=$(gh issue list --state open --search "in:title \"$title\"" --json number -q '.[0].number')
+          msg="Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          if [ -n "$existing" ]; then gh issue comment "$existing" -b "$msg"; else gh issue create --title "$title" -b "$msg"; fi

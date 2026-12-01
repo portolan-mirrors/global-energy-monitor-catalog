@@ -1,0 +1,28 @@
+# What publishes, and where.
+#
+# Everything under publish_dir is synced 1:1 to write_prefix. Data files are
+# never placed under publish_dir, so they cannot be published by accident.
+# Source Cooperative serves these objects: data.source.coop returns raw bytes,
+# source.coop renders the human-facing page.
+
+# Gateway view of the bucket: the organization is the bucket and the
+# repository is the first key segment. Local publishes use `source-coop login`
+# credentials through endpoint_url. CI with an approved IAM role writes to
+# s3://us-west-2.opendata.source.coop/portolan-mirrors/global-energy-monitor
+# with no endpoint_url instead.
+write_prefix: s3://portolan-mirrors/global-energy-monitor
+
+public_base: https://data.source.coop/portolan-mirrors/global-energy-monitor
+
+region: us-west-2
+
+endpoint_url: https://data.source.coop
+
+profile: source-coop-svc
+
+publish_dir: catalog
+
+# Built GeoParquet and PMTiles, read by tools/upload_data.py. The GEM source
+# workbooks under sources/ are never uploaded: the suffix allow-list in
+# upload_data.py admits only .parquet/.pmtiles, and sources/ is outside it.
+data_dir: staging/publish

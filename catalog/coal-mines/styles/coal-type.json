@@ -1,0 +1,77 @@
+{
+  "version": 8,
+  "name": "Coal rank: anthracite to lignite",
+  "metadata": {
+    "description": "The rank of coal each mine produces, from lignite (lightest) to anthracite (darkest)."
+  },
+  "sources": {
+    "mines": {
+      "type": "vector",
+      "url": "pmtiles://../coal-mines.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "mines-coal-type",
+      "type": "circle",
+      "source": "mines",
+      "source-layer": "coal-mines",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "coal_type"
+          ],
+          "Anthracite",
+          "#2b1d14",
+          "Bituminous",
+          "#6b4226",
+          "Subbituminous",
+          "#a9744f",
+          "Lignite",
+          "#dcc08e",
+          "#c9c2b6"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.2,
+          3,
+          2.0,
+          6,
+          3.2,
+          10,
+          6.5,
+          14,
+          9.75
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": "#2a1c10",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.2,
+          8,
+          0.5,
+          14,
+          0.9
+        ],
+        "circle-stroke-opacity": 0.55
+      }
+    }
+  ]
+}

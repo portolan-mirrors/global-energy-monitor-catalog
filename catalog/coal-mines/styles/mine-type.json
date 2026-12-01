@@ -1,0 +1,75 @@
+{
+  "version": 8,
+  "name": "Underground, surface or both",
+  "metadata": {
+    "description": "How coal is reached at each mine: underground, surface, or a combination of the two."
+  },
+  "sources": {
+    "mines": {
+      "type": "vector",
+      "url": "pmtiles://../coal-mines.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "mines-type",
+      "type": "circle",
+      "source": "mines",
+      "source-layer": "coal-mines",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "mine_type"
+          ],
+          "Underground",
+          "#5b3425",
+          "Surface",
+          "#e0a93b",
+          "Underground & Surface",
+          "#b4552d",
+          "#c9c2b6"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.2,
+          3,
+          2.0,
+          6,
+          3.2,
+          10,
+          6.5,
+          14,
+          9.75
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": "#2a1c10",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.2,
+          8,
+          0.5,
+          14,
+          0.9
+        ],
+        "circle-stroke-opacity": 0.55
+      }
+    }
+  ]
+}

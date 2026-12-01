@@ -1,0 +1,138 @@
+{
+  "version": 8,
+  "name": "Power plants by capacity class",
+  "sources": {
+    "power-plants": {
+      "type": "vector",
+      "url": "pmtiles://../power-plants.pmtiles",
+      "attribution": "Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "units-by-capacity",
+      "type": "circle",
+      "source": "power-plants",
+      "source-layer": "power-plants",
+      "layout": {
+        "circle-sort-key": [
+          "*",
+          -1,
+          [
+            "coalesce",
+            [
+              "get",
+              "capacity_mw"
+            ],
+            0
+          ]
+        ]
+      },
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          "#fef0d9",
+          10,
+          "#fdd49e",
+          50,
+          "#fdbb84",
+          200,
+          "#fc8d59",
+          1000,
+          "#d7301f"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "get",
+              "capacity_mw"
+            ],
+            0,
+            0.45,
+            1000,
+            2.25
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "get",
+              "capacity_mw"
+            ],
+            0,
+            0.8,
+            1000,
+            4.0
+          ],
+          8,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "get",
+              "capacity_mw"
+            ],
+            0,
+            1.3,
+            1000,
+            6.5
+          ],
+          12,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "get",
+              "capacity_mw"
+            ],
+            0,
+            2.2,
+            1000,
+            11.0
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          3,
+          0,
+          8,
+          0.4,
+          12,
+          0.8
+        ],
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-opacity": 0.7
+      }
+    }
+  ]
+}

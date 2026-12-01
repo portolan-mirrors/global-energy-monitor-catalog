@@ -1,0 +1,209 @@
+{
+  "version": 8,
+  "name": "Capacity (billion cubic metres per year)",
+  "sources": {
+    "pipelines": {
+      "type": "vector",
+      "url": "pmtiles://../gas-pipelines.pmtiles",
+      "attribution": "\u00a9 Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "pipelines-casing",
+      "type": "line",
+      "source": "pipelines",
+      "source-layer": "gas-pipelines",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "coalesce",
+            [
+              "get",
+              "capacity_bcm_y"
+            ],
+            -1
+          ],
+          "#9aa5b1",
+          0,
+          "#9ecae1",
+          1,
+          "#4eb3d3",
+          3,
+          "#2b8cbe",
+          10,
+          "#0868ac",
+          30,
+          "#08306b"
+        ],
+        "line-opacity": 0.28,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          0.9,
+          5,
+          1.8,
+          8,
+          3.2,
+          12,
+          5.5
+        ]
+      }
+    },
+    {
+      "id": "pipelines",
+      "type": "line",
+      "source": "pipelines",
+      "source-layer": "gas-pipelines",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "line-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "capacity_bcm_y"
+          ],
+          0
+        ]
+      },
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "coalesce",
+            [
+              "get",
+              "capacity_bcm_y"
+            ],
+            -1
+          ],
+          "#9aa5b1",
+          0,
+          "#9ecae1",
+          1,
+          "#4eb3d3",
+          3,
+          "#2b8cbe",
+          10,
+          "#0868ac",
+          30,
+          "#08306b"
+        ],
+        "line-opacity": 0.92,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "*",
+            0.35,
+            [
+              "step",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "capacity_bcm_y"
+                ],
+                0
+              ],
+              1.0,
+              1,
+              1.25,
+              10,
+              1.6,
+              30,
+              2.0
+            ]
+          ],
+          5,
+          [
+            "*",
+            0.9,
+            [
+              "step",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "capacity_bcm_y"
+                ],
+                0
+              ],
+              1.0,
+              1,
+              1.25,
+              10,
+              1.6,
+              30,
+              2.0
+            ]
+          ],
+          8,
+          [
+            "*",
+            1.7,
+            [
+              "step",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "capacity_bcm_y"
+                ],
+                0
+              ],
+              1.0,
+              1,
+              1.25,
+              10,
+              1.6,
+              30,
+              2.0
+            ]
+          ],
+          12,
+          [
+            "*",
+            3.2,
+            [
+              "step",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "capacity_bcm_y"
+                ],
+                0
+              ],
+              1.0,
+              1,
+              1.25,
+              10,
+              1.6,
+              30,
+              2.0
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

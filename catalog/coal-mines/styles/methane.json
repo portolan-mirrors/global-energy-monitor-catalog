@@ -1,0 +1,186 @@
+{
+  "version": 8,
+  "name": "Estimated methane emissions (million cubic metres a year)",
+  "metadata": {
+    "description": "Which mines are the largest estimated sources of coal mine methane, by GEM's modelled annual estimate (closed mines carry no estimate and are hidden)."
+  },
+  "sources": {
+    "mines": {
+      "type": "vector",
+      "url": "pmtiles://../coal-mines.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "mines-nomethane",
+      "type": "circle",
+      "source": "mines",
+      "source-layer": "coal-mines",
+      "paint": {
+        "circle-color": "#c9c2b6",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.84,
+          3,
+          1.4,
+          6,
+          2.2,
+          10,
+          4.5,
+          14,
+          6.75
+        ],
+        "circle-opacity": 0.35,
+        "circle-stroke-color": "#2a1c10",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.2,
+          8,
+          0.5,
+          14,
+          0.9
+        ],
+        "circle-stroke-opacity": 0.55
+      },
+      "filter": [
+        "all",
+        [
+          "!=",
+          [
+            "typeof",
+            [
+              "get",
+              "gem_coal_mine_methane_emissions_estimate_mcm_yr"
+            ]
+          ],
+          "number"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "sheet"
+          ],
+          "Closed mines"
+        ]
+      ]
+    },
+    {
+      "id": "mines-methane",
+      "type": "circle",
+      "source": "mines",
+      "source-layer": "coal-mines",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "gem_coal_mine_methane_emissions_estimate_mcm_yr"
+          ],
+          "#fee5d9",
+          1,
+          "#fcbba1",
+          10,
+          "#fc9272",
+          25,
+          "#fb6a4a",
+          60,
+          "#de2d26",
+          120,
+          "#a50f15"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.2,
+          3,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "get",
+              "gem_coal_mine_methane_emissions_estimate_mcm_yr"
+            ],
+            0,
+            1.5,
+            150,
+            4.5
+          ],
+          10,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "get",
+              "gem_coal_mine_methane_emissions_estimate_mcm_yr"
+            ],
+            0,
+            4,
+            150,
+            14
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": "#2a1c10",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.2,
+          8,
+          0.5,
+          14,
+          0.9
+        ],
+        "circle-stroke-opacity": 0.55
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "gem_coal_mine_methane_emissions_estimate_mcm_yr"
+        ]
+      },
+      "filter": [
+        "==",
+        [
+          "typeof",
+          [
+            "get",
+            "gem_coal_mine_methane_emissions_estimate_mcm_yr"
+          ]
+        ],
+        "number"
+      ]
+    }
+  ]
+}

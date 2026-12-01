@@ -1,0 +1,103 @@
+{
+  "version": 8,
+  "name": "Mine status: operating, proposed, stalled, closed",
+  "metadata": {
+    "description": "Which mines are producing, which are only proposed, and which have stalled or closed."
+  },
+  "sources": {
+    "mines": {
+      "type": "vector",
+      "url": "pmtiles://../coal-mines.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "mines-status",
+      "type": "circle",
+      "source": "mines",
+      "source-layer": "coal-mines",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "mine_status"
+          ],
+          "Operating",
+          "#6b3a1e",
+          "Proposed",
+          "#f0b323",
+          "Mothballed",
+          "#b5895a",
+          "Shelved",
+          "#d9c9a8",
+          "Cancelled",
+          "#b3412e",
+          "Closed",
+          "#7d7d7d",
+          "#c9c2b6"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.2,
+          3,
+          2.0,
+          6,
+          3.2,
+          10,
+          6.5,
+          14,
+          9.75
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": "#2a1c10",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.2,
+          8,
+          0.5,
+          14,
+          0.9
+        ],
+        "circle-stroke-opacity": 0.55
+      },
+      "layout": {
+        "circle-sort-key": [
+          "match",
+          [
+            "get",
+            "mine_status"
+          ],
+          "Closed",
+          0,
+          "Cancelled",
+          1,
+          "Shelved",
+          2,
+          "Mothballed",
+          3,
+          "Operating",
+          4,
+          "Proposed",
+          5,
+          0
+        ]
+      }
+    }
+  ]
+}

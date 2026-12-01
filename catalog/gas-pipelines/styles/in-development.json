@@ -1,0 +1,195 @@
+{
+  "version": 8,
+  "name": "What is being built or planned",
+  "sources": {
+    "pipelines": {
+      "type": "vector",
+      "url": "pmtiles://../gas-pipelines.pmtiles",
+      "attribution": "\u00a9 Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "pipelines-casing",
+      "type": "line",
+      "source": "pipelines",
+      "source-layer": "gas-pipelines",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "construction",
+          "#d7261e",
+          "proposed",
+          "#ff9f1c",
+          "#9fb4c4"
+        ],
+        "line-opacity": [
+          "*",
+          0.3,
+          [
+            "match",
+            [
+              "get",
+              "status"
+            ],
+            "construction",
+            1.0,
+            "proposed",
+            0.95,
+            0.35
+          ]
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          0.9,
+          5,
+          1.8,
+          8,
+          3.2,
+          12,
+          5.5
+        ]
+      }
+    },
+    {
+      "id": "pipelines",
+      "type": "line",
+      "source": "pipelines",
+      "source-layer": "gas-pipelines",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "line-sort-key": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "construction",
+          2,
+          "proposed",
+          1,
+          0
+        ]
+      },
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "construction",
+          "#d7261e",
+          "proposed",
+          "#ff9f1c",
+          "#9fb4c4"
+        ],
+        "line-opacity": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "construction",
+          1.0,
+          "proposed",
+          0.95,
+          0.35
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "*",
+            0.35,
+            [
+              "match",
+              [
+                "get",
+                "status"
+              ],
+              "construction",
+              1.8,
+              "proposed",
+              1.5,
+              0.8
+            ]
+          ],
+          5,
+          [
+            "*",
+            0.9,
+            [
+              "match",
+              [
+                "get",
+                "status"
+              ],
+              "construction",
+              1.8,
+              "proposed",
+              1.5,
+              0.8
+            ]
+          ],
+          8,
+          [
+            "*",
+            1.7,
+            [
+              "match",
+              [
+                "get",
+                "status"
+              ],
+              "construction",
+              1.8,
+              "proposed",
+              1.5,
+              0.8
+            ]
+          ],
+          12,
+          [
+            "*",
+            3.2,
+            [
+              "match",
+              [
+                "get",
+                "status"
+              ],
+              "construction",
+              1.8,
+              "proposed",
+              1.5,
+              0.8
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

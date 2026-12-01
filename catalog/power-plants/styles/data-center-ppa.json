@@ -1,0 +1,256 @@
+{
+  "version": 8,
+  "name": "Plants with a data center power purchase agreement",
+  "sources": {
+    "power-plants": {
+      "type": "vector",
+      "url": "pmtiles://../power-plants.pmtiles",
+      "attribution": "Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "units-background",
+      "type": "circle",
+      "source": "power-plants",
+      "source-layer": "power-plants",
+      "layout": {
+        "circle-sort-key": [
+          "*",
+          -1,
+          [
+            "coalesce",
+            [
+              "get",
+              "capacity_mw"
+            ],
+            0
+          ]
+        ]
+      },
+      "paint": {
+        "circle-color": "#c8c8c8",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "get",
+              "capacity_mw"
+            ],
+            0,
+            0.32,
+            1000,
+            1.57
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "get",
+              "capacity_mw"
+            ],
+            0,
+            0.56,
+            1000,
+            2.8
+          ],
+          8,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "get",
+              "capacity_mw"
+            ],
+            0,
+            0.91,
+            1000,
+            4.55
+          ],
+          12,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "get",
+              "capacity_mw"
+            ],
+            0,
+            1.54,
+            1000,
+            7.7
+          ]
+        ],
+        "circle-opacity": 0.45,
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          3,
+          0,
+          8,
+          0.4,
+          12,
+          0.8
+        ],
+        "circle-stroke-color": "#c8c8c8",
+        "circle-stroke-opacity": 0.7
+      }
+    },
+    {
+      "id": "units-data-center-ppa",
+      "type": "circle",
+      "source": "power-plants",
+      "source-layer": "power-plants",
+      "layout": {
+        "circle-sort-key": [
+          "*",
+          -1,
+          [
+            "coalesce",
+            [
+              "get",
+              "capacity_mw"
+            ],
+            0
+          ]
+        ]
+      },
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "type"
+          ],
+          "nuclear",
+          "#9b59b6",
+          "geothermal",
+          "#c0392b",
+          "#999999"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "get",
+              "capacity_mw"
+            ],
+            0,
+            1.35,
+            1000,
+            6.75
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "get",
+              "capacity_mw"
+            ],
+            0,
+            2.4,
+            1000,
+            12.0
+          ],
+          8,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "get",
+              "capacity_mw"
+            ],
+            0,
+            3.9,
+            1000,
+            19.5
+          ],
+          12,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "get",
+              "capacity_mw"
+            ],
+            0,
+            6.6,
+            1000,
+            33.0
+          ]
+        ],
+        "circle-opacity": 0.95,
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          3,
+          0,
+          8,
+          0.4,
+          12,
+          0.8
+        ],
+        "circle-stroke-color": "#222222",
+        "circle-stroke-opacity": 0.7
+      },
+      "filter": [
+        "match",
+        [
+          "get",
+          "data_center_ppa"
+        ],
+        [
+          "yes"
+        ],
+        true,
+        false
+      ]
+    }
+  ]
+}
