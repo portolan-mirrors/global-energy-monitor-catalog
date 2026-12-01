@@ -1,0 +1,15 @@
+duckdb>=1.5
+pandas
+pyarrow
+openpyxl
+geopandas
+pyogrio
+shapely
+matplotlib
+pyyaml
+geoparquet-io>=1.8
+tylertoo>=0.9.2
+rashid>=0.4.0,<0.5.0
+stac-check
+boto3
+pyflakes

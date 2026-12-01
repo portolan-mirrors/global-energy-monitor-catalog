@@ -28,6 +28,11 @@ Files between `ops-sync` markers are synced from [portolan-ops](https://github.c
 One canonical home per fact. If a value like a color, URL, or policy line exists in portolan-ops, link to it rather than copying it.
 <!-- ops-sync:end -->
 
+> **Unfinished work: read [HANDOFF.md](HANDOFF.md) before anything else.** It
+> lists what remains (push, Source Cooperative publish, CI credentials, gas
+> refresh, next collections) and the decisions not to undo. Delete HANDOFF.md
+> and this note when it is done.
+
 ## This Repository
 
 The git-backed Portolan mirror of Global Energy Monitor tracker releases,
