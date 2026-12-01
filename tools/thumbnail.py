@@ -56,6 +56,9 @@ def colour_for(expr, props: dict) -> str:
             if value in keys:
                 return pairs[i + 1]
         return expr[-1]
+    if op == "step" and expr[1] == ["zoom"]:
+        # zoom-wrapped ramps: render the finest branch
+        return colour_for(expr[-1], props)
     if op == "step":
         value = getter(expr[1], props)
         out = expr[2]

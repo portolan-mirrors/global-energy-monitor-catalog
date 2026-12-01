@@ -9,7 +9,7 @@
   ],
   "id": "gas-pipelines",
   "title": "Global Gas Infrastructure Tracker: gas pipelines (November 2025)",
-  "description": "Gas transmission pipelines, mirrored from [Global Energy Monitor's](https://globalenergymonitor.org/projects/global-gas-infrastructure-tracker/) Global Gas Infrastructure Tracker, November 2025 release. Each row is one pipeline project or segment (4,246 rows); 3,534 have a drawn route and 712 do not, because GEM tracks projects whose route is unavailable. Columns carry status, capacity (reported unit and bcm/y), length, diameter, owners and parents, start and end places, and GEM's route accuracy. Use `project_id` to join to GEM's ownership data. Route precision varies from traced alignments to straight lines between endpoints. Open it in the [data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor/gas-pipelines/collection.json). Read [AGENTS.md](AGENTS.md) before querying: it lists the quirks and tested DuckDB queries. This mirror holds the **November 2025** release (`GEM-GGIT-Gas-Pipelines-2025-11.zip`). GEM's [tracker page](https://globalenergymonitor.org/projects/global-gas-infrastructure-tracker/) said, when this was built, that pipelines were last released in October 2026, so this is **not the latest** pipeline release. Check the tracker page for the current file.",
+  "description": "Gas transmission pipelines, mirrored from [Global Energy Monitor's](https://globalenergymonitor.org/projects/global-gas-infrastructure-tracker/) Global Gas Infrastructure Tracker, November 2025 release. Each row is one pipeline project or segment (4,246 rows); 3,534 have a drawn route and 712 do not, because GEM tracks projects whose route is unavailable. Columns carry status, capacity (reported unit and bcm/y), length, diameter, owners and parents, start and end places, and GEM's route accuracy. Use `project_id` to join to GEM's ownership data. Route precision varies from traced alignments to straight lines between endpoints. Open it in the [data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor/gas-pipelines/collection.json). Read [AGENTS.md](AGENTS.md) before querying: it lists the quirks and tested DuckDB queries. This mirror holds the **November 2025** release of the pipeline data. GEM's [tracker page](https://globalenergymonitor.org/projects/global-gas-infrastructure-tracker/) lists a newer pipeline release (October 2026), so this is **not the latest**; a refresh is pending.",
   "license": "CC-BY-4.0",
   "keywords": [
     "gas",
@@ -75,7 +75,7 @@
       ]
     }
   },
-  "updated": "2026-12-01T13:33:17Z",
+  "updated": "2026-12-01T13:54:52Z",
   "gem:release": "November 2025",
   "gem:source_file": "GEM-GGIT-Gas-Pipelines-2025-11.zip",
   "table:primary_geometry": "geometry",
@@ -425,7 +425,7 @@
         "default"
       ],
       "file:size": 4390,
-      "file:checksum": "122054255902bd5eb143c75b7eda07342f9bac3143de98851f99ce876a1046680441"
+      "file:checksum": "122014bd5567292999a80bb8200e7750dde59096502a9a7eb0109d06dd5d56bd0473"
     },
     "style-capacity": {
       "href": "./styles/capacity.json",
@@ -435,8 +435,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 3861,
-      "file:checksum": "1220910531612f897c78dabf9c8456735472c437398c0f59df10691446a5efe0345b"
+      "file:size": 4458,
+      "file:checksum": "1220e512fb56c6f3906352951d36006e134b2e975368c5eaebf199eb49a3d38fd4b2"
     },
     "style-diameter": {
       "href": "./styles/diameter.json",
@@ -446,8 +446,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 4186,
-      "file:checksum": "1220c3068759666a085536b6f98ea064c1b3f0f3207de4ee40831941eced60e71fda"
+      "file:size": 4226,
+      "file:checksum": "12209409b96d3e02af3def8ef0f3f04a571a3ba2020085e8575c5293dfbfedc230bf"
     },
     "style-start-year": {
       "href": "./styles/start-year.json",
@@ -457,8 +457,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 3929,
-      "file:checksum": "1220d2bc7ec07810c9f2d57a9514433502b2b4ad6afcf0ff804d63fc4bc2ea5b4490"
+      "file:size": 4447,
+      "file:checksum": "122000bbfe371e2987c299cd59a10ec3c6276ed846eaeafa48a3418d38e6702ece51"
     },
     "style-route-accuracy": {
       "href": "./styles/route-accuracy.json",
@@ -500,8 +500,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 293607,
-      "file:checksum": "12204043335b7e2dc5b79d5a55f3c1a1a6600f2a4b37db35acfceae067797fbfbc08",
+      "file:size": 293609,
+      "file:checksum": "1220fc8dec73b90f280c94cc9b8ec45fa012edfef47cd37dc4ebb12957dbe33d7e49",
       "description": "Preview image rendered from the default map style."
     }
   },

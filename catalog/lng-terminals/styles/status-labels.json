@@ -8,7 +8,7 @@
     "lng-terminals": {
       "type": "vector",
       "url": "pmtiles://../lng-terminals.pmtiles",
-      "attribution": "\u00a9 Global Energy Monitor, CC BY 4.0"
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
     }
   },
   "layers": [
@@ -30,7 +30,7 @@
           "#e0218a",
           "proposed",
           "#00acc1",
-          "#b8b3c4"
+          "#ece8f2"
         ],
         "circle-radius": [
           "interpolate",
@@ -105,9 +105,37 @@
           ]
         ],
         "circle-opacity": 0.9,
-        "circle-stroke-color": "#2a0a3a",
-        "circle-stroke-width": 0.7,
-        "circle-stroke-opacity": 0.8
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "operating",
+          "rgba(255,255,255,0.85)",
+          "construction",
+          "rgba(20,20,20,0.6)",
+          "proposed",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
       },
       "layout": {
         "circle-sort-key": [

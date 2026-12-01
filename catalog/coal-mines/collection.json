@@ -66,7 +66,7 @@
       ]
     }
   },
-  "updated": "2026-12-01T13:32:59Z",
+  "updated": "2026-12-01T13:54:35Z",
   "gem:release": "August 2026",
   "gem:source_file": "Global Coal Mine Tracker, August 2026.xlsx",
   "table:primary_geometry": "geometry",
@@ -556,8 +556,8 @@
         "style",
         "default"
       ],
-      "file:size": 1984,
-      "file:checksum": "1220f6babffcfe3fa92db2b4459736d766ebfb75bcc37d8cd4b9737d379a231f70f7"
+      "file:size": 2429,
+      "file:checksum": "1220f2e054fa926f3d31e0303d03182c58f42977b078fe303920c22673385d1a83b7"
     },
     "style-capacity": {
       "href": "./styles/capacity.json",
@@ -567,8 +567,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 3182,
-      "file:checksum": "1220e36683fd1347246316a9621e92b5f52c8d627259a69c607fd6109d5342b630ea"
+      "file:size": 3481,
+      "file:checksum": "12207384b0e494093a4480ed28948558f97d676613df64e966820db11267bacec8a6"
     },
     "style-mine-type": {
       "href": "./styles/mine-type.json",
@@ -578,8 +578,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1465,
-      "file:checksum": "1220c2e6875a08ba7777dac99d40aaea395c22a60caf8d5e0c787415630117a48af9"
+      "file:size": 1760,
+      "file:checksum": "12200ba149b2654ccb9ce483e8775e606fda44a92e02cdcce9191e005538fb94d2fd"
     },
     "style-coal-type": {
       "href": "./styles/coal-type.json",
@@ -589,8 +589,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1511,
-      "file:checksum": "1220a21119a439184b91ad9bacad02cb787379b2f0b18d93a5ffd9b8887e95d2933d"
+      "file:size": 1853,
+      "file:checksum": "12207e598aadbbdd5a9c47f635295f968a4ef8f7da9692bba8433feee77b83b69069"
     },
     "style-methane": {
       "href": "./styles/methane.json",
@@ -600,8 +600,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 3676,
-      "file:checksum": "1220f2424ad9b54bd676468490fff6f6646b7705a90d6dc3af63d144f5001cae47b6"
+      "file:size": 4061,
+      "file:checksum": "1220142c41e09484b2c37fdbd8335fa64c608bba735e3ca8f428df784c204202927b"
     },
     "style-opening-era": {
       "href": "./styles/opening-era.json",
@@ -611,8 +611,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 2742,
-      "file:checksum": "1220e6862aacfdcd6b4dc2d0815889f740f24510836084356db06fea924a189fd6a5"
+      "file:size": 3054,
+      "file:checksum": "12205053f686fca69becef2d6a831f1aa075575403bc0eeb1695ad8cbc97df694faf"
     },
     "style-boundaries-sources": {
       "href": "./styles/boundaries-sources.json",
@@ -622,8 +622,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 3886,
-      "file:checksum": "1220a2e3d7c559b103082b481d891b20ea3cf5874fee6ca63785ac80af9201f73a11"
+      "file:size": 4691,
+      "file:checksum": "1220138cc2af3512d046b6be739a03887df57e0f6753313dbbab1840e880f97728f3"
     },
     "thumbnail": {
       "href": "./thumbnail.png",

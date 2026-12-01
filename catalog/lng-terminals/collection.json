@@ -68,7 +68,7 @@
       ]
     }
   },
-  "updated": "2026-12-01T13:33:22Z",
+  "updated": "2026-12-01T13:54:57Z",
   "gem:release": "October 2026",
   "gem:source_file": "GEM-GGIT-LNG-Terminals-2026-10.zip",
   "table:primary_geometry": "geometry",
@@ -462,8 +462,8 @@
         "style",
         "default"
       ],
-      "file:size": 2798,
-      "file:checksum": "1220cef60ae2d1053346adbbb521fb22290284581d2c7da90c95fd85935a014fd5f5"
+      "file:size": 3023,
+      "file:checksum": "12203a0b9c9454ce9dc7786f989bad25dcf256e94cedc8f5c8608d5e10f5edf5bffd"
     },
     "style-status": {
       "href": "./styles/status.json",
@@ -473,8 +473,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 2834,
-      "file:checksum": "12201b199d39d7e0f4309be7669ce5eafe1def9e30a9d4f7259e4b03c1a8a349e9ca"
+      "file:size": 3592,
+      "file:checksum": "12201941b8e35b97aa72ee061907faad76c1e68471fdbd277db5ca3cd8e3c9fcc16c"
     },
     "style-capacity": {
       "href": "./styles/capacity.json",
@@ -484,8 +484,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 3434,
-      "file:checksum": "12206f7900191bf3a9eea8c2b2670783c430e04b264010d566df7ba70c4da89d7681"
+      "file:size": 3988,
+      "file:checksum": "12200ade12287273f54673e57d5e51cd6e6b72a9a69e0d1b221569bffe3deaf49628"
     },
     "style-installation": {
       "href": "./styles/installation.json",
@@ -495,8 +495,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 2433,
-      "file:checksum": "1220b68fbab7328323968aeb467ae981de779866a96f87eb6dd6ff38fae9ae4618cd"
+      "file:size": 2926,
+      "file:checksum": "12200ea27f710a3a72924994b4e5583e99d8ec9aa3126a267bf18e6d8cee7df53009"
     },
     "style-start-era": {
       "href": "./styles/start-era.json",
@@ -506,8 +506,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 2592,
-      "file:checksum": "1220aeeb4437490dd4fb81c2b8a038dc48d49d4ee223cb16e281350bb23455275020"
+      "file:size": 3313,
+      "file:checksum": "1220a9127114e2b6faf4ae0b3373277df37f8b7bcf11913d107d02124a3f151461b7"
     },
     "style-fid": {
       "href": "./styles/fid.json",
@@ -517,8 +517,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 3533,
-      "file:checksum": "1220f3495be863b59e7486752e9fcb239ecd48045601c28bb80a99ef6f9b3888a3d6"
+      "file:size": 3953,
+      "file:checksum": "1220d43dc171e0edad2e5fe481e3e7b30f961406263995e9b183209070abc9ea2ef6"
     },
     "style-shelved-cancelled-evidence": {
       "href": "./styles/shelved-cancelled-evidence.json",
@@ -528,8 +528,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 3636,
-      "file:checksum": "1220a70adde5986d9e0f624ce7c484e1b484bffea90f63b097b0cd7f39e5f94051d6"
+      "file:size": 4080,
+      "file:checksum": "122002a099bed25f132ee7c10b969988df68d8efdc4031ff216c131c1ac507b77fbd"
     },
     "style-status-labels": {
       "href": "./styles/status-labels.json",
@@ -539,8 +539,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 3960,
-      "file:checksum": "1220a8123841a99ccd423e6fcc6753ecf16b67b23aff304c382321a1d10947b7284b"
+      "file:size": 4442,
+      "file:checksum": "122094d36199781bb08ace548153bc3ea51e4d68e2487874f3e424072a81ce193b26"
     },
     "thumbnail": {
       "href": "./thumbnail.png",

@@ -6,7 +6,7 @@ Gas transmission pipelines from Global Energy Monitor's Global Gas Infrastructur
 
 **Caveats.**
 
-- This mirror holds the **November 2025** release (`GEM-GGIT-Gas-Pipelines-2025-11.zip`). GEM's [tracker page](https://globalenergymonitor.org/projects/global-gas-infrastructure-tracker/) said, when this was built, that pipelines were last released in October 2026, so this is **not the latest** pipeline release. Check the tracker page for the current file.
+- This mirror holds the **November 2025** release of the pipeline data. GEM's [tracker page](https://globalenergymonitor.org/projects/global-gas-infrastructure-tracker/) lists a newer pipeline release (October 2026), so this is **not the latest**; a refresh is pending.
 - Route quality varies: 1,389 of the drawn routes are rated `low`, meaning a straight or lightly curved connection between endpoints, not the real alignment. See `route_accuracy`.
 - Capacity is given in mixed units; use `capacity_bcm_y`, which is empty for 1,617 rows.
 - Line layers have no automatic legend in the data browser; each style's colour key is written in the table below.

@@ -146,7 +146,24 @@
           ]
         ],
         "circle-opacity": 0.85,
-        "circle-stroke-color": "#2a1c10",
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "gem_coal_mine_methane_emissions_estimate_mcm_yr"
+          ],
+          "rgba(20,20,20,0.6)",
+          1,
+          "rgba(20,20,20,0.6)",
+          10,
+          "rgba(20,20,20,0.6)",
+          25,
+          "rgba(20,20,20,0.6)",
+          60,
+          "rgba(255,255,255,0.85)",
+          120,
+          "rgba(255,255,255,0.85)"
+        ],
         "circle-stroke-width": [
           "interpolate",
           [
@@ -156,13 +173,14 @@
             "zoom"
           ],
           0,
-          0.2,
-          8,
-          0.5,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
           14,
-          0.9
-        ],
-        "circle-stroke-opacity": 0.55
+          1.2
+        ]
       },
       "layout": {
         "circle-sort-key": [

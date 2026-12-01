@@ -41,7 +41,7 @@
           "#e8743b",
           "Approximate",
           "#8e1b1b",
-          "#999999"
+          "#e6e2da"
         ],
         "circle-radius": [
           "interpolate",
@@ -121,15 +121,29 @@
           [
             "zoom"
           ],
-          3,
           0,
-          8,
           0.4,
-          12,
-          0.8
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
         ],
-        "circle-stroke-color": "#ffffff",
-        "circle-stroke-opacity": 0.7
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "location_accuracy"
+          ],
+          "exact",
+          "rgba(20,20,20,0.6)",
+          "approximate",
+          "rgba(20,20,20,0.6)",
+          "Approximate",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ]
       }
     }
   ]

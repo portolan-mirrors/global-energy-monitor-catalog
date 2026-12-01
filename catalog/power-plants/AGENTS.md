@@ -105,7 +105,7 @@ decide; this mirror does not interpret them. To drop the flagged rows, use recip
 
 ## Tested queries
 
-Run in DuckDB 1.5 with `INSTALL httpfs; LOAD httpfs;`. Each was also run against the local
+Run in DuckDB with `INSTALL httpfs; LOAD httpfs;`. Each was also run against the local
 build (all returned rows when this page was built).
 
 ### 1. Operating capacity by fuel type

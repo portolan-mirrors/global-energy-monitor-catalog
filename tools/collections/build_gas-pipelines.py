@@ -15,7 +15,6 @@ import re
 import shlex
 import subprocess
 import sys
-import urllib.request
 import zipfile
 from pathlib import Path
 
@@ -23,7 +22,7 @@ import duckdb
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
-from gemcommon import (  # noqa: E402
+from gemcommon import (ownership_dir,   # noqa: E402
     CATALOG, PUBLIC_BASE, PUBLISH, RAW, browser_url, json_url, pmtiles_layers,
     snake, source_file, tracker, write_collection, write_readme,
 )
@@ -318,8 +317,18 @@ def width_expr(scale: list | float = 1.0, base=None):
             1, ["*", 0.35, k], 5, ["*", 0.9, k], 8, ["*", 1.7, k], 12, ["*", 3.2, k]]
 
 
+def nodata_layer(field: str) -> dict:
+    """Thin grey lines for rows with no value in `field`, drawn under the classed lines,
+    so the classed step starts at its first real band and the legend has no '< 0' entry."""
+    return {"id": "pipelines-no-value", "type": "line", "source": "pipelines", "source-layer": ID,
+            "filter": ["!", ["has", field]],
+            "layout": {"line-cap": "round", "line-join": "round"},
+            "paint": {"line-color": GREY, "line-opacity": 0.55,
+                      "line-width": ["interpolate", ["linear"], ["zoom"], 1, 0.3, 5, 0.7, 8, 1.2, 12, 2.2]}}
+
+
 def style_doc(title: str, color, *, sort_key=None, opacity=0.9, width=None, filt=None,
-              extra_layers: list | None = None, dash=None) -> dict:
+              extra_layers: list | None = None, dash=None, under: list | None = None) -> dict:
     src = {"type": "vector", "url": f"pmtiles://../{PMTILES.name}", "attribution": ATTRIBUTION}
     w = width or width_expr()
     casing_w = ["interpolate", ["linear"], ["zoom"], 1, 0.9, 5, 1.8, 8, 3.2, 12, 5.5]
@@ -339,7 +348,7 @@ def style_doc(title: str, color, *, sort_key=None, opacity=0.9, width=None, filt
     if filt:
         casing["filter"] = filt
         main["filter"] = filt
-    layers = [casing, main] + (extra_layers or [])
+    layers = (under or []) + [casing, main] + (extra_layers or [])
     return {"version": 8, "name": title, "sources": {"pipelines": src}, "layers": layers}
 
 
@@ -347,7 +356,7 @@ def status_color():
     return ["match", ["get", "status"],
             "operating", "#2a7fb8", "construction", "#e03a1e", "proposed", "#ff9f1c",
             "shelved", "#8e9aaf", "cancelled", "#c3cad5", "mothballed", "#4fb3bf",
-            "idle", "#86c9cf", "retired", "#52607a", "mixed status", "#5e6c84", GREY]
+            "idle", "#86c9cf", "retired", "#52607a", "mixed status", "#7a5195", "#e5e1d8"]
 
 
 def stepped(field_expr, base, stops_colors):
@@ -381,27 +390,31 @@ def make_styles() -> list[dict]:
                  "Colour is capacity in bcm/y: light blue under 1, then 1 to 3, 3 to 10, 10 to 30, and "
                  "dark navy 30 or more; grey means GEM gives no capacity in bcm/y.",
                  style_doc("Capacity (billion cubic metres per year)",
-                           stepped(CAP_NULL(), GREY, cap_colors), sort_key=CAP, opacity=0.92)))
+                           stepped(["get", "capacity_bcm_y"], cap_colors[0][1], cap_colors[1:]),
+                           sort_key=CAP, opacity=0.92, filt=["has", "capacity_bcm_y"],
+                           under=[nodata_layer("capacity_bcm_y")])))
 
     # 3. diameter
-    dia = ["coalesce", ["get", "diameter_max_mm"], -1]
+    dia = ["get", "diameter_max_mm"]
     dia_colors = [(0, "#99d8c9"), (300, "#66c2a4"), (600, "#2ca25f"), (900, "#006d2c"), (1200, "#00441b")]
-    dia_width = ["step", dia, 0.8, 0, 0.8, 300, 1.0, 600, 1.3, 900, 1.7, 1200, 2.1]
+    dia_width = ["step", dia, 0.8, 300, 1.0, 600, 1.3, 900, 1.7, 1200, 2.1]
     docs.append(("diameter.json", "Pipe diameter (millimetres)", False,
                  "Colour is the largest diameter GEM lists, in mm: pale green under 300, then 300 to 600, "
                  "600 to 900, 900 to 1200, and dark green 1200 or more; grey means no usable diameter.",
-                 style_doc("Pipe diameter (millimetres)", stepped(dia, GREY, dia_colors),
-                           sort_key=dia, width=width_expr(base=dia_width), opacity=0.92)))
+                 style_doc("Pipe diameter (millimetres)", stepped(dia, dia_colors[0][1], dia_colors[1:]),
+                           sort_key=dia, width=width_expr(base=dia_width), opacity=0.92,
+                           filt=["has", "diameter_max_mm"], under=[nodata_layer("diameter_max_mm")])))
 
     # 4. era
-    yr = ["coalesce", ["get", "start_year1"], -1]
+    yr = ["get", "start_year1"]
     era_colors = [(1900, "#00204d"), (1970, "#31446b"), (1990, "#666970"), (2005, "#958f78"),
                   (2015, "#cbba69"), (2025, "#ffd21f")]
     docs.append(("start-year.json", "Start year (era)", False,
                  "Colour is the first start year: navy before 1970, then 1970 to 1989, 1990 to 2004, "
                  "2005 to 2014, 2015 to 2024, and bright yellow 2025 or later (planned or just started); "
                  "grey means no start year.",
-                 style_doc("Start year (era)", stepped(yr, GREY, era_colors), sort_key=yr, opacity=0.92)))
+                 style_doc("Start year (era)", stepped(yr, era_colors[0][1], era_colors[1:]), sort_key=yr,
+                           opacity=0.92, filt=["has", "start_year1"], under=[nodata_layer("start_year1")])))
 
     # 5. route accuracy
     acc = ["match", ["get", "route_accuracy"],
@@ -559,7 +572,7 @@ def measure() -> dict:
         f"SELECT min(last_updated), max(last_updated) FROM read_parquet({f})").fetchone()
     m["geom_types"] = dict(con.execute(
         f"SELECT ST_GeometryType(geometry), count(*) FROM read_parquet({f}) WHERE geometry IS NOT NULL GROUP BY 1").fetchall())
-    own = RAW / "Global-Energy-Ownership-Tracker-November-2026-V1" / "Gas_Pipeline_Ownership.parquet"
+    own = ownership_dir() / "Gas_Pipeline_Ownership.parquet"
     m["ownership_join"] = None
     m["own_release"] = own.parent.name
     if own.exists():
@@ -567,22 +580,6 @@ def measure() -> dict:
             f"SELECT count(DISTINCT p.project_id) FROM read_parquet({f}) p JOIN read_parquet({q(str(own))}) o "
             "ON o.ProjectID = p.project_id").fetchone()[0]
     return m
-
-
-def page_release_sentence() -> str | None:
-    """The sentence GEM's tracker page uses for the latest release, fetched at build time."""
-    try:
-        req = urllib.request.Request(T["tracker_page"], headers={"User-Agent": "gem-mirror-build"})
-        html = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "replace")
-    except Exception:
-        return None
-    m = re.search(r"most recent release of this data was in ([^<]{0,200})", html)
-    if not m:
-        return None
-    text = re.sub(r"\s+", " ", m.group(1)).strip()
-    key = T.get("page_release_key", "pipelines")
-    mm = re.search(r"([A-Z][a-z]+ \d{4}) for " + re.escape(key), text)
-    return mm.group(1) if mm else None
 
 
 def pct(n, d):
@@ -704,15 +701,13 @@ def fmt_counts(d: dict, sep="; ") -> str:
 
 
 def release_caveat(page: str | None) -> str:
-    base = (f"This mirror holds the **{T['release']}** release (`{T['file']}`). ")
+    base = (f"This mirror holds the **{T['release']}** release of the pipeline data. ")
+    page = T.get("page_release_at_build")
     if page and page != T["release"]:
-        return (base + f"GEM's [tracker page]({T['tracker_page']}) said, when this was built, that pipelines were "
-                f"last released in {page}, so this is **not the latest** pipeline release. Check the "
-                "tracker page for the current file.")
-    if page:
-        return base + f"GEM's [tracker page]({T['tracker_page']}) lists the same release as the latest pipeline release."
-    return (base + f"This build could not read the release date from GEM's [tracker page]({T['tracker_page']}); "
-            "check that page for a newer pipeline release before relying on it as current.")
+        return (base + f"GEM's [tracker page]({T['tracker_page']}) lists a newer pipeline release ({page}), "
+                "so this is **not the latest**; a refresh is pending.")
+    return (base + f"GEM updates pipelines about once a year; check the [tracker page]({T['tracker_page']}) "
+            "for a newer release. The repository's weekly release check opens an issue when one appears.")
 
 
 def write_collection_json(facts, m, tiles, entries, page) -> None:
@@ -864,7 +859,7 @@ def main() -> int:
     tiles = build_pmtiles()
     entries = make_styles()
     m = measure()
-    page = page_release_sentence()
+    page = T.get("page_release_at_build")
     (COLL / "thumbnail.png").unlink(missing_ok=True)
     write_collection_json(facts, m, tiles, entries, page)
     # Thumbnail: needs the default style; framed on Eurasia where the network is densest.

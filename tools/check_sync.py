@@ -68,8 +68,6 @@ def main() -> int:
             print("note   catalog not published yet; skipping the metadata comparison")
         else:
             for path in sorted(catalog.rglob("*.json")):
-                if "styles" in path.parts and path.parent.name == "styles":
-                    pass
                 rel = path.relative_to(catalog).as_posix()
                 remote = get(f"{base}/{rel}")
                 if remote is None:

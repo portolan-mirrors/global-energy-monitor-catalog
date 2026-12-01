@@ -60,9 +60,6 @@ from publish import (  # noqa: E402
 PUBLISHABLE_SUFFIXES = {
     ".parquet",
     ".pmtiles",
-    ".tif",
-    ".tiff",
-    ".laz",
 }
 
 

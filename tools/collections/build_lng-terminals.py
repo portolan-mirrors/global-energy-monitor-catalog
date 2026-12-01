@@ -327,7 +327,7 @@ STATUS_COLORS = {
 IMPORT_C, EXPORT_C = "#00a5c4", "#c2188a"
 ERA_COLORS = [("before 1990", "#1b1147"), ("1990-1999", "#5a1a7e"), ("2000-2009", "#982b80"),
               ("2010-2019", "#d34a6e"), ("2020-2026", "#f77f5e"), ("2027 or later", "#fdbf84"),
-              ("no start year", "#c9c6d1")]
+              ("no start year", "#d9d6e0")]
 CAP_BANDS = [(0, "#fde0dd"), (1, "#fcc5c0"), (2.5, "#fa9fb5"), (5, "#f768a1"), (8, "#c51b8a"), (12, "#7a0177")]
 INSTALL_COLORS = {"floating": "#00b4d8", "offshore fixed": "#7b2cbf", "onshore": "#d6249f"}
 
@@ -359,7 +359,7 @@ STYLES = [
 ]
 
 
-def match(field, pairs, fallback="#b8b3c4"):
+def match(field, pairs, fallback="#ece8f2"):
     expr = ["match", ["get", field]]
     for k, v in pairs:
         expr += [k, v]

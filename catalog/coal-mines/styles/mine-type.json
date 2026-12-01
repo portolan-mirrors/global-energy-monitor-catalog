@@ -52,7 +52,20 @@
           9.75
         ],
         "circle-opacity": 0.85,
-        "circle-stroke-color": "#2a1c10",
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "mine_type"
+          ],
+          "Underground",
+          "rgba(255,255,255,0.85)",
+          "Surface",
+          "rgba(20,20,20,0.6)",
+          "Underground & Surface",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
         "circle-stroke-width": [
           "interpolate",
           [
@@ -62,13 +75,14 @@
             "zoom"
           ],
           0,
-          0.2,
-          8,
-          0.5,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
           14,
-          0.9
-        ],
-        "circle-stroke-opacity": 0.55
+          1.2
+        ]
       }
     }
   ]

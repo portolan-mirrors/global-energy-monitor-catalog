@@ -36,11 +36,11 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7 (template pin)
         with:
           python-version: "3.12"
 
@@ -58,17 +58,24 @@ jobs:
         run: python tools/check_sync.py --data-only
 
       - name: Sign in to Source Cooperative
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         with:
           role-to-assume: arn:aws:iam::${{ vars.SOURCE_SA_ID }}:role/FullAccess
           audience: https://data.source.coop
           sts-endpoint: https://data.source.coop/.sts
           aws-region: us-west-2
 
+      # Through the OIDC role, write the real bucket directly: no gateway
+      # endpoint, no named profile (the same door geoboundaries-catalog's
+      # catalog.publish.yaml documents for CI).
       - name: Publish the metadata
         env:
           PUBLISH_PROFILE: ""
-        run: python tools/publish.py --confirm
+          PUBLISH_ENDPOINT_URL: ""
+          PUBLISH_WRITE_PREFIX: s3://us-west-2.opendata.source.coop/portolan-mirrors/global-energy-monitor
+        run: |
+          python tools/publish.py            # dry run, printed to the log
+          python tools/publish.py --confirm
 
       - name: Check the published catalog
         env:

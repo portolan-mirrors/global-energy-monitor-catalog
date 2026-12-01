@@ -103,6 +103,18 @@ def source_file(collection_id: str, key: str = "file") -> Path:
     return path
 
 
+def raw_dir(collection_id: str) -> Path:
+    """staging/raw/<workbook stem> for a registry entry (extract_raw.py naming)."""
+    t = tracker(collection_id)
+    stem = Path(t.get("workbook") or t["file"]).stem
+    return RAW / re.sub(r"[^A-Za-z0-9._-]+", "_", stem).strip("_")
+
+
+def ownership_dir() -> Path:
+    """Raw sheets of the Global Energy Ownership Tracker release in sources/."""
+    return raw_dir("energy-ownership")
+
+
 def json_url(rel: str) -> str:
     return f"{PUBLIC_BASE}/{rel}"
 
@@ -150,6 +162,74 @@ def pmtiles_layers(path: Path) -> dict[str, list[str]]:
         layer["id"]: sorted(layer.get("fields", {}).keys())
         for layer in meta.get("vector_layers", [])
     }
+
+
+def _luminance(hex_colour: str) -> float | None:
+    if not (isinstance(hex_colour, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", hex_colour)):
+        return None
+    r, g, b = (int(hex_colour[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    lin = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in (r, g, b)]
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+
+
+def _contrast(colour):
+    """A stroke that separates `colour` from both light and dark basemaps."""
+    lum = _luminance(colour)
+    if lum is None:
+        return "rgba(20,20,20,0.55)"
+    return "rgba(20,20,20,0.6)" if lum > 0.18 else "rgba(255,255,255,0.85)"
+
+
+def _mirror(expr):
+    """Same match/step structure as a colour expression, with contrast strokes."""
+    if isinstance(expr, str):
+        return _contrast(expr)
+    if not isinstance(expr, list) or not expr:
+        return "rgba(20,20,20,0.55)"
+    if expr[0] == "match":
+        out = ["match", expr[1]]
+        pairs = expr[2:-1]
+        for i in range(0, len(pairs), 2):
+            out += [pairs[i], _mirror(pairs[i + 1])]
+        return out + [_mirror(expr[-1])]
+    if expr[0] == "step":
+        out = ["step", expr[1], _mirror(expr[2])]
+        for i in range(3, len(expr) - 1, 2):
+            out += [expr[i], _mirror(expr[i + 1])]
+        return out
+    return "rgba(20,20,20,0.55)"
+
+
+def polish_styles(coll_dir: Path) -> None:
+    """Catalog-wide legibility pass over every style of a collection.
+
+    Every circle layer coloured by match/step gets a per-class stroke that
+    contrasts with its own fill (dark ring on pale classes, light ring on dark
+    ones), and a stroke at least 0.4 px wide from zoom 0, so the palette ends
+    (e.g. #fef0d9, #440154) stay visible on light and dark basemaps alike.
+    Idempotent. Runs inside write_collection, before style checksums.
+    """
+    for path in sorted((coll_dir / "styles").glob("*.json")):
+        style = json.loads(path.read_text())
+        changed = False
+        for layer in style.get("layers", []):
+            if layer.get("type") != "circle":
+                continue
+            paint = layer.setdefault("paint", {})
+            colour = paint.get("circle-color")
+            if not (isinstance(colour, list) and colour and colour[0] in ("match", "step")):
+                continue
+            stroke = _mirror(colour)
+            if paint.get("circle-stroke-color") != stroke:
+                paint["circle-stroke-color"] = stroke
+                changed = True
+            width = ["interpolate", ["linear"], ["zoom"], 0, 0.4, 6, 0.6, 10, 0.9, 14, 1.2]
+            if paint.get("circle-stroke-width") != width:
+                paint["circle-stroke-width"] = width
+                changed = True
+            paint.pop("circle-stroke-opacity", None)
+        if changed:
+            path.write_text(json.dumps(style, indent=2, ensure_ascii=False) + "\n")
 
 
 def style_asset(coll_dir: Path, filename: str, title: str, default: bool,
@@ -223,6 +303,7 @@ def write_collection(
     }
     if not any(s["default"] for s in styles) or sum(s["default"] for s in styles) != 1:
         raise ValueError("exactly one style must be the default")
+    polish_styles(coll_dir)
     for s in styles:
         key = "style-" + Path(s["file"]).stem
         assets[key] = style_asset(coll_dir, s["file"], s["title"], s["default"],

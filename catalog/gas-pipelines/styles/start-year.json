@@ -10,6 +10,44 @@
   },
   "layers": [
     {
+      "id": "pipelines-no-value",
+      "type": "line",
+      "source": "pipelines",
+      "source-layer": "gas-pipelines",
+      "filter": [
+        "!",
+        [
+          "has",
+          "start_year1"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#9aa5b1",
+        "line-opacity": 0.55,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          0.3,
+          5,
+          0.7,
+          8,
+          1.2,
+          12,
+          2.2
+        ]
+      }
+    },
+    {
       "id": "pipelines-casing",
       "type": "line",
       "source": "pipelines",
@@ -22,15 +60,9 @@
         "line-color": [
           "step",
           [
-            "coalesce",
-            [
-              "get",
-              "start_year1"
-            ],
-            -1
+            "get",
+            "start_year1"
           ],
-          "#9aa5b1",
-          1900,
           "#00204d",
           1970,
           "#31446b",
@@ -61,7 +93,11 @@
           12,
           5.5
         ]
-      }
+      },
+      "filter": [
+        "has",
+        "start_year1"
+      ]
     },
     {
       "id": "pipelines",
@@ -72,27 +108,17 @@
         "line-cap": "round",
         "line-join": "round",
         "line-sort-key": [
-          "coalesce",
-          [
-            "get",
-            "start_year1"
-          ],
-          -1
+          "get",
+          "start_year1"
         ]
       },
       "paint": {
         "line-color": [
           "step",
           [
-            "coalesce",
-            [
-              "get",
-              "start_year1"
-            ],
-            -1
+            "get",
+            "start_year1"
           ],
-          "#9aa5b1",
-          1900,
           "#00204d",
           1970,
           "#31446b",
@@ -207,7 +233,11 @@
             ]
           ]
         ]
-      }
+      },
+      "filter": [
+        "has",
+        "start_year1"
+      ]
     }
   ]
 }

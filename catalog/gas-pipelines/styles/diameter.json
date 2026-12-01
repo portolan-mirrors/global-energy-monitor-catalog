@@ -10,6 +10,44 @@
   },
   "layers": [
     {
+      "id": "pipelines-no-value",
+      "type": "line",
+      "source": "pipelines",
+      "source-layer": "gas-pipelines",
+      "filter": [
+        "!",
+        [
+          "has",
+          "diameter_max_mm"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#9aa5b1",
+        "line-opacity": 0.55,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          0.3,
+          5,
+          0.7,
+          8,
+          1.2,
+          12,
+          2.2
+        ]
+      }
+    },
+    {
       "id": "pipelines-casing",
       "type": "line",
       "source": "pipelines",
@@ -22,15 +60,9 @@
         "line-color": [
           "step",
           [
-            "coalesce",
-            [
-              "get",
-              "diameter_max_mm"
-            ],
-            -1
+            "get",
+            "diameter_max_mm"
           ],
-          "#9aa5b1",
-          0,
           "#99d8c9",
           300,
           "#66c2a4",
@@ -59,7 +91,11 @@
           12,
           5.5
         ]
-      }
+      },
+      "filter": [
+        "has",
+        "diameter_max_mm"
+      ]
     },
     {
       "id": "pipelines",
@@ -70,27 +106,17 @@
         "line-cap": "round",
         "line-join": "round",
         "line-sort-key": [
-          "coalesce",
-          [
-            "get",
-            "diameter_max_mm"
-          ],
-          -1
+          "get",
+          "diameter_max_mm"
         ]
       },
       "paint": {
         "line-color": [
           "step",
           [
-            "coalesce",
-            [
-              "get",
-              "diameter_max_mm"
-            ],
-            -1
+            "get",
+            "diameter_max_mm"
           ],
-          "#9aa5b1",
-          0,
           "#99d8c9",
           300,
           "#66c2a4",
@@ -117,15 +143,9 @@
             [
               "step",
               [
-                "coalesce",
-                [
-                  "get",
-                  "diameter_max_mm"
-                ],
-                -1
+                "get",
+                "diameter_max_mm"
               ],
-              0.8,
-              0,
               0.8,
               300,
               1.0,
@@ -144,15 +164,9 @@
             [
               "step",
               [
-                "coalesce",
-                [
-                  "get",
-                  "diameter_max_mm"
-                ],
-                -1
+                "get",
+                "diameter_max_mm"
               ],
-              0.8,
-              0,
               0.8,
               300,
               1.0,
@@ -171,15 +185,9 @@
             [
               "step",
               [
-                "coalesce",
-                [
-                  "get",
-                  "diameter_max_mm"
-                ],
-                -1
+                "get",
+                "diameter_max_mm"
               ],
-              0.8,
-              0,
               0.8,
               300,
               1.0,
@@ -198,15 +206,9 @@
             [
               "step",
               [
-                "coalesce",
-                [
-                  "get",
-                  "diameter_max_mm"
-                ],
-                -1
+                "get",
+                "diameter_max_mm"
               ],
-              0.8,
-              0,
               0.8,
               300,
               1.0,
@@ -219,7 +221,11 @@
             ]
           ]
         ]
-      }
+      },
+      "filter": [
+        "has",
+        "diameter_max_mm"
+      ]
     }
   ]
 }

@@ -10,6 +10,44 @@
   },
   "layers": [
     {
+      "id": "pipelines-no-value",
+      "type": "line",
+      "source": "pipelines",
+      "source-layer": "gas-pipelines",
+      "filter": [
+        "!",
+        [
+          "has",
+          "capacity_bcm_y"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#9aa5b1",
+        "line-opacity": 0.55,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          0.3,
+          5,
+          0.7,
+          8,
+          1.2,
+          12,
+          2.2
+        ]
+      }
+    },
+    {
       "id": "pipelines-casing",
       "type": "line",
       "source": "pipelines",
@@ -22,15 +60,9 @@
         "line-color": [
           "step",
           [
-            "coalesce",
-            [
-              "get",
-              "capacity_bcm_y"
-            ],
-            -1
+            "get",
+            "capacity_bcm_y"
           ],
-          "#9aa5b1",
-          0,
           "#9ecae1",
           1,
           "#4eb3d3",
@@ -59,7 +91,11 @@
           12,
           5.5
         ]
-      }
+      },
+      "filter": [
+        "has",
+        "capacity_bcm_y"
+      ]
     },
     {
       "id": "pipelines",
@@ -82,15 +118,9 @@
         "line-color": [
           "step",
           [
-            "coalesce",
-            [
-              "get",
-              "capacity_bcm_y"
-            ],
-            -1
+            "get",
+            "capacity_bcm_y"
           ],
-          "#9aa5b1",
-          0,
           "#9ecae1",
           1,
           "#4eb3d3",
@@ -203,7 +233,11 @@
             ]
           ]
         ]
-      }
+      },
+      "filter": [
+        "has",
+        "capacity_bcm_y"
+      ]
     }
   ]
 }

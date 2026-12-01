@@ -28,7 +28,7 @@ import duckdb
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
-from gemcommon import (  # noqa: E402
+from gemcommon import (ownership_dir,   # noqa: E402
     CATALOG, LICENSE_URL, PUBLIC_BASE, PUBLISH, RAW, SOURCES, checksum,
     browser_url, citation, pmtiles_layers, snake, tracker, write_collection, write_readme,
 )
@@ -868,7 +868,7 @@ def column_descriptions_boundaries(con, mb: MainBuild, bb: BoundBuild) -> list[d
 # ---------------------------------------------------------------------------
 # 6. Measurements quoted in the prose
 # ---------------------------------------------------------------------------
-OWN_DIR = RAW / "Global-Energy-Ownership-Tracker-November-2026-V1"
+OWN_DIR = ownership_dir()
 
 
 def fmt(n) -> str:
@@ -1181,6 +1181,9 @@ The second file, `coal-mine-boundaries.parquet`, holds {fmt(bb.n_rows)} features
 {own_txt}{hist_txt}- GEM's Global Methane Emitters Tracker (`Coal_Mines_-_Non-closed` sheet) also carries `GEM Mine ID`.
   `has_associated_plume_data` is `Y` on {fmt(x['plume_y'])} rows here, `has_associated_cmm_mitigation_data` on
   {fmt(x['cmm_y'])}, and `has_mine_boundary_and_methane_emissions_sources_data` on {fmt(x['flag_y'])}.
+  The `has_associated_plume_data` flag is GEM's own (CC BY 4.0), but the plume observations it points to
+  are not: GEM's methane tracker states its "Plumes" tab is CC BY-NC-SA 4.0 and also subject to Carbon
+  Mapper's terms of use. This catalog does not mirror that tab.
 
 ## Licensing: read before redistributing
 

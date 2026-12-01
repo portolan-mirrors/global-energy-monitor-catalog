@@ -29,7 +29,7 @@ import duckdb
 import pyarrow.parquet as pq
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from gemcommon import (CATALOG, GEM_LICENSE_PAGE, LICENSE_URL, PUBLIC_BASE,  # noqa: E402
+from gemcommon import (ownership_dir, CATALOG, GEM_LICENSE_PAGE, LICENSE_URL, PUBLIC_BASE,  # noqa: E402
                        PUBLISH, RAW, ROOT, citation, snake, tracker,
                        write_collection, write_readme)
 
@@ -186,6 +186,17 @@ def column_docs(con) -> tuple[list[dict], list[str]]:
                 raise SystemExit(f"column {f.name} has no GEM dictionary entry")
             units, definition = dic[h]
             definition = " ".join(definition.split())
+            # GEM's sheet points at its own row numbers ("see rows 117-126");
+            # those rows are not in this catalog, so list the values instead.
+            if re.search(r"\b[Ss]ee rows? \d", definition):
+                definition = re.sub(r";?\s*[Ss]ee rows? [\d\u2013-]+( below)?( for description( of \w+)?)?\.?", "", definition).strip()
+                top = con.execute(
+                    f'SELECT "{f.name}", count(*) FROM read_parquet(?) WHERE "{f.name}" IS NOT NULL '
+                    "GROUP BY 1 ORDER BY 2 DESC LIMIT 25", [str(PARQUET)]).fetchall()
+                vals = ", ".join(f"`{v}`" for v, _ in top)
+                more = q1(con, f'select count(distinct "{f.name}") from \'{PARQUET}\'') > len(top)
+                definition = (definition.rstrip(".") + ". " if definition else "") + \
+                    f"Values in this release{' (most common first, top 25)' if more else ''}: {vals}"
             desc = definition.rstrip(".") + "."
             if units:
                 desc += f" Units: {units}."
@@ -221,7 +232,7 @@ ERA_BASE = "#c6dbef"
 ACCURACY_COLOURS = {"exact": "#2e9e5b", "approximate": "#e8743b", "Approximate": "#8e1b1b"}
 
 
-def match_expr(field: str, colours: dict, fallback: str = "#999999") -> list:
+def match_expr(field: str, colours: dict, fallback: str = "#e6e2da") -> list:
     out: list = ["match", ["get", field]]
     for k, c in colours.items():
         out += [k, c]
@@ -351,7 +362,7 @@ def measure(con) -> dict:
     m["mw_operating"] = q1(con, f"select round(sum(capacity_mw)) from {P} where status = 'operating'")
     m["start_min"], m["start_max"] = con.sql(f"select min(start_year), max(start_year) from {P}").fetchone()
     # ownership-join facts
-    ent = RAW / "Global-Energy-Ownership-Tracker-November-2026-V1"
+    ent = ownership_dir()
     ao, ae = ent / "Asset_Ownership.parquet", ent / "All_Entities.parquet"
     m["geot_units"] = q1(con, f"""select count(distinct p.gem_unit_phase_id) from {P} p
         join '{ao}' a on a."Asset Unit ID" = p.gem_unit_phase_id""")
@@ -480,9 +491,12 @@ def collection_description(m: dict) -> str:
         f"status, nameplate capacity in MW, start year, technology, owners, parents and the GEM "
         f"location and unit IDs that join to GEM's other trackers and the Global Energy Ownership "
         f"Tracker. One point per row, in WGS84.\n\n"
+        f"License: CC BY 4.0 from GEM, with a caveat GEM states itself: solar rows with a "
+        f"TransitionZero ID were partly sourced under CC BY-NC 4.0, and rows with a wiki-solar "
+        f"ID from a proprietary dataset. They are flagged per row (`transitionzero_sourced`, "
+        f"`wikisolar_sourced`) so commercial users can exclude them.\n\n"
         f"Read the [agent guide](AGENTS.md) before querying: it explains the unit-versus-plant "
-        f"grain, the join keys and the third-party licensing flags "
-        f"(`transitionzero_sourced`, `wikisolar_sourced`). Pick a map style in the data browser "
+        f"grain, the join keys and how to filter on those flags. Pick a map style in the data browser "
         f"to colour by fuel, status, capacity, start year, data center PPA or location accuracy."
     )
 
@@ -534,7 +548,7 @@ by more than one row, so points overlap.
 | `owner_s_gem_entity_id`, `parent_s_gem_entity_id` | this file | `E1` + 11 digits, `; `-separated, each with a `[share%]` suffix | no |
 | `conversion_from_replacement_of_gem_unit_id`, `conversion_to_gem_unit_id` | this file | GEM unit IDs | no |
 
-- Global Energy Ownership Tracker ({'November 2026'} release, a separate GEM workbook):
+- Global Energy Ownership Tracker ({tracker('energy-ownership')['release']} release, a separate GEM workbook):
   its `Asset_Ownership` sheet joins on `Asset Unit ID` = `gem_unit_phase_id` for coal,
   oil and gas and bioenergy units, and on `Asset ID` = `gem_location_id`. In this release
   {fmt(m['geot_units'])} units match by unit ID ({geot}); solar, wind, hydropower, nuclear
@@ -601,7 +615,7 @@ decide; this mirror does not interpret them. To drop the flagged rows, use recip
 
 ## Tested queries
 
-Run in DuckDB 1.5 with `INSTALL httpfs; LOAD httpfs;`. Each was also run against the local
+Run in DuckDB with `INSTALL httpfs; LOAD httpfs;`. Each was also run against the local
 build (all returned rows when this page was built).
 
 {recipe_md}

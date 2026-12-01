@@ -96,8 +96,10 @@ the files.
 
 ## Not yet mirrored
 
-These GEM trackers are licensed the same way and are candidates for later
-collections:
+These GEM trackers are candidates for later collections. Their workbooks state
+CC BY 4.0, with one exception to keep out of any mirror: the Global Methane
+Emitters Tracker's "Plumes" tab is CC BY-NC-SA 4.0 and also subject to Carbon
+Mapper's terms.
 
 {pending}
 
@@ -105,6 +107,11 @@ collections:
 
 All data: © Global Energy Monitor, [CC BY 4.0]({LICENSE_URL}), as stated in
 each workbook's About sheet and on GEM's [license page]({GEM_LICENSE_PAGE}).
+One caveat GEM itself makes: in the power plants collection, solar records
+that carry a TransitionZero ID were partly sourced from TransitionZero's Solar
+Asset Mapper under CC BY-NC 4.0, and records with a wiki-solar ID partly from a
+proprietary dataset. Both are flagged per row; see that collection's
+[agent guide](power-plants/AGENTS.md).
 Each collection's README gives GEM's recommended citation for that tracker.
 GEM does not endorse this mirror. The original workbooks are not redistributed
 here: download them from GEM's tracker pages, which ask for a short

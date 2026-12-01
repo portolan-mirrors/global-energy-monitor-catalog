@@ -9,7 +9,7 @@
   ],
   "id": "power-plants",
   "title": "Global Integrated Power Tracker, September 2026: power plant units and phases worldwide",
-  "description": "Every power plant unit or phase in Global Energy Monitor's Global Integrated Power Tracker, September 2026 release: 183,404 rows at 145,596 locations in 226 countries and areas, across coal, oil/gas, utility-scale solar, wind, hydropower, nuclear, bioenergy and geothermal. Each row carries GEM's status, nameplate capacity in MW, start year, technology, owners, parents and the GEM location and unit IDs that join to GEM's other trackers and the Global Energy Ownership Tracker. One point per row, in WGS84.\n\nRead the [agent guide](AGENTS.md) before querying: it explains the unit-versus-plant grain, the join keys and the third-party licensing flags (`transitionzero_sourced`, `wikisolar_sourced`). Pick a map style in the data browser to colour by fuel, status, capacity, start year, data center PPA or location accuracy.",
+  "description": "Every power plant unit or phase in Global Energy Monitor's Global Integrated Power Tracker, September 2026 release: 183,404 rows at 145,596 locations in 226 countries and areas, across coal, oil/gas, utility-scale solar, wind, hydropower, nuclear, bioenergy and geothermal. Each row carries GEM's status, nameplate capacity in MW, start year, technology, owners, parents and the GEM location and unit IDs that join to GEM's other trackers and the Global Energy Ownership Tracker. One point per row, in WGS84.\n\nLicense: CC BY 4.0 from GEM, with a caveat GEM states itself: solar rows with a TransitionZero ID were partly sourced under CC BY-NC 4.0, and rows with a wiki-solar ID from a proprietary dataset. They are flagged per row (`transitionzero_sourced`, `wikisolar_sourced`) so commercial users can exclude them.\n\nRead the [agent guide](AGENTS.md) before querying: it explains the unit-versus-plant grain, the join keys and how to filter on those flags. Pick a map style in the data browser to colour by fuel, status, capacity, start year, data center PPA or location accuracy.",
   "license": "CC-BY-4.0",
   "keywords": [
     "power plants",
@@ -69,7 +69,7 @@
       ]
     }
   },
-  "updated": "2026-12-01T13:32:49Z",
+  "updated": "2026-12-01T13:54:25Z",
   "gem:release": "September 2026",
   "gem:source_file": "Global Integrated Power September 2026 V2.xlsx",
   "table:primary_geometry": "geometry",
@@ -122,7 +122,7 @@
     },
     {
       "name": "status",
-      "description": "One of eight base status categories, with two additional inferred status variants; see rows 117–126. Source column: \"Status\".",
+      "description": "One of eight base status categories, with two additional inferred status variants. Values in this release: `operating`, `pre-construction`, `announced`, `cancelled`, `construction`, `retired`, `cancelled - inferred 4 y`, `shelved - inferred 2 y`, `shelved`, `mothballed`. Source column: \"Status\".",
       "type": "string"
     },
     {
@@ -137,7 +137,7 @@
     },
     {
       "name": "technology",
-      "description": "See rows 129-190 below for description. Source column: \"Technology\".",
+      "description": "Values in this release (most common first, top 25): `PV`, `Onshore`, `Assumed PV`, `subcritical`, `combined cycle`, `gas turbine`, `unknown`, `conventional storage`, `steam turbine`, `supercritical`, `ultra-supercritical`, `run-of-river`, `pumped storage`, `pressurized water reactor`, `Offshore hard mount`, `internal combustion`, `Offshore mount unknown`, `Offshore floating`, `unknown type`, `Unknown`, `Solar Thermal`, `ICCC`, `binary cycle`, `boiling water reactor`, `small modular reactor`. Source column: \"Technology\".",
       "type": "string"
     },
     {
@@ -152,7 +152,7 @@
     },
     {
       "name": "fuel_combustion_only",
-      "description": "See rows 193-252 below for description of fuels. Source column: \"Fuel (combustion only)\".",
+      "description": "Values in this release (most common first, top 25): `fossil gas: natural gas`, `coal: unknown`, `coal: bituminous`, `bioenergy: refuse (municipal and industrial wastes)`, `fossil gas: natural gas, fossil liquids: fuel oil`, `bioenergy: agricultural waste (solids)`, `coal: lignite`, `fossil gas: LNG`, `coal: subbituminous`, `coal: anthracite`, `fossil gas: natural gas, fossil liquids: diesel`, `bioenergy: wood & other biomass (solids)`, `fossil liquids: heavy fuel oil`, `fossil gas: natural gas, fossil liquids: heavy fuel oil`, `coal: waste coal`, `fossil liquids: diesel`, `fossil liquids: fuel oil`, `bioenergy: agricultural waste (solids), bioenergy: wood & other biomass (solids)`, `industrial by-product: blast furnace gas`, `bioenergy: paper mill wastes`, `bioenergy: refuse (landfill gas)`, `fossil gas: waste heat from natural gas`, `bioenergy: unknown`, `bioenergy: refuse (municipal and industrial wastes), bioenergy: wastewater and sewage sludge (solids or biogas)`, `fossil liquids: heavy fuel oil, fossil gas: natural gas`. Source column: \"Fuel (combustion only)\".",
       "type": "string"
     },
     {
@@ -262,7 +262,7 @@
     },
     {
       "name": "conversion_to_fuel",
-      "description": "Fuel details connected to another GEM tracker, used when a project conversion is planned. See rows 193-252 below for description of fuels. Source column: \"Conversion to (fuel)\".",
+      "description": "Fuel details connected to another GEM tracker, used when a project conversion is planned. Values in this release (most common first, top 25): `fossil gas: natural gas`, `bioenergy: wood & other biomass (solids)`, `fossil gas: natural gas, coal: unknown`, `fossil gas: natural gas, fossil liquids: heavy fuel oil`, `fossil gas: LNG`, `fossil gas: natural gas, coal: bituminous`, `bioenergy: agricultural waste (solids)`, `fossil gas: natural gas, coal: unknown, fossil liquids: fuel oil`, `bioenergy: agricultural waste (solids), bioenergy: wood & other biomass (solids)`, `fossil liquids: heavy fuel oil`, `bioenergy: wood & other biomass (solids), bioenergy: refuse (municipal and industrial wastes)`, `fossil gas: natural gas, fossil liquids: fuel oil`, `fossil gas: natural gas, fossil liquids: heavy fuel oil, coal: unknown`, `bioenergy: wood & other biomass (solids), fossil gas: natural gas`, `fossil gas: LNG, coal: unknown, fossil liquids: diesel`, `bioenergy: wood & other biomass (solids), bioenergy: refuse (municipal and industrial wastes), coal: unknown`, `fossil gas: natural gas, fossil liquids: diesel`, `fossil gas: natural gas, industrial by-product: coke oven gas, industrial by-product: blast furnace gas`, `fossil gas: natural gas, coal: waste coal, fossil liquids: heavy fuel oil, industrial by-product: coke oven gas`, `bioenergy: bio-heavy oil`, `fossil gas: natural gas, bioenergy: unknown`, `bioenergy: paper mill wastes, fossil gas: natural gas, bioenergy: wood & other biomass (solids), coal: bituminous, fossil liquids: fuel oil`, `fossil gas: natural gas, other: hydrogen (green)`, `bioenergy: wood & other biomass (solids), bioenergy: paper mill wastes`, `fossil liquids: petroleum coke`. Source column: \"Conversion to (fuel)\".",
       "type": "string"
     },
     {
@@ -393,8 +393,8 @@
         "style",
         "default"
       ],
-      "file:size": 2691,
-      "file:checksum": "1220104d0188943d163c7aa15963141377aaa6b624940edff74be2c82607567f1cdf"
+      "file:size": 3253,
+      "file:checksum": "1220c9b1a9a194c4206fe25b7256d8253d3765d61809dcc3d63e9fd9ebbed375c6fe"
     },
     "style-status": {
       "href": "./styles/status.json",
@@ -404,8 +404,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 2825,
-      "file:checksum": "1220e419e1529edf65fc204a013b0c8af01800b47201e91101dae43ea974628d261c"
+      "file:size": 3528,
+      "file:checksum": "1220d4ff830e041b52049b30f235f59a48abd25a0c914b4b699be26e1c8f7668cc10"
     },
     "style-capacity-class": {
       "href": "./styles/capacity-class.json",
@@ -415,8 +415,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 2499,
-      "file:checksum": "122057d8f89cd03811212c788bb113daada15a0fb1cf15130cac07e403e1079e7e05"
+      "file:size": 2804,
+      "file:checksum": "1220c4f37446c58f95a486a8e5b201d897ee300f8320e25e46ef740dc81f1daf1165"
     },
     "style-commissioning-era": {
       "href": "./styles/commissioning-era.json",
@@ -426,8 +426,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 4727,
-      "file:checksum": "1220522eacc9d95f9b38475daa0bd22857d6ab3f4405fb5c05d904ab3d918c6c1e48"
+      "file:size": 5136,
+      "file:checksum": "1220ef7d67ea7f5e962dd9068d7cd7064915dcb29510246217e1ed6eefa5441b813c"
     },
     "style-data-center-ppa": {
       "href": "./styles/data-center-ppa.json",
@@ -437,8 +437,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 4627,
-      "file:checksum": "1220391d14df25d6700196a23ad5a0c8e430b0dede13d1f7fadac9a00f6d247975b3"
+      "file:size": 4852,
+      "file:checksum": "122036bb26a2bd61da96d3063dac4b5d630315479b132a50640836b80a67ff3090b3"
     },
     "style-location-accuracy": {
       "href": "./styles/location-accuracy.json",
@@ -448,8 +448,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 2498,
-      "file:checksum": "12209e308be16cec21e032968e2e4f89b2e802ddeb32b62e09c154aee0afec8efc36"
+      "file:size": 2788,
+      "file:checksum": "122026872ae3f3125ab489f11b9208319c4a2e56e328e5446c445f648af2a189bfe6"
     },
     "thumbnail": {
       "href": "./thumbnail.png",

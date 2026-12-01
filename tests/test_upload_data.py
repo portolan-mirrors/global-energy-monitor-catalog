@@ -78,6 +78,12 @@ with tempfile.TemporaryDirectory() as tmp:
     write(root / "staging/tiles/roads.pmtiles")
     write(root / "staging/dem/tile.tif")
 
+    # GEM's original downloads and the raw extracts. The extension gate bars
+    # them: this catalog never redistributes GEM's files (AGENTS.md).
+    write(root / "staging/sources/Global-Coal-Plant-Tracker.xlsx")
+    write(root / "staging/sources/GEM-GGIT-Gas-Pipelines.zip")
+    write(root / "staging/sources/GEM-GGIT-Gas-Pipelines.gpkg")
+
     # Staged scratch. The extension gate bars it.
     write(root / "staging/scratch/roads.geojson")
     write(root / "staging/scratch/notes.md")
@@ -101,8 +107,7 @@ with tempfile.TemporaryDirectory() as tmp:
         "a/prefix/roads/part-0.parquet",
         "a/prefix/roads/part-1.parquet",
         "a/prefix/tiles/roads.pmtiles",
-        "a/prefix/dem/tile.tif",
-    }
+    }  # .tif is barred too: this catalog ships only GeoParquet and PMTiles
     check(keys == expected, f"upload set wrong.\n  extra:   {keys - expected}"
                             f"\n  missing: {expected - keys}")
 

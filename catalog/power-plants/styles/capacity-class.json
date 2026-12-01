@@ -123,15 +123,31 @@
           [
             "zoom"
           ],
-          3,
           0,
-          8,
           0.4,
-          12,
-          0.8
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
         ],
-        "circle-stroke-color": "#ffffff",
-        "circle-stroke-opacity": 0.7
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          "rgba(20,20,20,0.6)",
+          10,
+          "rgba(20,20,20,0.6)",
+          50,
+          "rgba(20,20,20,0.6)",
+          200,
+          "rgba(20,20,20,0.6)",
+          1000,
+          "rgba(255,255,255,0.85)"
+        ]
       }
     }
   ]

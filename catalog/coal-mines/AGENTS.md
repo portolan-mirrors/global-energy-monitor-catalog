@@ -50,6 +50,9 @@ The second file, `coal-mine-boundaries.parquet`, holds 2,116 features for 250 mi
 - GEM's Global Methane Emitters Tracker (`Coal_Mines_-_Non-closed` sheet) also carries `GEM Mine ID`.
   `has_associated_plume_data` is `Y` on 238 rows here, `has_associated_cmm_mitigation_data` on
   173, and `has_mine_boundary_and_methane_emissions_sources_data` on 265.
+  The `has_associated_plume_data` flag is GEM's own (CC BY 4.0), but the plume observations it points to
+  are not: GEM's methane tracker states its "Plumes" tab is CC BY-NC-SA 4.0 and also subject to Carbon
+  Mapper's terms of use. This catalog does not mirror that tab.
 
 ## Licensing: read before redistributing
 

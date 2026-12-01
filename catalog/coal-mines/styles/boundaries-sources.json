@@ -168,7 +168,41 @@
           9.75
         ],
         "circle-opacity": 0.9,
-        "circle-stroke-color": "#2a1c10",
+        "circle-stroke-color": [
+          "step",
+          [
+            "zoom"
+          ],
+          [
+            "match",
+            [
+              "get",
+              "mine_feature_category"
+            ],
+            "degasification system",
+            "rgba(255,255,255,0.85)",
+            "ventilation system",
+            "rgba(255,255,255,0.85)",
+            "other",
+            "rgba(20,20,20,0.6)",
+            "rgba(20,20,20,0.6)"
+          ],
+          13,
+          [
+            "match",
+            [
+              "get",
+              "mine_feature_category"
+            ],
+            "degasification system",
+            "rgba(255,255,255,0.85)",
+            "ventilation system",
+            "rgba(255,255,255,0.85)",
+            "other",
+            "rgba(20,20,20,0.6)",
+            "rgba(20,20,20,0.6)"
+          ]
+        ],
         "circle-stroke-width": [
           "interpolate",
           [
@@ -178,13 +212,14 @@
             "zoom"
           ],
           0,
-          0.2,
-          8,
-          0.5,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
           14,
-          0.9
-        ],
-        "circle-stroke-opacity": 0.55
+          1.2
+        ]
       },
       "filter": [
         "!=",
