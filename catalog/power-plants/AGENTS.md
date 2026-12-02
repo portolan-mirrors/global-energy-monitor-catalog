@@ -70,7 +70,7 @@ And, in the Global Solar Power Tracker About sheet (the source of these rows):
 Both kinds of row are kept here, unchanged. Two derived columns, computed by this
 mirror, mark them:
 
-- `transitionzero_sourced`: Other IDs contain `TZ:`. 18,764 rows (utility-scale solar 18,763, geothermal 1).
+- `transitionzero_sourced`: Other IDs contain `TZ:`. 18,764 rows (geothermal 1, utility-scale solar 18,763).
 - `wikisolar_sourced`: Other IDs contain `WKSL:`. 4,856 rows.
 - 1,278 rows are both; 22,342 rows have at least one flag; 161,062 have neither.
 
@@ -214,7 +214,7 @@ changed, no row is dropped, and the workbook's report sheets are not included. T
 tylertoo tiles tile-input.parquet power-plants.pmtiles \
   --layer-name power-plants \
   --max-zoom 10 \
-  --drop-rate 1.9 \
+  --drop-rate 1.3 \
   --memory-limit 700MB \
   --sort-key capacity_mw \
   --sort-direction desc \

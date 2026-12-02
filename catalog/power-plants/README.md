@@ -45,14 +45,14 @@ WHERE NOT transitionzero_sourced AND NOT wikisolar_sourced;
 
 `power-plants.pmtiles` holds layer `power-plants` at zoom 0 to 10 (tylertoo). Coarse zooms
 are thinned with capacity as the priority; every row is present at zoom 10. Largest tile at zoom 0:
-14.2 KB; zoom 3: 15.0 KB.
+180.5 KB; zoom 3: 206.4 KB.
 
 ## Files
 
 | Asset | File | Size |
 |---|---|---|
 | GeoParquet | [`power-plants.parquet`](https://data.source.coop/portolan-mirrors/global-energy-monitor/power-plants/power-plants.parquet) | 11.8 MB |
-| PMTiles | [`power-plants.pmtiles`](https://data.source.coop/portolan-mirrors/global-energy-monitor/power-plants/power-plants.pmtiles) | 35.6 MB |
+| PMTiles | [`power-plants.pmtiles`](https://data.source.coop/portolan-mirrors/global-energy-monitor/power-plants/power-plants.pmtiles) | 49.9 MB |
 
 Row count: see `table:row_count` in [collection.json](collection.json).
 Column meanings: `table:columns` in the same file, and the

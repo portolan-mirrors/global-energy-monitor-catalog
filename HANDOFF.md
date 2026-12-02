@@ -1,12 +1,21 @@
 # HANDOFF — finish, publish, and keep going
 
-Written 2026-12-01 at the end of the session that built this repo. Read
+Written 2026-12-01 at the end of the session that built this repo. Updated
+2026-12-02 before the work moved to another computer. Read
 `AGENTS.md` first (repo rules), then this file. Delete this file once every
 box below is ticked and the catalog is live.
 
 ## State right now
 
-- Two local commits, **no git remote**. Nothing has been pushed or published.
+- The repo is on GitHub at `portolan-mirrors/global-energy-monitor-catalog`
+  (Step 1 is done). Nothing is published to Source Cooperative yet.
+- The gitignored data does not come with a clone. The user moves it by zip:
+  `sources/`, `staging/publish/` and `staging/raw/`. Unzip it into the repo
+  root before you build or upload. Do not commit any of it.
+- power-plants tiles use `DROP_RATE = "1.3"` (was 1.9) in
+  `tools/collections/build_power-plants.py`. The user wanted more points at
+  low zooms. The rebuilt `staging/publish/power-plants/power-plants.pmtiles`
+  is 49.9 MB and matches the committed checksum.
 - Four collections are built and pass every gate: `power-plants`, `coal-mines`,
   `gas-pipelines`, `lng-terminals`. Built data is in `staging/publish/`
   (gitignored, ~60 MB). GEM's original downloads are in `sources/` (gitignored,
@@ -22,15 +31,28 @@ box below is ticked and the catalog is live.
 
 ```bash
 python3.12 -m venv .venv && . .venv/bin/activate
+pip install "geoparquet-io>=1.8"   # first: one combined install fails to resolve
 pip install -r requirements.txt
 python tests/run_all.py          # should end "all gates passed"
 ```
+
+`pip install -r requirements.txt` in one step ends in `ResolutionImpossible`.
+Install `geoparquet-io` first, then the rest. `tests/test_conformance.py` runs
+the first `rashid` on PATH, so activate the venv or put a global rashid 0.4.x
+first.
+
+To view the catalog locally in portolan-browser, serve one folder that holds
+both `catalog/` and the `staging/publish/<id>/` data files. The asset hrefs are
+relative, so the data must sit next to each `collection.json`. The server must
+send CORS headers and support HTTP Range requests for PMTiles. Then run
+`SB_catalogUrl=http://localhost:8000/catalog.json npm start` in the browser
+checkout.
 
 Tiling uses **tylertoo**, never tippecanoe (maintainer decision). The builders
 find `tylertoo`/`gpio` next to `sys.executable`, so run them with the venv
 python.
 
-## Step 1: Create the GitHub repo and push
+## Step 1: Create the GitHub repo and push (done 2026-12-02)
 
 Ask the user before creating it. The planned home is
 `portolan-mirrors/global-energy-monitor-catalog`. The hrefs already point
@@ -142,7 +164,10 @@ drift and the live documented queries.
 7. CI's `CI_LIGHT` run skips the data-dependent style and query checks. The
    weekly drift job covers queries live. Consider a style check against live
    GeoParquet too.
-8. Gas tiles stop at z9 and LNG tiles at z7, set by tylertoo `auto`. Fine for
+8. The "top 25 values" lists in `collection.json` column descriptions order
+   tied counts differently on each run. Add a secondary sort key so a rebuild
+   gives no diff.
+9. Gas tiles stop at z9 and LNG tiles at z7, set by tylertoo `auto`. Fine for
    now; revisit if people zoom in on routes.
 
 ## Step 6: Next collections

@@ -103,7 +103,8 @@ TILE_PROPS = ["type", "status", "capacity_mw", "start_year", "technology",
               "location_accuracy", "data_center_ppa", "gem_location_id",
               "gem_unit_phase_id", "tile_dc_ppa"]
 MAX_ZOOM = 10
-TYLERTOO_ARGS = ["--layer-name", CID, "--max-zoom", MAX_ZOOM, "--drop-rate", "1.9",
+DROP_RATE = "1.3"  # lower keeps more points at z0-z5 (1.9 left a few hundred at z0)
+TYLERTOO_ARGS = ["--layer-name", CID, "--max-zoom", MAX_ZOOM, "--drop-rate", DROP_RATE,
                  "--memory-limit", "700MB", "--sort-key", "capacity_mw",
                  "--sort-direction", "desc", "--entry-zoom", "tile_dc_ppa:1=2"]
 
@@ -128,7 +129,7 @@ def build_pmtiles() -> dict:
 
 def tylertoo_doc_command() -> str:
     parts = ["tylertoo tiles tile-input.parquet power-plants.pmtiles"]
-    parts += [f"--layer-name {CID}", f"--max-zoom {MAX_ZOOM}", "--drop-rate 1.9",
+    parts += [f"--layer-name {CID}", f"--max-zoom {MAX_ZOOM}", f"--drop-rate {DROP_RATE}",
               "--memory-limit 700MB", "--sort-key capacity_mw", "--sort-direction desc",
               "--entry-zoom tile_dc_ppa:1=2", "--spill-dir ./spill"]
     parts += [f"--include-property {p}" for p in TILE_PROPS]

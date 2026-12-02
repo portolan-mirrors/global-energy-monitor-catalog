@@ -7,7 +7,7 @@
   "id": "global-energy-monitor",
   "title": "Global Energy Monitor trackers",
   "description": "Asset-level data on the world's energy infrastructure from [Global Energy Monitor](https://globalenergymonitor.org/) (GEM), mirrored as cloud-native GeoParquet and PMTiles with map styles. Each collection is one GEM tracker release: power plants of every fuel, coal mines with mapped mine boundaries, gas pipelines and LNG terminals, each with status, capacity, owner and GEM's own IDs for joining across trackers. GEM researches every record from government, company and media sources and releases the data under CC BY 4.0. This is a mirror; GEM's tracker pages are the authoritative source and the place to download the original workbooks. Read the [agent guide](AGENTS.md) before you query.",
-  "updated": "2026-12-01T13:54:57Z",
+  "updated": "2026-12-01T16:54:42Z",
   "links": [
     {
       "rel": "self",

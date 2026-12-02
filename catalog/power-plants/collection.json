@@ -69,7 +69,7 @@
       ]
     }
   },
-  "updated": "2026-12-01T13:54:25Z",
+  "updated": "2026-12-01T16:54:42Z",
   "gem:release": "September 2026",
   "gem:source_file": "Global Integrated Power September 2026 V2.xlsx",
   "table:primary_geometry": "geometry",
@@ -152,7 +152,7 @@
     },
     {
       "name": "fuel_combustion_only",
-      "description": "Values in this release (most common first, top 25): `fossil gas: natural gas`, `coal: unknown`, `coal: bituminous`, `bioenergy: refuse (municipal and industrial wastes)`, `fossil gas: natural gas, fossil liquids: fuel oil`, `bioenergy: agricultural waste (solids)`, `coal: lignite`, `fossil gas: LNG`, `coal: subbituminous`, `coal: anthracite`, `fossil gas: natural gas, fossil liquids: diesel`, `bioenergy: wood & other biomass (solids)`, `fossil liquids: heavy fuel oil`, `fossil gas: natural gas, fossil liquids: heavy fuel oil`, `coal: waste coal`, `fossil liquids: diesel`, `fossil liquids: fuel oil`, `bioenergy: agricultural waste (solids), bioenergy: wood & other biomass (solids)`, `industrial by-product: blast furnace gas`, `bioenergy: paper mill wastes`, `bioenergy: refuse (landfill gas)`, `fossil gas: waste heat from natural gas`, `bioenergy: unknown`, `bioenergy: refuse (municipal and industrial wastes), bioenergy: wastewater and sewage sludge (solids or biogas)`, `fossil liquids: heavy fuel oil, fossil gas: natural gas`. Source column: \"Fuel (combustion only)\".",
+      "description": "Values in this release (most common first, top 25): `fossil gas: natural gas`, `coal: unknown`, `coal: bituminous`, `bioenergy: refuse (municipal and industrial wastes)`, `fossil gas: natural gas, fossil liquids: fuel oil`, `bioenergy: agricultural waste (solids)`, `coal: lignite`, `fossil gas: LNG`, `coal: subbituminous`, `coal: anthracite`, `fossil gas: natural gas, fossil liquids: diesel`, `bioenergy: wood & other biomass (solids)`, `fossil liquids: heavy fuel oil`, `coal: waste coal`, `fossil gas: natural gas, fossil liquids: heavy fuel oil`, `fossil liquids: diesel`, `fossil liquids: fuel oil`, `bioenergy: agricultural waste (solids), bioenergy: wood & other biomass (solids)`, `industrial by-product: blast furnace gas`, `bioenergy: paper mill wastes`, `bioenergy: refuse (landfill gas)`, `fossil gas: waste heat from natural gas`, `bioenergy: unknown`, `bioenergy: refuse (municipal and industrial wastes), bioenergy: wastewater and sewage sludge (solids or biogas)`, `fossil liquids: heavy fuel oil, fossil gas: natural gas`. Source column: \"Fuel (combustion only)\".",
       "type": "string"
     },
     {
@@ -262,7 +262,7 @@
     },
     {
       "name": "conversion_to_fuel",
-      "description": "Fuel details connected to another GEM tracker, used when a project conversion is planned. Values in this release (most common first, top 25): `fossil gas: natural gas`, `bioenergy: wood & other biomass (solids)`, `fossil gas: natural gas, coal: unknown`, `fossil gas: natural gas, fossil liquids: heavy fuel oil`, `fossil gas: LNG`, `fossil gas: natural gas, coal: bituminous`, `bioenergy: agricultural waste (solids)`, `fossil gas: natural gas, coal: unknown, fossil liquids: fuel oil`, `bioenergy: agricultural waste (solids), bioenergy: wood & other biomass (solids)`, `fossil liquids: heavy fuel oil`, `bioenergy: wood & other biomass (solids), bioenergy: refuse (municipal and industrial wastes)`, `fossil gas: natural gas, fossil liquids: fuel oil`, `fossil gas: natural gas, fossil liquids: heavy fuel oil, coal: unknown`, `bioenergy: wood & other biomass (solids), fossil gas: natural gas`, `fossil gas: LNG, coal: unknown, fossil liquids: diesel`, `bioenergy: wood & other biomass (solids), bioenergy: refuse (municipal and industrial wastes), coal: unknown`, `fossil gas: natural gas, fossil liquids: diesel`, `fossil gas: natural gas, industrial by-product: coke oven gas, industrial by-product: blast furnace gas`, `fossil gas: natural gas, coal: waste coal, fossil liquids: heavy fuel oil, industrial by-product: coke oven gas`, `bioenergy: bio-heavy oil`, `fossil gas: natural gas, bioenergy: unknown`, `bioenergy: paper mill wastes, fossil gas: natural gas, bioenergy: wood & other biomass (solids), coal: bituminous, fossil liquids: fuel oil`, `fossil gas: natural gas, other: hydrogen (green)`, `bioenergy: wood & other biomass (solids), bioenergy: paper mill wastes`, `fossil liquids: petroleum coke`. Source column: \"Conversion to (fuel)\".",
+      "description": "Fuel details connected to another GEM tracker, used when a project conversion is planned. Values in this release (most common first, top 25): `fossil gas: natural gas`, `bioenergy: wood & other biomass (solids)`, `fossil gas: natural gas, coal: unknown`, `fossil gas: natural gas, fossil liquids: heavy fuel oil`, `fossil gas: LNG`, `fossil gas: natural gas, coal: bituminous`, `fossil gas: natural gas, coal: unknown, fossil liquids: fuel oil`, `bioenergy: agricultural waste (solids)`, `bioenergy: agricultural waste (solids), bioenergy: wood & other biomass (solids)`, `fossil liquids: heavy fuel oil`, `bioenergy: wood & other biomass (solids), bioenergy: refuse (municipal and industrial wastes)`, `fossil gas: natural gas, fossil liquids: fuel oil`, `bioenergy: wood & other biomass (solids), fossil gas: natural gas`, `fossil gas: natural gas, fossil liquids: heavy fuel oil, coal: unknown`, `bioenergy: bio-heavy oil`, `fossil gas: LNG, coal: unknown, fossil liquids: diesel`, `bioenergy: paper mill wastes, fossil gas: natural gas, bioenergy: wood & other biomass (solids), coal: bituminous, fossil liquids: fuel oil`, `fossil gas: natural gas, industrial by-product: coke oven gas, industrial by-product: blast furnace gas`, `fossil gas: natural gas, bioenergy: unknown`, `fossil gas: natural gas, other: hydrogen (green)`, `fossil gas: natural gas, coal: waste coal, fossil liquids: heavy fuel oil, industrial by-product: coke oven gas`, `fossil liquids: petroleum coke`, `bioenergy: wood & other biomass (solids), bioenergy: refuse (municipal and industrial wastes), coal: unknown`, `bioenergy: wood & other biomass (solids), bioenergy: paper mill wastes`, `fossil gas: natural gas, fossil liquids: diesel`. Source column: \"Conversion to (fuel)\".",
       "type": "string"
     },
     {
@@ -377,8 +377,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 35614668,
-      "file:checksum": "122031b602b5aeb8bea4348f39c03703d8e745940bff3ccd7a787dbf1de890793af8",
+      "file:size": 49895779,
+      "file:checksum": "1220a99126ebbb541da80a28661a465fd67f0bbbe582095d5d40e43a5a2fb1a48880",
       "pmtiles:layers": [
         "power-plants"
       ],
@@ -458,8 +458,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 297037,
-      "file:checksum": "1220963fca0c3f46357769ae7b9b616554ed6fdec3502aeaf96d5c7e41bf719f688d",
+      "file:size": 295933,
+      "file:checksum": "1220e6d280fc329c75cac2c39263272439dc925fa5000cc25887199a5b87a5eff579",
       "description": "Preview image rendered from the default fuel-type style."
     }
   },
