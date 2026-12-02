@@ -44,10 +44,7 @@ import duckdb
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from gemcommon import catalog_dir, coll_url, publish_dir  # noqa: E402
-from gemcommon import (  # noqa: E402
-    CATALOG, LICENSE_URL, PUBLIC_BASE, PUBLISH, RAW, checksum, citation,
-    raw_dir, snake, tracker, write_collection, write_readme,
-)
+from gemcommon import checksum, raw_dir, tracker, write_collection, write_readme  # noqa: E402
 
 ID = "gas-finance"
 T = tracker(ID)
@@ -864,7 +861,6 @@ See also [coal-finance](../coal-finance/README.md) for the equivalent financing 
 
 
 def write_agents(con, x: dict, tiles: dict, recipe_rows: list) -> None:
-    rel = x
     recipe_md = "\n\n".join(
         f"### {i}. {t}\n\n{w} Returned {dict(recipe_rows)[t]} rows when tested.\n\n```sql\n{recipe_sql(sql)}\n```"
         for i, (t, w, sql) in enumerate(RECIPES, 1)

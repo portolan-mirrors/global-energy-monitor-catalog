@@ -30,9 +30,9 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from gemcommon import coll_path  # noqa: E402
 from gemcommon import catalog_dir, coll_url, publish_dir  # noqa: E402
-from gemcommon import (ownership_dir,   # noqa: E402
-    CATALOG, LICENSE_URL, PUBLIC_BASE, PUBLISH, RAW, SOURCES, checksum,
-    browser_url, citation, pmtiles_layers, snake, tracker, write_collection, write_readme,
+from gemcommon import (  # noqa: E402
+    ownership_dir, LICENSE_URL, PUBLIC_BASE, RAW, SOURCES, checksum, browser_url, citation,
+    pmtiles_layers, snake, tracker, write_collection, write_readme,
 )
 
 CID = "coal-mines"

@@ -23,9 +23,9 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from gemcommon import coll_path  # noqa: E402
 from gemcommon import catalog_dir, coll_url, publish_dir  # noqa: E402
-from gemcommon import (ownership_dir,   # noqa: E402
-    CATALOG, PUBLIC_BASE, PUBLISH, RAW, browser_url,
-    snake, source_file, theme, tracker, write_collection, write_readme,
+from gemcommon import (  # noqa: E402
+    ownership_dir, PUBLIC_BASE, PUBLISH, RAW, browser_url, snake, source_file, theme, tracker,
+    write_collection, write_readme,
 )
 
 ID = "gas-pipelines"

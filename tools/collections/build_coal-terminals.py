@@ -36,9 +36,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from gemcommon import browser_url, coll_path  # noqa: E402
 from gemcommon import catalog_dir, coll_url, publish_dir  # noqa: E402
-from gemcommon import (  # noqa: E402
-    CATALOG, PUBLIC_BASE, PUBLISH, RAW, snake, tracker, write_collection, write_readme,
-)
+from gemcommon import RAW, snake, tracker, write_collection, write_readme  # noqa: E402
 
 ID = "coal-terminals"
 T = tracker(ID)

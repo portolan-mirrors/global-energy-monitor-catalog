@@ -37,10 +37,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from gemcommon import catalog_dir, coll_url, publish_dir  # noqa: E402
-from gemcommon import (  # noqa: E402
-    CATALOG, GEM_LICENSE_PAGE, LICENSE_URL, PUBLIC_BASE, PUBLISH, RAW, raw_dir, snake,
-    tracker, write_collection, write_readme,
-)
+from gemcommon import raw_dir, snake, tracker, write_collection, write_readme  # noqa: E402
 
 ID = "solar"
 T = tracker(ID)
@@ -236,7 +233,6 @@ def build_parquet() -> dict:
 
 def distributed_profile() -> dict:
     """Facts about the excluded Distributed_1_MW sheet, quoted in the docs."""
-    con = duckdb.connect()
     df = pd.read_parquet(RAW_DISTRIBUTED)
     return {
         "rows": len(df),

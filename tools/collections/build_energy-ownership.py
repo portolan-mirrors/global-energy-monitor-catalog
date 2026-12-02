@@ -39,8 +39,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from gemcommon import catalog_dir, coll_url, publish_dir  # noqa: E402
 from gemcommon import (  # noqa: E402
-    CATALOG, PUBLIC_BASE, PUBLISH, ownership_dir,
-    checksum, snake, tracker, write_collection, write_readme,
+    ownership_dir, checksum, snake, tracker, write_collection, write_readme,
 )
 
 ID = "energy-ownership"
@@ -924,7 +923,6 @@ def write_docs(m: dict, tiles: dict, tables: dict, columns: list[dict], styles: 
 
 
 def write_readme_file(m: dict, url_main: str, unmatched_txt: str) -> None:
-    rel = T["release"]
     body = f"""
 The Global Energy Ownership Tracker has no coordinates. It names assets by the same ID scheme GEM's other
 trackers use, and owners by a GEM entity ID.

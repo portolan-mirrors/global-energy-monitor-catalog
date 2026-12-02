@@ -29,7 +29,6 @@ reported.
 from __future__ import annotations
 
 import json
-import re
 import shutil
 import subprocess
 import sys
@@ -42,8 +41,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from gemcommon import catalog_dir, coll_url, publish_dir  # noqa: E402
 from gemcommon import (  # noqa: E402
-    CATALOG, LICENSE_URL, PUBLIC_BASE, PUBLISH, RAW, checksum,
-    citation, pmtiles_layers, raw_dir, snake, theme, tracker, write_collection, write_readme,
+    LICENSE_URL, PUBLIC_BASE, checksum, citation, pmtiles_layers, raw_dir, snake, theme,
+    tracker, write_collection, write_readme,
 )
 
 CID = "oil-gas-extraction"
@@ -238,7 +237,6 @@ def build_main(con, outl: Outlines) -> MainBuild:
     mb = MainBuild()
     cols = con.execute(f"DESCRIBE SELECT * FROM read_parquet({lit(str(MAIN_SHEET))})").fetchall()
     headers = [c[0] for c in cols]
-    types = {c[0]: c[1] for c in cols}
 
     out_names: dict[str, str] = {}
     for h in headers:

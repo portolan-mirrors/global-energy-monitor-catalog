@@ -40,8 +40,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 from gemcommon import coll_path  # noqa: E402
 from gemcommon import catalog_dir, coll_url, publish_dir  # noqa: E402
 from gemcommon import (  # noqa: E402
-    CATALOG, LICENSE_URL, PUBLIC_BASE, PUBLISH, RAW, checksum,
-    browser_url, citation, pmtiles_layers, snake, tracker, write_collection, write_readme,
+    LICENSE_URL, PUBLIC_BASE, RAW, checksum, browser_url, citation, pmtiles_layers, snake,
+    tracker, write_collection, write_readme,
 )
 
 CID = "methane-emitters"

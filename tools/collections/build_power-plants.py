@@ -30,9 +30,10 @@ import pyarrow.parquet as pq
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from gemcommon import catalog_dir, coll_url, publish_dir  # noqa: E402
-from gemcommon import (ownership_dir, CATALOG, GEM_LICENSE_PAGE, LICENSE_URL, PUBLIC_BASE,  # noqa: E402
-                       PUBLISH, RAW, ROOT, citation, snake, theme, tracker,
-                       write_collection, write_readme)
+from gemcommon import (  # noqa: E402
+    ownership_dir, GEM_LICENSE_PAGE, LICENSE_URL, PUBLIC_BASE, RAW, ROOT, citation, snake,
+    theme, tracker, write_collection, write_readme,
+)
 
 CID = "power-plants"
 TRK = tracker(CID)

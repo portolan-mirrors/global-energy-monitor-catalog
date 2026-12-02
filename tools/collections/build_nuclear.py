@@ -24,14 +24,11 @@ import sys
 from pathlib import Path
 
 import duckdb
-import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from gemcommon import catalog_dir, coll_url, publish_dir  # noqa: E402
-from gemcommon import (  # noqa: E402
-    CATALOG, PUBLIC_BASE, PUBLISH, RAW, raw_dir, snake, tracker, write_collection, write_readme,
-)
+from gemcommon import raw_dir, snake, tracker, write_collection, write_readme  # noqa: E402
 
 ID = "nuclear"
 T = tracker(ID)
