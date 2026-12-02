@@ -65,14 +65,13 @@ jobs:
           sts-endpoint: https://data.source.coop/.sts
           aws-region: us-west-2
 
-      # Through the OIDC role, write the real bucket directly: no gateway
-      # endpoint, no named profile (the same door geoboundaries-catalog's
-      # catalog.publish.yaml documents for CI).
+      # The OIDC credentials are valid at the Source Cooperative data proxy,
+      # not at the AWS bucket behind it. So CI keeps the write_prefix and the
+      # endpoint_url from catalog.publish.yaml. It overrides the profile only,
+      # because the runner has no AWS config file.
       - name: Publish the metadata
         env:
           PUBLISH_PROFILE: ""
-          PUBLISH_ENDPOINT_URL: ""
-          PUBLISH_WRITE_PREFIX: s3://us-west-2.opendata.source.coop/portolan-mirrors/global-energy-monitor-catalog
         run: |
           python tools/publish.py            # dry run, printed to the log
           python tools/publish.py --confirm
