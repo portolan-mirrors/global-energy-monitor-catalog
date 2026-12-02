@@ -757,7 +757,6 @@ def readme_dictionary(con) -> dict[str, tuple[str, str | None]]:
 
 def column_descriptions_main(con, mb: MainBuild) -> list[dict]:
     d = readme_dictionary(con)
-    m = lit(str(DATA))
     cols = []
     for c in mb.columns:
         n, typ = c["name"], c["type"]

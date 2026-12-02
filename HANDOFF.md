@@ -133,6 +133,10 @@ Source Cooperative OIDC. To enable it:
   has **not been run yet**. Watch its first run. The role ARN form
   `arn:aws:iam::<id>:role/FullAccess` is copied from pergamino and is unverified
   for portolan-mirrors.
+- The first push (2026-12-02) started Publish. That run failed at
+  `check_sync.py --data-only`, because the bucket has no data yet. It
+  uploaded nothing. Expect the same failure until Step 3 is done and the
+  credentials exist.
 - Action SHAs were copied from the template and pergamino. The `setup-python`
   pin `6d4fd22b…` came from the template's ci.yml, labelled v7. Confirm it
   resolves on the first CI run.

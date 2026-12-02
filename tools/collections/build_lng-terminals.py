@@ -135,7 +135,7 @@ def build_parquet() -> dict:
             continue
         name = snake(header)
         gem = defs.get(header)
-        desc = gem if gem else f"GEM's About sheet does not define this column."
+        desc = gem if gem else "GEM's About sheet does not define this column."
         if header in ADDENDA:
             desc += " " + ADDENDA[header]
         q = f'"{header}"'
@@ -778,7 +778,6 @@ def main() -> int:
     cross = crosscheck_gpkg()
     for c in cross:
         log("gpkg: " + c)
-    thumbnail_ready = (CDIR / "thumbnail.png").exists()
     write_docs(info, tiles, f, cross)       # first pass registers everything but a missing thumbnail
     thumbnail()
     write_docs(info, tiles, f, cross)       # second pass registers the thumbnail asset

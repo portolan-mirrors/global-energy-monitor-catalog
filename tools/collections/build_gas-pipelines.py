@@ -9,7 +9,6 @@ Every number quoted in the prose is computed here at build time.
 """
 from __future__ import annotations
 
-import datetime as dt
 import json
 import re
 import shlex
@@ -23,7 +22,7 @@ import duckdb
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from gemcommon import (ownership_dir,   # noqa: E402
-    CATALOG, PUBLIC_BASE, PUBLISH, RAW, browser_url, json_url, pmtiles_layers,
+    CATALOG, PUBLIC_BASE, PUBLISH, RAW, browser_url,
     snake, source_file, tracker, write_collection, write_readme,
 )
 
@@ -196,8 +195,6 @@ def compare_with_workbook(con, headers: list[str]) -> dict:
     out: dict = {"available": True, "rows_sheet": w.execute("SELECT count(*) FROM w").fetchone()[0],
                  "missing_in_sheet": [h for h in headers if h not in wcols],
                  "missing_in_gpkg": [c for c in wcols if c not in headers]}
-    a = {r[0]: r[1:] for r in con.execute(
-        "SELECT ProjectID, * EXCLUDE (fid, geom, ProjectID) FROM s").fetchall()} if False else None
     ids_g = {r[0] for r in con.execute("SELECT ProjectID FROM s").fetchall()}
     ids_w = {r[0] for r in w.execute("SELECT ProjectID FROM w").fetchall()}
     out["ids_only_gpkg"] = len(ids_g - ids_w)
@@ -372,7 +369,6 @@ def make_styles() -> list[dict]:
     sd.mkdir(parents=True, exist_ok=True)
     for old in sd.glob("*.json"):
         old.unlink()
-    status_order = ["case"] if False else None
     sort_status = ["match", ["get", "status"], "operating", 0, "retired", 0, "mothballed", 1, "idle", 1,
                    "cancelled", 1, "shelved", 2, "proposed", 3, "construction", 4, 0]
     docs = []
