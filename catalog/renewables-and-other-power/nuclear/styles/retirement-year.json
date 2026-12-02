@@ -1,0 +1,209 @@
+{
+  "version": 8,
+  "name": "Nuclear units by retirement year",
+  "metadata": {
+    "portolan:collection": "nuclear"
+  },
+  "sources": {
+    "nuclear": {
+      "type": "vector",
+      "url": "pmtiles://../nuclear.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "no-retirement",
+      "type": "circle",
+      "source": "nuclear",
+      "source-layer": "nuclear",
+      "paint": {
+        "circle-color": "#cfd8dc",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          1.0,
+          5,
+          2.0,
+          9,
+          3.5
+        ],
+        "circle-opacity": 0.55,
+        "circle-stroke-color": "#3a0d16",
+        "circle-stroke-width": 0.3,
+        "circle-stroke-opacity": 0.5
+      },
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          0
+        ]
+      },
+      "filter": [
+        "!",
+        [
+          "has",
+          "retirement_year"
+        ]
+      ]
+    },
+    {
+      "id": "units",
+      "type": "circle",
+      "source": "nuclear",
+      "source-layer": "nuclear",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "retirement_year"
+          ],
+          "#0d3b66",
+          1990,
+          "#1d6fa5",
+          2000,
+          "#3f9bc4",
+          2010,
+          "#7fc6e0",
+          2020,
+          "#b8e2ee",
+          2030,
+          "#e0f4f9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              500
+            ],
+            0,
+            1.2,
+            500,
+            2.0,
+            1500,
+            3.2
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              500
+            ],
+            0,
+            2.5,
+            500,
+            4.0,
+            1500,
+            6.5
+          ],
+          9,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              500
+            ],
+            0,
+            4.0,
+            500,
+            6.5,
+            1500,
+            10.0
+          ]
+        ],
+        "circle-opacity": 0.88,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "retirement_year"
+          ],
+          "rgba(255,255,255,0.85)",
+          1990,
+          "rgba(255,255,255,0.85)",
+          2000,
+          "rgba(20,20,20,0.6)",
+          2010,
+          "rgba(20,20,20,0.6)",
+          2020,
+          "rgba(20,20,20,0.6)",
+          2030,
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          0
+        ]
+      },
+      "filter": [
+        "has",
+        "retirement_year"
+      ]
+    }
+  ]
+}

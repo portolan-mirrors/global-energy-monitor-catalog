@@ -1,0 +1,83 @@
+{
+  "version": 8,
+  "name": "Gas power plant or LNG terminal",
+  "metadata": {
+    "description": "Dark teal marks gas power plant finance rows that joined to power-plants. Pale teal marks LNG terminal finance rows that joined to lng-terminals."
+  },
+  "sources": {
+    "gas-finance": {
+      "type": "vector",
+      "url": "pmtiles://../gas-finance.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "gas-finance-asset-type",
+      "type": "circle",
+      "source": "gas-finance",
+      "source-layer": "gas-finance",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "asset_type"
+          ],
+          "Gas power plant",
+          "#01665e",
+          "LNG terminal",
+          "#80cdc1",
+          "#9fa3a8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.2,
+          3,
+          2.0,
+          6,
+          3.4,
+          10,
+          6.0
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "asset_type"
+          ],
+          "Gas power plant",
+          "rgba(255,255,255,0.85)",
+          "LNG terminal",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

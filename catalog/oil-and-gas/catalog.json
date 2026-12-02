@@ -1,0 +1,121 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "oil-and-gas",
+  "title": "Oil and gas trackers",
+  "description": "GEM puts more than half of world energy supply on oil and gas, and treats each new field and pipeline as both a climate risk and a stranded-asset risk. This is the largest subcatalog here, and it follows the fuel end to end. [Oil and gas extraction](oil-gas-extraction/README.md) holds the fields, with GEM's own field outlines as a polygon layer where it publishes them. [Gas pipelines](gas-pipelines/README.md) and [oil and NGL pipelines](oil-ngl-pipelines/README.md) hold the routes as lines, from GEM's own GeoPackage. [LNG terminals](lng-terminals/README.md) holds the import and export terminals, [LNG carriers](lng-carriers/README.md) the ships that run between them, and [oil and gas plants](oil-gas-plants/README.md) the power stations that burn the fuel. GEM publishes the pipelines, the terminals and the carriers as one tracker, the Global Gas Infrastructure Tracker, and splits the oil and NGL pipelines into the Global Oil Infrastructure Tracker. Each is a separate collection here because each has its own geometry and its own row unit.",
+  "updated": "2026-12-02T14:47:29Z",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/catalog.json",
+      "type": "application/json",
+      "title": "Oil and gas trackers"
+    },
+    {
+      "rel": "icon",
+      "href": "../_assets/icons/oil-and-gas.png",
+      "type": "image/png",
+      "title": "Oil and gas trackers icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Oil and gas trackers README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Oil and gas trackers agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://globalenergymonitor.org/oil-and-gas",
+      "type": "text/html",
+      "title": "Oil and gas, Global Energy Monitor (theme page)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/catalog.json",
+      "type": "text/html",
+      "title": "Oil and gas trackers in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "child",
+      "href": "./gas-pipelines/collection.json",
+      "type": "application/json",
+      "title": "Global Gas Infrastructure Tracker: gas pipelines (October 2026)"
+    },
+    {
+      "rel": "child",
+      "href": "./lng-terminals/collection.json",
+      "type": "application/json",
+      "title": "LNG terminals (units): Global Gas Infrastructure Tracker, October 2026"
+    },
+    {
+      "rel": "child",
+      "href": "./oil-gas-plants/collection.json",
+      "type": "application/json",
+      "title": "Oil and gas power plants (units): Global Oil and Gas Plant Tracker, August 2026"
+    },
+    {
+      "rel": "child",
+      "href": "./oil-gas-extraction/collection.json",
+      "type": "application/json",
+      "title": "Global Oil and Gas Extraction Tracker: fields and field outlines (March 2026)"
+    },
+    {
+      "rel": "child",
+      "href": "./oil-ngl-pipelines/collection.json",
+      "type": "application/json",
+      "title": "Global Oil Infrastructure Tracker: oil and NGL pipelines (June 2026)"
+    },
+    {
+      "rel": "child",
+      "href": "./lng-carriers/collection.json",
+      "type": "application/json",
+      "title": "LNG carriers, at their build shipyard: Global Gas Infrastructure Tracker, June 2026"
+    }
+  ]
+}

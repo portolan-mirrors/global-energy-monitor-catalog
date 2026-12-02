@@ -8,11 +8,11 @@
 # Gateway view of the bucket: the organization is the bucket and the
 # repository is the first key segment. Local publishes use `source-coop login`
 # credentials through endpoint_url. CI with an approved IAM role writes to
-# s3://us-west-2.opendata.source.coop/portolan-mirrors/global-energy-monitor
+# s3://us-west-2.opendata.source.coop/portolan-mirrors/global-energy-monitor-catalog
 # with no endpoint_url instead.
-write_prefix: s3://portolan-mirrors/global-energy-monitor
+write_prefix: s3://portolan-mirrors/global-energy-monitor-catalog
 
-public_base: https://data.source.coop/portolan-mirrors/global-energy-monitor
+public_base: https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog
 
 region: us-west-2
 

@@ -48,7 +48,7 @@ def main() -> int:
     args = ap.parse_args()
     lnd = land()
     rows = []
-    for coll_path in sorted(CATALOG.glob("*/collection.json")):
+    for coll_path in sorted(CATALOG.rglob("collection.json")):
         coll = json.loads(coll_path.read_text())
         styles = [a for a in coll["assets"].values() if "style" in a.get("roles", [])]
         rows.append((coll, styles))
@@ -57,7 +57,7 @@ def main() -> int:
     for r, (coll, styles) in enumerate(rows):
         cid = coll["id"]
         gdf = gpd.read_parquet(PUBLISH / cid / Path(coll["assets"]["data"]["href"]).name)
-        minx, miny, maxx, maxy = WINDOWS.get(cid, (-180, -60, 180, 80))
+        minx, miny, maxx, maxy = WINDOWS.get(cid.rsplit("/", 1)[-1], (-180, -60, 180, 80))
         gdf = gdf.cx[minx:maxx, miny:maxy]
         cols = [c for c in gdf.columns if c != "geometry"]
         props = [dict(zip(cols, row)) for row in gdf[cols].itertuples(index=False)]

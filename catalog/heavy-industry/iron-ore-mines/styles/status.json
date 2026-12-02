@@ -1,0 +1,127 @@
+{
+  "version": 8,
+  "name": "Iron ore mines by operating status",
+  "metadata": {
+    "portolan:collection": "iron-ore-mines"
+  },
+  "sources": {
+    "iron-ore-mines": {
+      "type": "vector",
+      "url": "pmtiles://../iron-ore-mines.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "mines",
+      "type": "circle",
+      "source": "iron-ore-mines",
+      "source-layer": "iron-ore-mines",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "operating_status"
+          ],
+          "operating",
+          "#8f2f17",
+          "proposed",
+          "#cf5c36",
+          "mothballed",
+          "#eda987",
+          "shelved",
+          "#fbe3d6",
+          "retired",
+          "#4d1408",
+          "cancelled",
+          "#776d61",
+          "unknown",
+          "#b9ad9d",
+          "#ece8f2"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          2.0,
+          5,
+          3.5,
+          9,
+          6.0,
+          14,
+          9.0
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "operating_status"
+          ],
+          "operating",
+          "rgba(255,255,255,0.85)",
+          "proposed",
+          "rgba(20,20,20,0.6)",
+          "mothballed",
+          "rgba(20,20,20,0.6)",
+          "shelved",
+          "rgba(20,20,20,0.6)",
+          "retired",
+          "rgba(255,255,255,0.85)",
+          "cancelled",
+          "rgba(255,255,255,0.85)",
+          "unknown",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "match",
+          [
+            "get",
+            "operating_status"
+          ],
+          "operating",
+          7,
+          "proposed",
+          6,
+          "mothballed",
+          5,
+          "shelved",
+          4,
+          "retired",
+          3,
+          "cancelled",
+          2,
+          "unknown",
+          1,
+          0
+        ]
+      }
+    }
+  ]
+}

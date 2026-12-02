@@ -1,0 +1,183 @@
+{
+  "version": 8,
+  "name": "How well is the route known?",
+  "sources": {
+    "pipelines": {
+      "type": "vector",
+      "url": "pmtiles://../oil-ngl-pipelines.pmtiles",
+      "attribution": "\u00a9 Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "pipelines-casing",
+      "type": "line",
+      "source": "pipelines",
+      "source-layer": "oil-ngl-pipelines",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "route_accuracy"
+          ],
+          "very high (within meters)",
+          "#6b1d00",
+          "high",
+          "#a63603",
+          "medium",
+          "#d2691e",
+          "low",
+          "#fdbe85",
+          "no route",
+          "#9c8a7b",
+          "#9c8a7b"
+        ],
+        "line-opacity": 0.28,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          0.9,
+          5,
+          1.8,
+          8,
+          3.2,
+          12,
+          5.5
+        ]
+      }
+    },
+    {
+      "id": "pipelines",
+      "type": "line",
+      "source": "pipelines",
+      "source-layer": "oil-ngl-pipelines",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "line-sort-key": [
+          "match",
+          [
+            "get",
+            "route_accuracy"
+          ],
+          "low",
+          0,
+          "medium",
+          1,
+          "high",
+          2,
+          3
+        ]
+      },
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "route_accuracy"
+          ],
+          "very high (within meters)",
+          "#6b1d00",
+          "high",
+          "#a63603",
+          "medium",
+          "#d2691e",
+          "low",
+          "#fdbe85",
+          "no route",
+          "#9c8a7b",
+          "#9c8a7b"
+        ],
+        "line-opacity": 0.9,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "*",
+            0.35,
+            [
+              "match",
+              [
+                "get",
+                "route_accuracy"
+              ],
+              "low",
+              0.7,
+              "medium",
+              0.9,
+              1.1
+            ]
+          ],
+          5,
+          [
+            "*",
+            0.9,
+            [
+              "match",
+              [
+                "get",
+                "route_accuracy"
+              ],
+              "low",
+              0.7,
+              "medium",
+              0.9,
+              1.1
+            ]
+          ],
+          8,
+          [
+            "*",
+            1.7,
+            [
+              "match",
+              [
+                "get",
+                "route_accuracy"
+              ],
+              "low",
+              0.7,
+              "medium",
+              0.9,
+              1.1
+            ]
+          ],
+          12,
+          [
+            "*",
+            3.2,
+            [
+              "match",
+              [
+                "get",
+                "route_accuracy"
+              ],
+              "low",
+              0.7,
+              "medium",
+              0.9,
+              1.1
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

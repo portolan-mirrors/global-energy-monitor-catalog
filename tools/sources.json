@@ -1,8 +1,54 @@
 {
   "_comment": "One entry per GEM tracker download. 'built' entries have a collection under catalog/. 'release' and 'file' are what the current build mirrors; tools/check_releases.py compares 'release' against the sentence 'The most recent release of this data was in ...' on 'tracker_page' and opens an issue when GEM publishes a newer one. Workbooks are never committed or uploaded: drop the new download into sources/ and run tools/refresh.py.",
+  "_themes_comment": "GEM's own six themes, in the order GEM's home page lists them. Each becomes a subcatalog under catalog/<slug>/, and every collection lives in catalog/<slug>/<id>/. A collection's STAC id is its POSIX path from the catalog root, as the Portolan spec requires for a nested collection.",
+  "themes": [
+    {
+      "slug": "coal",
+      "title": "Coal",
+      "gem_page": "https://globalenergymonitor.org/coal",
+      "blurb": "Coal from the pit to the port, and the methane that escapes along the way.",
+      "description": "GEM calls coal the world's most carbon-intensive fuel, burned mainly for electricity and steel, with emissions released at every step from the mine face to the furnace. This subcatalog mirrors the GEM trackers that follow that chain. The [coal mines](coal-mines/README.md) collection holds mine-level capacity, owner and status, with GEM's own mapped mine boundaries as a second layer. The [coal terminals](coal-terminals/README.md) collection holds the ports that load and unload the coal. The [methane emitters](methane-emitters/README.md) collection holds GEM's facility-level methane estimates for coal and for other fossil fuels. Mine IDs join the three, and they join on to the finance and ownership collections. GEM's Global Coal Plant Tracker is not mirrored here, because the [power plants](../energy-transition/power-plants/README.md) collection already carries every coal unit from GEM's Integrated Power release."
+    },
+    {
+      "slug": "oil-and-gas",
+      "title": "Oil and gas",
+      "gem_page": "https://globalenergymonitor.org/oil-and-gas",
+      "blurb": "Where oil and gas come out of the ground, and everything that moves and burns them.",
+      "description": "GEM puts more than half of world energy supply on oil and gas, and treats each new field and pipeline as both a climate risk and a stranded-asset risk. This is the largest subcatalog here, and it follows the fuel end to end. [Oil and gas extraction](oil-gas-extraction/README.md) holds the fields, with GEM's own field outlines as a polygon layer where it publishes them. [Gas pipelines](gas-pipelines/README.md) and [oil and NGL pipelines](oil-ngl-pipelines/README.md) hold the routes as lines, from GEM's own GeoPackage. [LNG terminals](lng-terminals/README.md) holds the import and export terminals, [LNG carriers](lng-carriers/README.md) the ships that run between them, and [oil and gas plants](oil-gas-plants/README.md) the power stations that burn the fuel. GEM publishes the pipelines, the terminals and the carriers as one tracker, the Global Gas Infrastructure Tracker, and splits the oil and NGL pipelines into the Global Oil Infrastructure Tracker. Each is a separate collection here because each has its own geometry and its own row unit."
+    },
+    {
+      "slug": "renewables-and-other-power",
+      "title": "Renewables and other power",
+      "gem_page": "https://globalenergymonitor.org/renewables-and-other-power",
+      "blurb": "Every non-fossil generation technology GEM tracks, one collection per fuel.",
+      "description": "GEM frames wind and solar as the core of the goal to triple renewable capacity by 2030, with hydropower, geothermal, bioenergy and nuclear alongside them. This subcatalog mirrors one GEM tracker per technology: [solar](solar/README.md), [wind](wind/README.md), [hydropower](hydropower/README.md), [nuclear](nuclear/README.md), [geothermal](geothermal/README.md) and [bioenergy](bioenergy/README.md). GEM sets an inclusion threshold per tracker, and states it on each tracker page; the collection README repeats the threshold GEM states for that release. Every row carries capacity, status, owner, start year and GEM's own IDs. Those IDs join each single-fuel collection to the combined [power plants](../energy-transition/power-plants/README.md) collection, which holds the same assets from GEM's Integrated Power release. Use a single-fuel collection when you want the columns GEM only publishes for that technology, and use power plants when you want every fuel in one table."
+    },
+    {
+      "slug": "heavy-industry",
+      "title": "Heavy industry",
+      "gem_page": "https://globalenergymonitor.org/heavy-industry",
+      "blurb": "The steel, cement, iron ore and chemical plants that burn the fuel.",
+      "description": "GEM puts steel, cement and chemicals at about 70 percent of industrial carbon dioxide emissions, and argues that cutting them needs asset-level data on production routes, fuels and new technology. This subcatalog mirrors four GEM trackers: [iron and steel plants](iron-steel-plants/README.md), [cement plants](cement-plants/README.md), [iron ore mines](iron-ore-mines/README.md) and [chemical plants](chemical-plants/README.md). These trackers describe a plant and its separate production units, so several collections here publish both levels and the README says which level a row is. Production route matters more than capacity alone in this theme: a blast furnace and an electric arc furnace of the same size have very different emissions, and GEM records the route per unit."
+    },
+    {
+      "slug": "energy-transition",
+      "title": "Energy transition",
+      "gem_page": "https://globalenergymonitor.org/energy-transition",
+      "blurb": "Every power plant of every fuel in one table.",
+      "description": "GEM's Global Integrated Power Tracker merges its single-fuel power trackers into one release, so that one query can compare coal, gas, oil, nuclear, hydro, wind, solar, geothermal and bioenergy on the same columns. That release is the [power plants](power-plants/README.md) collection, the largest in this catalog. Start here for any question that crosses fuels, such as what is under construction in a country, or how a company's fleet divides by technology. Go to the matching collection under [renewables and other power](../renewables-and-other-power/README.md) or [oil and gas](../oil-and-gas/README.md) when you need a column GEM publishes only for one technology. GEM's own IDs join the two directions."
+    },
+    {
+      "slug": "finance-and-corporates",
+      "title": "Finance and corporates",
+      "gem_page": "https://globalenergymonitor.org/finance-and-corporates",
+      "blurb": "Who owns the assets, and who paid for them.",
+      "description": "GEM treats the money behind energy infrastructure as a lever in its own right, and publishes trackers that name the owners and the lenders. The [energy ownership](energy-ownership/README.md) collection is the join hub of this whole catalog: it maps an asset to the company that runs it and up the chain to the ultimate parent, and GEM's `E…` entity IDs appear in the owner and parent columns of nearly every other collection here. The [coal finance](coal-finance/README.md) and [gas finance](gas-finance/README.md) collections hold project-level financing deals, with lenders, underwriters, amounts and dates. Read the scope note in each finance collection before you total anything: GEM states the countries and the asset classes each finance tracker covers, and neither one covers the whole world."
+    }
+  ],
   "collections": [
     {
       "id": "power-plants",
+      "theme": "energy-transition",
       "built": true,
       "tracker_name": "Global Integrated Power Tracker",
       "tracker_page": "https://globalenergymonitor.org/projects/global-integrated-power-tracker/",
@@ -15,6 +61,7 @@
     },
     {
       "id": "coal-mines",
+      "theme": "coal",
       "built": true,
       "tracker_name": "Global Coal Mine Tracker",
       "tracker_page": "https://globalenergymonitor.org/projects/global-coal-mine-tracker/",
@@ -30,34 +77,37 @@
     },
     {
       "id": "gas-pipelines",
+      "theme": "oil-and-gas",
       "built": true,
       "tracker_name": "Global Gas Infrastructure Tracker (gas pipelines)",
       "tracker_page": "https://globalenergymonitor.org/projects/global-gas-infrastructure-tracker/",
-      "release": "November 2025",
-      "release_date": "2025-11-05",
-      "file": "GEM-GGIT-Gas-Pipelines-2025-11.zip",
+      "release": "October 2026",
+      "release_date": "2026-10-01",
+      "file": "GEM-GGIT-Gas-Pipelines-2026-10.zip",
       "file_pattern": "GEM-GGIT-Gas-Pipelines-*.zip",
-      "workbook": "GEM-GGIT-Gas-Pipelines-2025-11.xlsx",
+      "workbook": "GEM-GGIT-Gas-Pipelines-2026-10.xlsx",
       "page_release_key": "pipelines",
-      "citation": "Global Energy Monitor, Global Gas Infrastructure Tracker, Global Gas Infrastructure Tracker - Gas Pipelines - November 2025 release.",
-      "page_release_at_build": "October 2026",
-      "page_release_note": "GEM tracker page on 2026-12-01 listed October 2026 for pipelines; the October 2026 pipeline file was not in the downloaded bundle. Remove this key after refreshing."
+      "citation": "Global Energy Monitor, Global Gas Infrastructure Tracker, Global Gas Infrastructure Tracker - Gas Pipelines - October 2026 release.",
+      "sheet": "Data"
     },
     {
       "id": "lng-terminals",
+      "theme": "oil-and-gas",
       "built": true,
       "tracker_name": "Global Gas Infrastructure Tracker (LNG terminals)",
       "tracker_page": "https://globalenergymonitor.org/projects/global-gas-infrastructure-tracker/",
       "release": "October 2026",
       "release_date": "2026-10-19",
-      "file": "GEM-GGIT-LNG-Terminals-2026-10.zip",
+      "file": "GEM-GGIT-LNG-Terminals-2026-10 v2.zip",
       "file_pattern": "GEM-GGIT-LNG-Terminals-*.zip",
-      "workbook": "GEM-GGIT-LNG-Terminals-2026-10.xlsx",
+      "workbook": "GEM-GGIT-LNG-Terminals-2026-10 v2.xlsx",
       "page_release_key": "LNG terminals",
-      "citation": "Global Energy Monitor, Global Gas Infrastructure Tracker, October 2026 release."
+      "citation": "Global Energy Monitor, Global Gas Infrastructure Tracker, October 2026 release.",
+      "release_note": "GEM reissued the October 2026 LNG terminal release as v2. This mirror uses v2."
     },
     {
       "id": "coal-plants",
+      "theme": "coal",
       "built": false,
       "tracker_name": "Global Coal Plant Tracker",
       "tracker_page": "https://globalenergymonitor.org/projects/global-coal-plant-tracker/",
@@ -67,163 +117,246 @@
     },
     {
       "id": "solar",
-      "built": false,
+      "theme": "renewables-and-other-power",
+      "built": true,
       "tracker_name": "Global Solar Power Tracker",
       "tracker_page": "https://globalenergymonitor.org/projects/global-solar-power-tracker/",
       "release": "February 2026",
       "file": "Global-Solar-Power-Tracker-February-2026.xlsx",
-      "note": "18,732 rows carry TransitionZero IDs under CC BY-NC 4.0; see power-plants AGENTS.md."
+      "note": "18,732 rows carry TransitionZero IDs under CC BY-NC 4.0; see power-plants AGENTS.md.",
+      "release_date": "2026-02-01",
+      "file_pattern": "Global-Solar-Power-Tracker-*.xlsx",
+      "citation": "Global Energy Monitor, Global Solar Power Tracker, February 2026 release."
     },
     {
       "id": "wind",
-      "built": false,
+      "theme": "renewables-and-other-power",
+      "built": true,
       "tracker_name": "Global Wind Power Tracker",
       "tracker_page": "https://globalenergymonitor.org/projects/global-wind-power-tracker/",
       "release": "February 2026",
-      "file": "Global-Wind-Power-Tracker-February-2026.xlsx"
+      "file": "Global-Wind-Power-Tracker-February-2026.xlsx",
+      "release_date": "2026-02-01",
+      "file_pattern": "Global-Wind-Power-Tracker-*.xlsx",
+      "citation": "Global Energy Monitor, Global Wind Power Tracker, February 2026 release."
     },
     {
       "id": "hydropower",
-      "built": false,
+      "theme": "renewables-and-other-power",
+      "built": true,
       "tracker_name": "Global Hydropower Tracker",
       "tracker_page": "https://globalenergymonitor.org/projects/global-hydropower-tracker/",
       "release": "March 2026",
-      "file": "Global-Hydropower-Tracker-March-2026.xlsx"
+      "file": "Global-Hydropower-Tracker-March-2026.xlsx",
+      "release_date": "2026-03-01",
+      "file_pattern": "Global-Hydropower-Tracker-*.xlsx",
+      "citation": "Global Energy Monitor, Global Hydropower Tracker, March 2026 release."
     },
     {
       "id": "nuclear",
-      "built": false,
+      "theme": "renewables-and-other-power",
+      "built": true,
       "tracker_name": "Global Nuclear Power Tracker",
       "tracker_page": "https://globalenergymonitor.org/projects/global-nuclear-power-tracker/",
       "release": "August 2026",
-      "file": "Global-Nuclear-Power-Tracker-August-2026.xlsx"
+      "file": "Global-Nuclear-Power-Tracker-August-2026.xlsx",
+      "release_date": "2026-08-01",
+      "file_pattern": "Global-Nuclear-Power-Tracker-*.xlsx",
+      "citation": "Global Energy Monitor, Global Nuclear Power Tracker, August 2026 release."
     },
     {
       "id": "geothermal",
-      "built": false,
+      "theme": "renewables-and-other-power",
+      "built": true,
       "tracker_name": "Global Geothermal Power Tracker",
       "tracker_page": "https://globalenergymonitor.org/projects/global-geothermal-power-tracker/",
       "release": "March 2026",
-      "file": "Geothermal-Power-Tracker-March-2026-Final.xlsx"
+      "file": "Geothermal-Power-Tracker-March-2026-Final.xlsx",
+      "release_date": "2026-03-01",
+      "file_pattern": "Geothermal-Power-Tracker-*.xlsx",
+      "citation": "Global Energy Monitor, Global Geothermal Power Tracker, March 2026 release."
     },
     {
       "id": "bioenergy",
-      "built": false,
+      "theme": "renewables-and-other-power",
+      "built": true,
       "tracker_name": "Global Bioenergy Power Tracker",
       "tracker_page": "https://globalenergymonitor.org/projects/global-bioenergy-power-tracker/",
       "release": "September 2026",
-      "file": "Global Bioenergy Power Tracker (GBPT) - v4.xlsx"
+      "file": "Global Bioenergy Power Tracker (GBPT) - v4.xlsx",
+      "release_date": "2026-09-01",
+      "file_pattern": "Global Bioenergy Power Tracker*.xlsx",
+      "citation": "Global Energy Monitor, Global Bioenergy Power Tracker, September 2026 release."
     },
     {
       "id": "oil-gas-plants",
-      "built": false,
+      "theme": "oil-and-gas",
+      "built": true,
       "tracker_name": "Global Oil and Gas Plant Tracker",
       "tracker_page": "https://globalenergymonitor.org/projects/global-oil-gas-plant-tracker/",
       "release": "August 2026",
-      "file": "Global Oil and Gas Plant Tracker (GOGPT) - August 2026.xlsx"
+      "file": "Global Oil and Gas Plant Tracker (GOGPT) - August 2026.xlsx",
+      "release_date": "2026-08-01",
+      "file_pattern": "Global Oil and Gas Plant Tracker*.xlsx",
+      "citation": "Global Energy Monitor, Global Oil and Gas Plant Tracker, August 2026 release."
     },
     {
       "id": "oil-gas-extraction",
-      "built": false,
+      "theme": "oil-and-gas",
+      "built": true,
       "tracker_name": "Global Oil and Gas Extraction Tracker",
       "tracker_page": "https://globalenergymonitor.org/projects/global-oil-gas-extraction-tracker/",
       "release": "March 2026",
       "file": "Global-Oil-and-Gas-Extraction-Tracker-March-2026.xlsx",
-      "note": "1,110 of 7,673 fields carry a WKT field outline."
+      "note": "1,110 of 7,673 fields carry a WKT field outline.",
+      "release_date": "2026-03-01",
+      "file_pattern": "Global-Oil-and-Gas-Extraction-Tracker-*.xlsx",
+      "citation": "Global Energy Monitor, Global Oil and Gas Extraction Tracker, March 2026 release."
     },
     {
       "id": "oil-ngl-pipelines",
-      "built": false,
+      "theme": "oil-and-gas",
+      "built": true,
       "tracker_name": "Global Oil Infrastructure Tracker",
       "tracker_page": "https://globalenergymonitor.org/projects/global-oil-infrastructure-tracker/",
       "release": "June 2026",
-      "file": "GEM-GOIT-Oil-NGL-Pipelines-2026-06-corrected.zip"
+      "file": "GEM-GOIT-Oil-NGL-Pipelines-2026-06-corrected.zip",
+      "release_date": "2026-06-01",
+      "file_pattern": "GEM-GOIT-Oil-NGL-Pipelines-*-corrected.zip",
+      "citation": "Global Energy Monitor, Global Oil Infrastructure Tracker, June 2026 release.",
+      "workbook": "GEM-GOIT-Oil-NGL-Pipelines-2026-06.xlsx",
+      "gpkg_member": "GEM-GOIT-Oil-NGL-Pipelines-2026-07-21.gpkg"
     },
     {
       "id": "coal-terminals",
-      "built": false,
+      "theme": "coal",
+      "built": true,
       "tracker_name": "Global Coal Terminals Tracker",
       "tracker_page": "https://globalenergymonitor.org/projects/global-coal-terminals-tracker/",
       "release": "December 2024",
-      "file": "Global-Coal-Terminals-Tracker-December-2024.xlsx"
+      "file": "Global-Coal-Terminals-Tracker-December-2024.xlsx",
+      "release_date": "2024-12-01",
+      "file_pattern": "Global-Coal-Terminals-Tracker-*.xlsx",
+      "citation": "Global Energy Monitor, Global Coal Terminals Tracker, December 2024 release."
     },
     {
       "id": "iron-steel-plants",
-      "built": false,
+      "theme": "heavy-industry",
+      "built": true,
       "tracker_name": "Global Iron and Steel Tracker",
       "tracker_page": "https://globalenergymonitor.org/projects/global-iron-steel-tracker/",
       "release": "September 2026",
-      "file": "Plant-level data - Global Iron and Steel Tracker - September 2026 (V1).xlsx"
+      "file": "Plant-level data - Global Iron and Steel Tracker - September 2026 (V1).xlsx",
+      "release_date": "2026-09-01",
+      "file_pattern": "Plant-level data - Global Iron and Steel Tracker*.xlsx",
+      "citation": "Global Energy Monitor, Global Iron and Steel Tracker, September 2026 release.",
+      "extra_files": {
+        "iron_units": "Iron unit data - Global Iron and Steel Tracker - September 2026 (V1).xlsx",
+        "steel_units": "Steel unit data - Global Iron and Steel Tracker - September 2026 (V1).xlsx"
+      }
     },
     {
       "id": "iron-ore-mines",
-      "built": false,
+      "theme": "heavy-industry",
+      "built": true,
       "tracker_name": "Global Iron Ore Mines Tracker",
       "tracker_page": "https://globalenergymonitor.org/projects/global-iron-ore-mines-tracker/",
       "release": "September 2026",
-      "file": "Global Iron Ore Mines Tracker - September 2026 - Standard Copy (V1).xlsx"
+      "file": "Global Iron Ore Mines Tracker - September 2026 - Standard Copy (V1).xlsx",
+      "release_date": "2026-09-01",
+      "file_pattern": "Global Iron Ore Mines Tracker*.xlsx",
+      "citation": "Global Energy Monitor, Global Iron Ore Mines Tracker, September 2026 release."
     },
     {
       "id": "cement-plants",
-      "built": false,
+      "theme": "heavy-industry",
+      "built": true,
       "tracker_name": "Global Cement and Concrete Tracker",
       "tracker_page": "https://globalenergymonitor.org/projects/global-cement-concrete-tracker/",
       "release": "July 2026",
-      "file": "Plant-level data - Global Cement and Concrete Tracker - July 2026 - Standard Copy V1.xlsx"
+      "file": "Plant-level data - Global Cement and Concrete Tracker - July 2026 - Standard Copy V1.xlsx",
+      "release_date": "2026-07-01",
+      "file_pattern": "Plant-level data - Global Cement and Concrete Tracker*.xlsx",
+      "citation": "Global Energy Monitor, Global Cement and Concrete Tracker, July 2026 release."
     },
     {
       "id": "chemical-plants",
-      "built": false,
+      "theme": "heavy-industry",
+      "built": true,
       "tracker_name": "Global Chemicals Tracker",
       "tracker_page": "https://globalenergymonitor.org/projects/global-chemicals-tracker/",
       "release": "November 2026",
-      "file": "Plant-level-data-Global-Chemicals-Tracker-November-2026-V1.xlsx"
+      "file": "Plant-level-data-Global-Chemicals-Tracker-November-2026-V1.xlsx",
+      "release_date": "2026-11-01",
+      "file_pattern": "Plant-level-data-Global-Chemicals-Tracker-*.xlsx",
+      "citation": "Global Energy Monitor, Global Chemicals Tracker, November 2026 release."
     },
     {
       "id": "methane-emitters",
-      "built": false,
+      "theme": "coal",
+      "built": true,
       "tracker_name": "Global Methane Emitters Tracker",
       "tracker_page": "https://globalenergymonitor.org/projects/global-methane-emitters-tracker/",
       "release": "December 2025",
       "file": "GMET_V3_12-12-2025.xlsx",
-      "note": "Plumes tab is CC BY-NC-SA 4.0 plus Carbon Mapper terms; mirror the other tabs only."
+      "note": "Plumes tab is CC BY-NC-SA 4.0 plus Carbon Mapper terms; mirror the other tabs only.",
+      "release_date": "2025-12-01",
+      "file_pattern": "GMET_V*.xlsx",
+      "citation": "Global Energy Monitor, Global Methane Emitters Tracker, December 2025 release."
     },
     {
       "id": "lng-carriers",
-      "built": false,
+      "theme": "oil-and-gas",
+      "built": true,
       "tracker_name": "Global Gas Infrastructure Tracker (LNG carriers)",
       "tracker_page": "https://globalenergymonitor.org/projects/global-gas-infrastructure-tracker/",
       "release": "June 2026",
       "file": "GEM LNG Carrier Tracker - June 2026 release.xlsx",
-      "note": "No geometry; a vessel table."
+      "note": "No geometry; a vessel table.",
+      "release_date": "2026-06-01",
+      "file_pattern": "GEM LNG Carrier Tracker*.xlsx",
+      "citation": "Global Energy Monitor, Global Gas Infrastructure Tracker (LNG carriers), June 2026 release."
     },
     {
       "id": "energy-ownership",
-      "built": false,
+      "theme": "finance-and-corporates",
+      "built": true,
       "tracker_name": "Global Energy Ownership Tracker",
       "tracker_page": "https://globalenergymonitor.org/projects/global-energy-ownership-tracker/",
       "release": "November 2026",
       "file": "Global-Energy-Ownership-Tracker-November-2026-V1.xlsx",
-      "note": "No geometry; joins to asset IDs in every other collection."
+      "note": "No geometry; joins to asset IDs in every other collection.",
+      "release_date": "2026-11-01",
+      "file_pattern": "Global-Energy-Ownership-Tracker-*.xlsx",
+      "citation": "Global Energy Monitor, Global Energy Ownership Tracker, November 2026 release."
     },
     {
       "id": "coal-finance",
-      "built": false,
+      "theme": "finance-and-corporates",
+      "built": true,
       "tracker_name": "Global Coal Project Finance Tracker",
       "tracker_page": "https://globalenergymonitor.org/projects/global-coal-project-finance-tracker/",
       "release": "August 2026",
-      "file": "Global Coal Project Finance Tracker_August 2026_Global Energy Monitor.xlsx"
+      "file": "Global Coal Project Finance Tracker_August 2026_Global Energy Monitor.xlsx",
+      "release_date": "2026-08-01",
+      "file_pattern": "Global Coal Project Finance Tracker_*.xlsx",
+      "citation": "Global Energy Monitor, Global Coal Project Finance Tracker, August 2026 release."
     },
     {
       "id": "gas-finance",
-      "built": false,
+      "theme": "finance-and-corporates",
+      "built": true,
       "tracker_name": "Gas Finance Tracker",
       "tracker_page": "https://globalenergymonitor.org/projects/global-gas-finance-tracker/",
       "release": "July 2026",
-      "file": "Gas-Finance-Tracker-Data-July-2026.xlsx"
+      "file": "Gas-Finance-Tracker-Data-July-2026.xlsx",
+      "release_date": "2026-07-01",
+      "file_pattern": "Gas-Finance-Tracker-Data-*.xlsx",
+      "citation": "Global Energy Monitor, Gas Finance Tracker, July 2026 release."
     },
     {
       "id": "latin-america-energy",
+      "theme": "energy-transition",
       "built": false,
       "tracker_name": "Portal Energético para América Latina",
       "tracker_page": "https://globalenergymonitor.org/projects/latin-america-energy-tracker/",

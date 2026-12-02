@@ -22,6 +22,7 @@ import re
 import shutil
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 import duckdb
@@ -29,6 +30,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
+from gemcommon import browser_url, catalog_dir, coll_path, coll_url, publish_dir, raw_dir  # noqa: E402
 from gemcommon import (  # noqa: E402
     CATALOG, PUBLIC_BASE, PUBLISH, RAW, snake, tracker, write_collection, write_readme,
 )
@@ -36,18 +38,23 @@ from gemcommon import (  # noqa: E402
 ID = "lng-terminals"
 T = tracker(ID)
 BIN = Path(sys.executable).parent
-RAW_DIR = RAW / Path(T["file"]).stem
+# raw_dir() sanitizes the workbook stem the same way tools/extract_raw.py names the
+# output directory (spaces -> "_"), e.g. "...2026-10 v2.xlsx" -> ".../2026-10_v2/".
+# A plain Path(T["file"]).stem would keep the literal space and miss the directory.
+RAW_DIR = raw_dir(ID)
 RAW_SHEET = RAW_DIR / "LNG_Terminals.parquet"
 RAW_ABOUT = RAW_DIR / "About_GGIT_LNG.parquet"
-OUT = PUBLISH / ID
+OUT = publish_dir(ID)
 PARQUET = OUT / f"{ID}.parquet"
 PMTILES = OUT / f"{ID}.pmtiles"
-CDIR = CATALOG / ID
+CDIR = catalog_dir(ID)
 TMP = ROOT / "staging" / "tmp" / ID
 ATTRIBUTION = "© Global Energy Monitor, CC BY 4.0"
 
 YEAR_RE = re.compile(r"Year[23]?$")
-FLAGS = ["Offshore", "Floating", "CCS", "ImportExportOnly"]
+FLAGS = ["Offshore", "Floating", "CCS", "ImportExportOnly",
+         "LH2", "NH3", "SyntheticLNG", "RetrofitProposed",
+         "AltFuelPrelimAgreement", "AltFuelCallMarketInterest"]
 
 # What the mirror adds to GEM's own definition of a column. Never a new meaning.
 ADDENDA = {
@@ -58,6 +65,12 @@ ADDENDA = {
     "Floating": "Stored as integer 1 where GEM flags the unit; null means not flagged.",
     "CCS": "Stored as integer 1 where GEM flags an associated CCS project; null means not flagged.",
     "ImportExportOnly": "Stored as integer 1 where GEM flags the unit; null means not flagged.",
+    "LH2": "Stored as integer 1 where GEM flags an associated liquid hydrogen project at the terminal; null means not flagged.",
+    "NH3": "Stored as integer 1 where GEM flags an associated ammonia project at the terminal; null means not flagged.",
+    "SyntheticLNG": "Stored as integer 1 where GEM flags an associated synthetic LNG project (also called e-methane or eLNG) at the terminal; null means not flagged.",
+    "RetrofitProposed": "Stored as integer 1 where a retrofit to an alternative fuel such as hydrogen has been proposed for the project; null means not flagged.",
+    "AltFuelPrelimAgreement": "Stored as integer 1 where the sponsors of an alternative-fuel project have signed a preliminary agreement; null means not flagged.",
+    "AltFuelCallMarketInterest": "Stored as integer 1 where the sponsors of an alternative-fuel project have issued a call for market interest; null means not flagged.",
     "Wiki": "A URL on GEM.wiki.",
     "Owner GEM Entity ID": "Entity IDs are separated by semicolons, with the ownership percentage in square brackets where GEM gives one. Join key to the Global Energy Ownership Tracker 'Entity ID'.",
     "Parent GEM Entity ID": "Entity IDs are separated by semicolons, with the ownership percentage in square brackets where GEM gives one. Join key to the Global Energy Ownership Tracker 'Entity ID'.",
@@ -462,17 +475,35 @@ def facts() -> dict:
     f["with_owner_ids"] = q(con, f"SELECT count(*) FROM '{p}' WHERE owner_gem_entity_id IS NOT NULL")[0][0]
     f["multi_unit_terminals"] = q(con, f"SELECT count(*) FROM (SELECT projectid FROM '{p}' GROUP BY 1 HAVING count(*)>1)")[0][0]
     f["last_updated"] = q(con, f"SELECT min(lastupdated), max(lastupdated) FROM '{p}'")[0]
+    alt_fuel_cols = ["lh2", "nh3", "syntheticlng", "retrofitproposed",
+                     "altfuelprelimagreement", "altfuelcallmarketinterest"]
+    f["alt_fuel"] = {c: q(con, f"SELECT count(*) FROM '{p}' WHERE {c} = 1")[0][0] for c in alt_fuel_cols}
+    f["alt_fuel_any"] = q(
+        con, f"SELECT count(*) FROM '{p}' WHERE {' OR '.join(f'{c} = 1' for c in alt_fuel_cols)}"
+    )[0][0]
     return f
 
 
 def crosscheck_gpkg() -> list[str]:
-    """Compare sheet vs GEM's own GeoPackage (read via /vsizip/); report differences."""
+    """Compare sheet vs GEM's own GeoPackage (read via /vsizip/); report differences.
+
+    The member's path inside the zip has moved between releases (top level, then under
+    a "...-gis/" subfolder alongside a "shapefile/" directory), so this looks up the
+    .gpkg member by extension instead of assuming a fixed path. Filtering on the ".gpkg"
+    suffix also rules out ever picking a shapefile component (.shp/.dbf/.shx/...) by
+    mistake, since none of those end in ".gpkg".
+    """
     import geopandas as gpd
     import numpy as np
     zpath = ROOT / "sources" / T["file"]
     if not zpath.exists():
         return ["GeoPackage cross-check skipped: source zip not present."]
-    gpkg = f"/vsizip/{zpath.as_posix()}/{Path(T['workbook']).with_suffix('.gpkg').name}"
+    with zipfile.ZipFile(zpath) as zf:
+        members = [n for n in zf.namelist() if n.lower().endswith(".gpkg")]
+    if len(members) != 1:
+        return [f"GeoPackage cross-check skipped: expected exactly one .gpkg member in "
+                f"{T['file']}, found {len(members)}: {members}"]
+    gpkg = f"/vsizip/{zpath.as_posix()}/{members[0]}"
     g = gpd.read_file(gpkg).set_index("UnitID")
     d = pd.read_parquet(RAW_SHEET).set_index("UnitID")
     notes = [f"GeoPackage rows {len(g)}, sheet rows {len(d)}, same UnitID set: {set(g.index) == set(d.index)}"]
@@ -518,10 +549,12 @@ def write_docs(info: dict, tiles: dict, f: dict, cross: list[str]) -> None:
         f"{f['rows']:,} liquefied natural gas (LNG) terminal units from the [Global Gas Infrastructure Tracker]({tpage}) "
         f"of [Global Energy Monitor]({'https://globalenergymonitor.org/'}), {rel} release: import (regasification) and "
         f"export (liquefaction) terminals in {f['countries']} countries and areas, grouped into {f['terminals']:,} terminals. "
-        f"Each row is one unit of a terminal (a train, phase or expansion) with GEM's status ({status_txt}), capacity "
+        f"GEM's tracker also covers gas transmission pipelines and a separate LNG carrier fleet under the same Global Gas "
+        f"Infrastructure Tracker; this catalog mirrors each as its own collection because each has a different geometry and "
+        f"row unit. Each row is one unit of a terminal (a train, phase or expansion) with GEM's status ({status_txt}), capacity "
         f"normalized to mtpa, owners and parents with their GEM entity IDs, start, shelving and cancellation years, FID "
         f"status, cost and offshore or floating flags, at GEM's own coordinates. "
-        f"Open it in the [data browser]({'https://browser.portolan-sdi.org/#/external/' + PUBLIC_BASE.removeprefix('https://') + '/' + ID + '/collection.json'}); "
+        f"Open it in the [data browser]({browser_url(f'{coll_path(ID)}/collection.json')}); "
         f"read [AGENTS.md](AGENTS.md) before querying, especially the notes on mixed capacity units and flag columns. "
         f"Licensed CC BY 4.0; cite Global Energy Monitor."
     )
@@ -533,6 +566,12 @@ def write_docs(info: dict, tiles: dict, f: dict, cross: list[str]) -> None:
         data_path=PARQUET, data_title=f"LNG terminal units, GeoParquet ({rel})",
         pmtiles_path=PMTILES, pmtiles_title=f"LNG terminal units, PMTiles ({rel})",
         styles=[{k: s[k] for k in ("file", "title", "description", "default")} for s in STYLES],
+        extra_links=[
+            {"rel": "related", "href": "https://globalenergymonitor.org/oil-and-gas",
+             "type": "text/html", "title": "Oil and gas theme, Global Energy Monitor"},
+            {"rel": "related", "href": "https://www.gem.wiki/",
+             "type": "text/html", "title": "GEM.Wiki"},
+        ],
     )
     patch_collection()
     log("wrote collection.json")
@@ -560,13 +599,23 @@ def patch_collection() -> None:
 
 def write_readme_file(f: dict) -> None:
     rel = T["release"]
+    tpage = T["tracker_page"]
     t1, t2, t3 = f["top_countries"]
+    af = f["alt_fuel"]
+    rowword = lambda n: f"{n} row" + ("" if n == 1 else "s")  # noqa: E731
     body = f"""
 Where is LNG being imported, exported, built or abandoned? This collection holds every LNG terminal unit in Global
 Energy Monitor's {rel} release of the Global Gas Infrastructure Tracker: {f['rows']:,} units at {f['terminals']:,}
 terminals in {f['countries']} countries and areas. {f['by_type'].get('import', 0):,} units are import
 (regasification) terminals and {f['by_type'].get('export', 0):,} are export (liquefaction) terminals. Countries with the
 most units are {t1[0]} ({t1[1]}), {t2[0]} ({t2[1]}) and {t3[0]} ({t3[1]}).
+
+GEM's [Global Gas Infrastructure Tracker]({tpage}) gathers asset-level data on gas transmission pipeline projects and
+LNG import and export terminals, and GEM also publishes a separate LNG carrier fleet sheet under the same tracker.
+This catalog splits that one tracker into three collections, because each has its own geometry and row unit: a
+terminal unit here is a point, a pipeline in [gas pipelines](../gas-pipelines/README.md) is a line, and a vessel in
+[LNG carriers](../lng-carriers/README.md) is a point at its build shipyard. GEM tracks both import and export
+terminals worldwide and states no minimum capacity cutoff for inclusion in this sheet.
 
 **A row is one unit of a terminal**: a train, a phase, an expansion or a revival, not a whole terminal. Units of the
 same terminal share `projectid`; `unitid` is unique per row. Status is by unit, so one terminal can have operating and
@@ -581,8 +630,33 @@ Caveats worth knowing before you map or sum anything:
 - **Cancelled and shelved units are included** ({f['by_status'].get('cancelled', 0):,} cancelled, {f['by_status'].get('shelved', 0):,} shelved); filter on `status` before totalling capacity.
 - The `offshore`, `floating` and `ccs` flags hold 1 where GEM flags a unit and are null otherwise.
 
+**Alternative-fuel columns are new subject matter in this release.** GEM added six flag columns for projects moving
+toward hydrogen, ammonia or synthetic LNG: `lh2` ({rowword(af['lh2'])}), `nh3` ({rowword(af['nh3'])}), `syntheticlng`
+({rowword(af['syntheticlng'])}), `retrofitproposed` ({rowword(af['retrofitproposed'])}), `altfuelprelimagreement`
+({rowword(af['altfuelprelimagreement'])}) and `altfuelcallmarketinterest` ({rowword(af['altfuelcallmarketinterest'])}); in
+total {f['alt_fuel_any']:,} of {f['rows']:,} rows carry at least one of these flags. Each holds 1 where GEM flags the
+unit and is null otherwise, the same convention as `offshore` and `floating`.
+
 Tiles carry only the attributes the map styles and popups need; the GeoParquet has every column.
 See the [agent guide](AGENTS.md) for join keys, quirks and tested DuckDB queries.
+
+Gas delivered through these terminals is produced upstream in fields tracked by
+[oil and gas extraction](../oil-gas-extraction/README.md) and, downstream, some of it is burned in plants tracked by
+[oil and gas power plants](../oil-gas-plants/README.md). Terminal financing is covered in more depth, project by
+project, by [gas finance](../../finance-and-corporates/gas-finance/README.md), and terminal ownership and parent
+companies by [energy ownership](../../finance-and-corporates/energy-ownership/README.md).
+
+## More from GEM
+
+- [{T['tracker_name']}]({tpage}) — the tracker this collection mirrors, with GEM's methodology, interactive tracker
+  map and LNG terminals dashboard.
+- [Oil and gas theme](https://globalenergymonitor.org/oil-and-gas) — GEM's overview of oil and gas extraction, plants,
+  pipelines and LNG terminals.
+- [GEM.Wiki](https://www.gem.wiki/) — background and sourcing for individual terminals; each unit's `wiki` column
+  links to its own page.
+- Related GEM trackers in the same Global Gas Infrastructure Tracker release: gas pipelines, mirrored here as
+  [gas pipelines](../gas-pipelines/README.md), and the LNG carrier fleet, mirrored here as
+  [LNG carriers](../lng-carriers/README.md).
 """
     write_readme(ID, body)
     log("wrote README.md")
@@ -590,7 +664,7 @@ See the [agent guide](AGENTS.md) for join keys, quirks and tested DuckDB queries
 
 def write_agents(info: dict, tiles: dict, f: dict, cross: list[str]) -> None:
     rel = T["release"]
-    url = f"{PUBLIC_BASE}/{ID}/{ID}.parquet"
+    url = f"{coll_url(ID)}/{ID}.parquet"
     ops = (f"operating import capacity {f['op_import']:,} mtpa, operating export capacity {f['op_export']:,} mtpa, "
            f"summed from `capacityinmtpa` (units with no capacity contribute nothing)")
     recipes = f"""
@@ -681,7 +755,7 @@ LIMIT 10;
 
 Guidance for agents and scripts using the `{ID}` collection. Every statement is quoted from Global Energy Monitor's
 documentation or measured from the data in this release. Source: [{T['tracker_name']}]({T['tracker_page']}).
-Public files: `{url}` and `{PUBLIC_BASE}/{ID}/{ID}.pmtiles`.
+Public files: `{url}` and `{coll_url(ID)}/{ID}.pmtiles`.
 
 ## What a row is
 
@@ -695,13 +769,19 @@ not kept in the file.
 
 - `unitid` (GEM `UnitID`, e.g. `G100002116801`) is unique per row here.
 - `projectid` (GEM `ProjectID`, e.g. `T100000131168`) identifies the whole terminal and repeats across its units.
-  It is the same ID used in the Global Energy Ownership Tracker's `LNG Terminal Ownership` sheet (columns `ProjectID`, `UnitID`).
+  It is the same ID used in the Global Energy Ownership Tracker's `LNG Terminal Ownership` sheet (columns `ProjectID`, `UnitID`),
+  mirrored in this catalog as [energy ownership](../../finance-and-corporates/energy-ownership/README.md).
 - `owner_gem_entity_id` and `parent_gem_entity_id` hold company IDs of the form `E100002004103` in GEM's Global Energy
-  Ownership Tracker (its `Entity ID`). A cell can hold several IDs separated by `;`, with the share in brackets, so split
+  Ownership Tracker (its `Entity ID`), mirrored here as [energy ownership](../../finance-and-corporates/energy-ownership/README.md).
+  A cell can hold several IDs separated by `;`, with the share in brackets, so split
   before joining ({f['with_owner_ids']:,} rows have owner IDs).
 - `wiki` is the unit's GEM.wiki page; `associatedterminals` and `powerplantssupplied` are free-text names (not IDs).
 - `powerplantssupplied` names power plants as text only; it carries no power-plant ID.
 - The Ownership Tracker's LNG sheet also carries `UnitID`; check coverage before relying on it, since not every terminal here has ownership rows there.
+- The Gas Finance Tracker's `LNG_Terminals` sheet, mirrored here as [gas finance](../../finance-and-corporates/gas-finance/README.md),
+  joins its `GEM Combo ID` to this collection's `unitid`, with a fallback to its `GEM Terminal ID` against `projectid`.
+- `financing` is free text, not an ID; for a structured, project-by-project financing table use
+  [gas finance](../../finance-and-corporates/gas-finance/README.md) instead.
 
 ## Quirks that give silently wrong answers
 
@@ -717,8 +797,10 @@ not kept in the file.
 - **Approximate coordinates.** `accuracy` is `exact` or `approximate` ({f['approx']:,} rows approximate). For units in
   development GEM estimates the site; expansions reuse the original terminal's location, so {f['stacked']:,} rows share a
   point with another row. Points for offshore terminals can sit in the sea.
-- **Flags are 1 or null.** `offshore`, `floating`, `ccs` and `importexportonly` hold integer 1 where GEM flags the unit
-  and null otherwise; null is "not flagged", not "no". `installation_type` is derived from the first two (see its description).
+- **Flags are 1 or null.** `offshore`, `floating`, `ccs`, `importexportonly`, and the six alternative-fuel flags
+  (`lh2`, `nh3`, `syntheticlng`, `retrofitproposed`, `altfuelprelimagreement`, `altfuelcallmarketinterest`) all hold
+  integer 1 where GEM flags the unit and null otherwise; null is "not flagged", not "no". `installation_type` is
+  derived from `offshore` and `floating` (see its description).
 - **Years are integers; months are text** (`proposalmonth` etc. hold month names, or quarters and halves such as `Q4`, `H2`).
 - **Text for lists.** `owner`, `parent` and the entity-ID columns pack several values into one string.
 - **Missing place fields.** {f['null_country']} row(s) lack `country_area` or `region` in GEM's data.

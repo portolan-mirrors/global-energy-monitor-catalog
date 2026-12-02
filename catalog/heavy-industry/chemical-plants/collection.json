@@ -1,0 +1,552 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "heavy-industry/chemical-plants",
+  "title": "Chemical plants: Global Chemicals Tracker, November 2026",
+  "description": "1,320 chemical plants from the [Global Chemicals Tracker](https://globalenergymonitor.org/projects/global-chemicals-tracker/) of [Global Energy Monitor](https://globalenergymonitor.org/), November 2026 release, in 97 countries and areas. Each row is one plant with GEM's operating status (operating 922, announced 226, construction 117, mothballed 24, retired 14, operating pre-retirement 8, cancelled 7, mothballed pre-retirement 2), plant type, feedstock, main production equipment, CCS/CCUS and other decarbonization flags, owners and parents with their GEM entity IDs, at GEM's own coordinates. The product group a plant makes (ammonia, methanol, olefins, aromatics, or a mix) and its total and operating capacity in thousand tonnes per year (ttpa) are rolled up here from GEM's companion per-product capacity table. GEM's tracker covers standalone chemical plants, crude oil refineries, and integrated refinery-chemical operations that make any of eight 'building block' chemicals: ethylene, propylene and butadiene (olefins); benzene, toluene and xylene (aromatics); ammonia; and methanol. Open it in the [data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/heavy-industry/chemical-plants/collection.json). Read [AGENTS.md](AGENTS.md) before querying, especially the notes on capacity and the product group rollup. Licensed CC BY 4.0. Cite Global Energy Monitor.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "chemical plant",
+    "chemicals",
+    "petrochemicals",
+    "ammonia",
+    "methanol",
+    "olefins",
+    "aromatics",
+    "ethylene",
+    "propylene",
+    "carbon capture",
+    "CCS",
+    "CCUS",
+    "energy infrastructure",
+    "Global Energy Monitor",
+    "Global Chemicals Tracker"
+  ],
+  "providers": [
+    {
+      "name": "Global Energy Monitor",
+      "description": "Non-profit research organization that builds the Global Energy Monitor trackers, asset-level databases of energy infrastructure researched from government, company and media sources and checked by regional researchers. Producer and licensor of all data here.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://globalenergymonitor.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes the GEM tracker releases as cloud-native GeoParquet and PMTiles with documentation and map styles. Converts formats, builds point geometry from GEM's own coordinates and renames columns to snake_case; adds no records and changes no values.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-energy-monitor-catalog"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -122.829061,
+          -52.942801,
+          174.284516,
+          66.067275
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-11-01T00:00:00Z",
+          "2026-11-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T14:47:07Z",
+  "gem:release": "November 2026",
+  "gem:source_file": "Plant-level-data-Global-Chemicals-Tracker-November-2026-V1.xlsx",
+  "table:primary_geometry": "geometry",
+  "table:row_count": 1320,
+  "table:columns": [
+    {
+      "name": "gem_plant_id",
+      "type": "string",
+      "description": "A unique GEM identifier is assigned to each plant. Uses format P10000014XXXX where P stands for \"plant\", and XXXX increases with every new plant added to the chemicals inventory list. Join key to the Global Energy Ownership Tracker's Asset_Ownership sheet, under Asset Type 'Chemicals'. Source column: \"GEM Plant ID\"."
+    },
+    {
+      "name": "plant_name_english",
+      "type": "string",
+      "description": "Plant names follow the format: [Company] [Location] [plant type] (e.g. \"XYZ London chemical plant\" for a chemical plant located in London and owned by XYZ company). The plant type is determined first by the \"Plant type\" field, then refined by the \"Primary product\" field for chemicals-only plants:\nIf the plant type is \"refinery only\", the plant is named \"Company Location refinery\".\nIf the plant type is \"integrated refinery and chemicals\", the plant is named \"Company Location refinery and chemical plant\".\nIf the plant type is \"chemicals only\", the plant is named \"Company Location chemical plant\".\nIf a \"chemicals only\" plant's only primary product is ammonia, the plant is named \"Company Location ammonia plant\".\nIf a \"chemicals only\" plant's only primary product is methanol, the plant is named \"Company Location methanol plant\".\nWhere multiple plants with the same owner share a location, they are numbered (e.g., “Company Location chemical plant 1”). Chemicals-only plants producing aromatics as a by-product of coke production are named “Company Location coke plant”. In rare cases, well-known multi-product sites retain the “chemical plant” name even if only one tracked chemical is produced. Source column: \"Plant Name (English)\"."
+    },
+    {
+      "name": "plant_name_other_language",
+      "type": "string",
+      "description": "Common plant name for chemical plant in other language. Language indicated in parentheses following plant name. Source column: \"Plant Name (Other Language)\"."
+    },
+    {
+      "name": "other_plant_names_english",
+      "type": "string",
+      "description": "Other plant names used for chemical plants that do not conform to our standard naming convention, in English language. For example, if the owning company refers to the plant using an ambiguous term not associated with the location of the plant. Source column: \"Other Plant Names (English)\"."
+    },
+    {
+      "name": "other_plant_names_other_language",
+      "type": "string",
+      "description": "Other plant names used for chemical plants that do not conform to our standard naming convention, in a language other than English. For example, if the owning company refers to the plant using an ambiguous term not associated with the location of the plant. Source column: \"Other Plant Names (Other Language)\"."
+    },
+    {
+      "name": "sfi_id",
+      "type": "string",
+      "description": "Tracker ID from Spatial Finance Initiative's Global Ethylene Production Database (if applicable), found at https://www.cgfi.ac.uk/spatial-finance-initiative/geoasset-project/petrochemicals/. Populated only for plants also tracked by the Spatial Finance Initiative's Global Ethylene Production Database. Most plants have none. Source column: \"SFI ID\"."
+    },
+    {
+      "name": "owner_english",
+      "type": "string",
+      "description": "Immediate owner/operator of the chemical plant in English, followed by the ownership percentage in brackets (if known). Source column: \"Owner (English)\"."
+    },
+    {
+      "name": "owner_other_language",
+      "type": "string",
+      "description": "Immediate owner/operator of the chemical plant in a language other than English, with the language indicated in parentheses following the owner name. Source column: \"Owner (Other Language)\"."
+    },
+    {
+      "name": "owner_gem_entity_id",
+      "type": "string",
+      "description": "Global Energy Monitor's entity ID for each unique owner/operator of the chemical plant. Entity IDs are separated by semicolons, with the ownership percentage in square brackets where GEM gives one. Join key to the Global Energy Ownership Tracker 'Entity ID'. Source column: \"Owner GEM Entity ID\"."
+    },
+    {
+      "name": "owner_permid",
+      "type": "string",
+      "description": "PermID of the immediate owner/operator of the chemical plant. Source column: \"Owner PermID\"."
+    },
+    {
+      "name": "parent_english",
+      "type": "string",
+      "description": "Parent companies and respective ownership shares. Source column: \"Parent (English)\"."
+    },
+    {
+      "name": "parent_gem_entity_id",
+      "type": "string",
+      "description": "Global Energy Monitor's entity ID for the parent companies and respective ownership shares. Entity IDs are separated by semicolons, with the ownership percentage in square brackets where GEM gives one. Join key to the Global Energy Ownership Tracker 'Entity ID'. Source column: \"Parent GEM Entity ID\"."
+    },
+    {
+      "name": "parent_permid",
+      "type": "string",
+      "description": "PermIDs of Parent companies and respective ownership shares. Source column: \"Parent PermID\"."
+    },
+    {
+      "name": "municipality",
+      "type": "string",
+      "description": "Municipality (city, village, town). Source column: \"Municipality\"."
+    },
+    {
+      "name": "subnational_unit",
+      "type": "string",
+      "description": "Subnational unit (province, state). Source column: \"Subnational Unit\"."
+    },
+    {
+      "name": "country_area",
+      "type": "string",
+      "description": "Country or territory. Source column: \"Country/Area\"."
+    },
+    {
+      "name": "region",
+      "type": "string",
+      "description": "World Economic Outlook (WEO) region. Source column: \"Region\"."
+    },
+    {
+      "name": "iso3_code",
+      "type": "string",
+      "description": "ISO 3166-1 alpha-3 code published by the International Organization for Standardization (ISO) to represent countries, dependent territories, and special areas of geographical interest. Source column: \"ISO3 Code\"."
+    },
+    {
+      "name": "coordinates_accuracy",
+      "type": "string",
+      "description": "Coordinate accuracy defined as \"exact\" = location confirmed via satellite imagery, \"approximate\" = location estimated or undefined. Source column: \"Coordinates | Accuracy\"."
+    },
+    {
+      "name": "gem_wiki_page",
+      "type": "string",
+      "description": "Link to GEM wiki page. A URL on GEM.wiki. Source column: \"GEM Wiki Page\"."
+    },
+    {
+      "name": "operating_status",
+      "type": "string",
+      "description": "Operating status of the plant. Categories are \"announced\", \"construction\", \"operating\", \"operating pre-retirement\", \"mothballed\", \"mothballed pre-retirement\", \"cancelled\", and \"retired\". Note this reflects the most recent verifiable status at the plant, especially regarding plants in active conflict zones. Source column: \"Operating Status\"."
+    },
+    {
+      "name": "plant_age_years",
+      "type": "float64",
+      "description": "Number of years since chemical production began at this plant. Source column: \"Plant Age (Years)\"."
+    },
+    {
+      "name": "plant_age_years_reason_empty",
+      "type": "string",
+      "description": "If \"Plant Age (Years)\" is empty, this column will display either \"N/A\" if the plant has not started producing chemicals, or \"not found\" if the plant is operational but the start date was not found. Source column: \"Plant Age (Years) | Reason Empty\"."
+    },
+    {
+      "name": "announced_date_year",
+      "type": "int32",
+      "description": "Year of announcement/proposal of chemical plant in the format YYYY. Stored as integer (a year). Source column: \"Announced Date | Year\"."
+    },
+    {
+      "name": "announced_date_year_text",
+      "type": "string",
+      "description": "Text kept verbatim where announced_date_year is not a year, for example \"not found\". Source column: \"Announced Date | Year\"."
+    },
+    {
+      "name": "announced_date_part_of_year",
+      "type": "float64",
+      "description": "Month of announcement/proposal of chemical plant. This field is left blank in cases where the year is \"not found\", or the year is known but the month could not be found. Source column: \"Announced Date | Part of Year\"."
+    },
+    {
+      "name": "construction_date_year",
+      "type": "int32",
+      "description": "Year that construction on the chemical plant began in the format YYYY. Stored as integer (a year). Source column: \"Construction Date | Year\"."
+    },
+    {
+      "name": "construction_date_year_text",
+      "type": "string",
+      "description": "Text kept verbatim where construction_date_year is not a year, for example \"not found\". Source column: \"Construction Date | Year\"."
+    },
+    {
+      "name": "construction_date_part_of_year",
+      "type": "float64",
+      "description": "Month that construction on the chemical plant began. This field is left blank in cases where the year is \"not found\", or the year is known but the month could not be found. Source column: \"Construction Date | Part of Year\"."
+    },
+    {
+      "name": "start_date_year",
+      "type": "int32",
+      "description": "Year that the plant began producing chemicals, or year that an announced/construction plant plans to begin producing chemicals, in the format YYYY. Stored as integer (a year). Source column: \"Start Date | Year\"."
+    },
+    {
+      "name": "start_date_year_text",
+      "type": "string",
+      "description": "Text kept verbatim where start_date_year is not a year, for example \"not found\". Source column: \"Start Date | Year\"."
+    },
+    {
+      "name": "start_date_part_of_year",
+      "type": "float64",
+      "description": "Month that the plant began producing chemicals, or month that an announced/construction plant plans to begin producing chemicals. This field is left blank in cases where the year is \"not found\", or the year is known but the month could not be found. Source column: \"Start Date | Part of Year\"."
+    },
+    {
+      "name": "pre_retirement_announcement_date_year",
+      "type": "int32",
+      "description": "Year the company announced its plans to retire the plant in the format YYYY. Stored as integer (a year). Source column: \"Pre-Retirement Announcement Date | Year\"."
+    },
+    {
+      "name": "pre_retirement_announcement_date_year_text",
+      "type": "string",
+      "description": "Text kept verbatim where pre_retirement_announcement_date_year is not a year, for example \"not found\". Source column: \"Pre-Retirement Announcement Date | Year\"."
+    },
+    {
+      "name": "pre_retirement_announcement_date_part_of_year",
+      "type": "float64",
+      "description": "Month the company announced its plans to retire the plant. This field is left blank in cases where the year is \"N/A\" or \"not found\", or the year is known but the month could not be found. Source column: \"Pre-Retirement Announcement Date | Part of Year\"."
+    },
+    {
+      "name": "mothballed_date_year",
+      "type": "int32",
+      "description": "Year that chemical plant stops production, but has not been disassembled or permanently closed, in the format YYYY. Stored as integer (a year). Source column: \"Mothballed Date | Year\"."
+    },
+    {
+      "name": "mothballed_date_year_text",
+      "type": "string",
+      "description": "Text kept verbatim where mothballed_date_year is not a year, for example \"not found\". Source column: \"Mothballed Date | Year\"."
+    },
+    {
+      "name": "mothballed_date_part_of_year",
+      "type": "float64",
+      "description": "Month that chemical plant stops production, but has not been disassembled or permanently closed. This field is left blank in cases where the year is \"N/A\" or \"not found\", or the year is known but the month could not be found. Source column: \"Mothballed Date | Part of Year\"."
+    },
+    {
+      "name": "retired_date_year",
+      "type": "int32",
+      "description": "Year that chemical plant was permanently closed, either after being disassembled or after a period of inactivity (after 5 years of “mothballed”), in the format YYYY. Plants reclassified as retired after 5 years of mothballing are listed as “not found,” since no closure date was reported. Stored as integer (a year). Source column: \"Retired Date | Year\"."
+    },
+    {
+      "name": "retired_date_year_text",
+      "type": "string",
+      "description": "Text kept verbatim where retired_date_year is not a year, for example \"not found\". Source column: \"Retired Date | Year\"."
+    },
+    {
+      "name": "retired_date_part_of_year",
+      "type": "float64",
+      "description": "Month that chemical plant was permanently closed, either after being disassembled or after a period of inactivity (after 5 years of “mothballed”). This field is left blank in cases where the year is \"N/A\" or \"not found\", or the year is known but the month could not be found. Source column: \"Retired Date | Part of Year\"."
+    },
+    {
+      "name": "plant_type",
+      "type": "string",
+      "description": "Indicates the feedstock integration status of the plant. Categories are \"chemicals only\", \"refinery only\", or \"integrated refinery and chemicals\".\nPlants marked as \"chemicals only\" generally purchase or otherwise receive intermediate chemical feedstocks from off site.\nPlants marked as \"refinery only\" generally refine crude oil as their primary economic activity and also happen to produce one or more of the eight tracked chemicals as a by-product of oil refining activities.\nPlants marked as \"Integrated refinery and chemicals\" generally produce their own intermediate chemical feedstocks from oil refining activities, which are consumed immediately on-site to produce one or more of the eight tracked chemicals. Source column: \"Plant Type\"."
+    },
+    {
+      "name": "primary_products",
+      "type": "string",
+      "description": "Any of the eight tracked chemicals produced on-site: ethylene, propylene, and butadiene (\"olefins\"); benzene, toluene, and xylene (\"aromatics\"); methanol; and ammonia. Note they are denoted as \"primary\" even if they are consumed immediately downstream. In the few instances where the exact type of olefin or aromatic is unconfirmed, the primary product is listed as \"olefins (unknown type)\" or \"aromatics (unknown type),\" respectively. For operating plants, this field reflects the chemicals currently produced; for announced and construction plants, it reflects the chemicals planned. An operating plant may therefore have developing capacity for a chemical not yet listed here. Source column: \"Primary Products\"."
+    },
+    {
+      "name": "secondary_products",
+      "type": "string",
+      "description": "Any chemical other than the primary products made on-site (e.g., polyethylene, fertilizers, gasoline). They are denoted as \"secondary\" even if they are the main economic product at the chemical plant. Note this data field is not comprehensive; it only contains secondary products that are confirmed to be produced on-site. Source column: \"Secondary Products\"."
+    },
+    {
+      "name": "feedstock",
+      "type": "string",
+      "description": "Main feedstock(s) used to produce the primary products at the chemical plant. There are 35 feedstock options included in this database: benzene, bio-ethanol, bio-oil, biogas, biomass, biomethane, bionaphtha, butane, byproduct hydrogen, carbon dioxide, coal, coke, coke oven gas, crude oil, electrolytic hydrogen, ethane, ethanol, ethylene, heavy fuel oil, liquefied petroleum gas (LPG), methanol, mixed C4s, mixed xylenes, naphtha, natural gas, natural gas condensate, natural gas liquids (NGL), pentane, propane, pyrolysis gasoline, pyrolysis oil, raffinate, recycled plastic waste, reformate, or vacuum gas oil. “Not found” indicates the feedstock could not be determined. Source column: \"Feedstock\"."
+    },
+    {
+      "name": "main_production_equipment",
+      "type": "string",
+      "description": "Lists the main chemical production equipment operating at the plant (for primary products only) from the following list: steam cracker, propane dehydrogenation reactor, fluid catalytic cracker, catalytic reformer, Haber-Bosch reactor, methanol synthesis reactor, methanol-to-olefins reactor, methanol-to-aromatics reactor, steam methane reformer, autothermal reformer, gasifier (coal), gasifier (biomass), electrolyzer, or other. “Not found” indicates the equipment could not be determined. Note this data field is not comprehensive; it only contains equipment that is confirmed to exist on-site. Source column: \"Main Production Equipment\"."
+    },
+    {
+      "name": "ccs_ccus",
+      "type": "string",
+      "description": "Indicates whether the plant has a carbon capture storage or utilization (CCS/CCUS) project on-site. \"yes\" = operating at full scale; \"developing\" = announced, under construction, or operating only as a pilot or demonstration unit, but not yet at full scale; \"no\" = no such project at the plant. Source column: \"CCS/CCUS\"."
+    },
+    {
+      "name": "electrified_process_heat",
+      "type": "string",
+      "description": "Indicates whether the plant utilizes electrified process heat on-site, generally in the form of an electric steam cracker (note that electrolyzers do NOT count as electrified process heat, and are captured under Main Production Equipment instead). \"yes\" = operating at full scale; \"developing\" = announced, under construction, or operating only as a pilot or demonstration unit, but not yet at full scale; \"no\" = no electric steam cracker at the plant. Source column: \"Electrified Process Heat\"."
+    },
+    {
+      "name": "low_carbon_hydrogen_feedstock_or_fuel",
+      "type": "string",
+      "description": "Indicates whether the plant utilizes any source of low-carbon hydrogen on-site, either as a feedstock or as a fuel (produced on-site or obtained off-site and transported in). \"yes\" = in use at full scale; \"developing\" = announced, under construction, used only at pilot or demonstration scale, or otherwise planned, but not yet in full-scale use; \"no\" = no low-carbon hydrogen used at the plant.\nNote that values of \"yes\" or \"developing\" do not necessarily indicate the entire plant's hydrogen consumption is low-carbon; the plant's precise split between low-carbon hydrogen and traditional fossil-based hydrogen usage is currently out of scope for this dataset. Source column: \"Low-Carbon Hydrogen Feedstock or Fuel\"."
+    },
+    {
+      "name": "bio_or_waste_based_feedstock_or_fuel",
+      "type": "string",
+      "description": "Indicates whether the plant utilizes any source of bio- or waste-based feedstock or fuel on-site (produced on-site or obtained off-site and transported in). \"yes\" = in use at full scale; \"developing\" = announced, under construction, used only at pilot or demonstration scale, or otherwise planned, but not yet in full-scale use; \"no\" = no bio- or waste-based feedstock or fuel used at the plant.\nNote that values of \"yes\" or \"developing\" do not necessarily indicate the entire plant's output is based on bio- or wasted-based feedstock or fuel; the plant's precise split between bio- or wasted-based feedstock or fuel and traditional fossil-based feedstock or fuel is currently out of scope for this dataset. Source column: \"Bio- or Waste-Based Feedstock or Fuel\"."
+    },
+    {
+      "name": "latitude",
+      "type": "float64",
+      "description": "Derived. Decimal degrees, parsed from the first number in GEM's \"lat, lon\" Coordinates string. Source column: \"Coordinates\" (dropped from this file). See also longitude and geometry."
+    },
+    {
+      "name": "longitude",
+      "type": "float64",
+      "description": "Derived. Decimal degrees, parsed from the second number in GEM's \"lat, lon\" Coordinates string. Source column: \"Coordinates\" (dropped from this file). See also latitude and geometry."
+    },
+    {
+      "name": "primary_product_group",
+      "type": "string",
+      "description": "Derived, for map styling. One of GEM's four product groups ('ammonia', 'methanol', 'olefins', 'aromatics') when every row this plant has in the Chemical_Capacities sheet shares one Product Group, otherwise 'mixed'. Chemical_Capacities is not otherwise republished here (see AGENTS.md). This column, product_groups and n_chemical_products are rolled up from it by GEM Plant ID. Source columns: Chemical_Capacities \"Product Group\"."
+    },
+    {
+      "name": "product_groups",
+      "type": "string",
+      "description": "Derived. The distinct Product Group values this plant has in Chemical_Capacities, semicolon-joined in alphabetical order (e.g. 'ammonia;methanol' for a plant making both). Carries more detail than primary_product_group, which collapses more than one group to 'mixed'. Source columns: Chemical_Capacities \"Product Group\"."
+    },
+    {
+      "name": "n_chemical_products",
+      "type": "int32",
+      "description": "Derived. Count of distinct specific chemicals (GEM's Product column, e.g. ethylene, ammonia, benzene) this plant has a capacity row for in Chemical_Capacities, any capacity status. Source columns: Chemical_Capacities \"Product\"."
+    },
+    {
+      "name": "total_capacity_ttpa",
+      "type": "float64",
+      "description": "Derived. Sum of Capacity (ttpa) across every row this plant has in Chemical_Capacities, any capacity status (operating, announced, construction, developing, mothballed, cancelled, retired, or the pre-retirement variants), so it mixes built and planned capacity. Null where every one of the plant's capacity rows is itself null. GEM's own note on Capacity (ttpa): a blank cell means capacity is known to exist for that chemical but the exact value could not be determined, not that no capacity exists. This sum inherits that caveat, so a non-null total can still understate the plant's real capacity. Filter on operating_status or use operating_capacity_ttpa before totalling built capacity. Source columns: Chemical_Capacities \"Capacity (ttpa)\"."
+    },
+    {
+      "name": "operating_capacity_ttpa",
+      "type": "float64",
+      "description": "Derived. Sum of Capacity (ttpa) across this plant's Chemical_Capacities rows whose Capacity Status is 'operating'. Null where the plant has no operating capacity row, or every one of its operating rows has a null capacity (same caveat as total_capacity_ttpa). Source columns: Chemical_Capacities \"Capacity (ttpa)\", \"Capacity Status\"."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point geometry (WKB, OGC:CRS84, longitude/latitude order) built from latitude and longitude, parsed from GEM's own \"lat, lon\" Coordinates string. Source column: \"Coordinates\" (dropped from this file)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax) of geometry; for a point it repeats the coordinates. Use it to filter by bounding box."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./chemical-plants.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Chemical plants, GeoParquet (November 2026)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 258296,
+      "file:checksum": "122022389d6d915cdc50ab1ef351e7d48b625d8e2745a0dc66da963116022b0b7621",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 1320,
+      "description": "GeoParquet 1.1, one point per chemical plant with every GEM Plant_Data column, snake_case names, a bbox covering column, zstd compression, Hilbert order, plus product-group and capacity columns rolled up from Chemical_Capacities."
+    },
+    "pmtiles": {
+      "href": "./chemical-plants.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Chemical plants, PMTiles (November 2026)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1296516,
+      "file:checksum": "1220f494af14de7e3e179c6f44d18b13d9b75122c2a54f264af2ecfcbef24bcf3ad0",
+      "pmtiles:layers": [
+        "chemical-plants"
+      ],
+      "description": "Vector tiles of the same points, layer 'chemical-plants', with only the attributes the styles and popups need. The GeoParquet holds all columns."
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Operating status",
+      "description": "Colour is GEM's operating status for each plant: operating, construction, announced, mothballed, retired, cancelled, or the operating/mothballed pre-retirement variants. Size follows total capacity in thousand tonnes per year (ttpa).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 3795,
+      "file:checksum": "122030f50717b88c16d3187a4b0a68303eb1b64aaaf8fe2c8fdbd24eabdb854da707"
+    },
+    "style-plant-type": {
+      "href": "./styles/plant-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Plant type",
+      "description": "Whether the plant produces chemicals only, is an integrated refinery and chemicals site, or is a refinery that also happens to produce one of GEM's eight tracked chemicals.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2959,
+      "file:checksum": "12201e65d44210cd3844c710f4d943373b13189b39eba435cb9fb869009cce508169"
+    },
+    "style-ccs": {
+      "href": "./styles/ccs.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Carbon capture (CCS/CCUS)",
+      "description": "Grey plants have no CCS/CCUS project, cyan plants are developing one (announced, under construction or only pilot scale) and green plants operate one at full scale.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2919,
+      "file:checksum": "12200fb4982f46de3705349c51f40afba154ee3fd082f9dcf483a3851f819c54766f"
+    },
+    "style-product-group": {
+      "href": "./styles/product-group.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Primary chemical product group",
+      "description": "Which of GEM's four tracked product groups (ammonia, methanol, olefins, aromatics) the plant makes. Plants that make more than one group show as mixed. The grouping and colours are derived for this map. See AGENTS.md.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3114,
+      "file:checksum": "1220f4f02d51649922c816acfcf4445c130bbeec328e7f0770c80bbff5f38f88ddd2"
+    },
+    "style-capacity": {
+      "href": "./styles/capacity.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Total capacity (thousand tonnes per year)",
+      "description": "Darker, larger dots are plants with more capacity on GEM's normalized ttpa scale, summed across every tracked chemical and development stage. Grey dots have no capacity value recorded.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 4077,
+      "file:checksum": "12200b89a9634dea1d08ea6b77b5d628d48416878f412e62fd5d33f7da8a721062f3"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 121647,
+      "file:checksum": "1220d50608e24d19150be8e9d26d9a2caa50ecb89cf4c4c28e2522376619307340b3",
+      "description": "World map of the default style: chemical plants coloured by operating status."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Heavy industry trackers"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/heavy-industry/chemical-plants/collection.json",
+      "type": "application/json",
+      "title": "Chemical plants: Global Chemicals Tracker, November 2026"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/chemical-plants.png",
+      "type": "image/png",
+      "title": "Chemical plants: Global Chemicals Tracker, November 2026 icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://globalenergymonitor.org/projects/global-chemicals-tracker/",
+      "type": "text/html",
+      "title": "Global Chemicals Tracker, Global Energy Monitor (source page and download form)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./chemical-plants.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Chemical plants, PMTiles (November 2026)",
+      "pmtiles:layers": [
+        "chemical-plants"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/heavy-industry/chemical-plants/collection.json",
+      "type": "text/html",
+      "title": "Chemical plants: Global Chemicals Tracker, November 2026 in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ]
+}

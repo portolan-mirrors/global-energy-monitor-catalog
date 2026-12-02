@@ -1,0 +1,851 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "coal/coal-mines",
+  "title": "Global Coal Mine Tracker: coal mines and mine boundaries (August 2026)",
+  "description": "Coal mines and proposed coal mine projects from Global Energy Monitor's [Global Coal Mine Tracker](https://globalenergymonitor.org/projects/global-coal-mine-tracker/), August 2026 release, as a GeoParquet table of 7,138 point rows (5,390 on GEM's Non-closed mines sheet and 1,748 on its Closed mines sheet) plus 2,116 mine boundary and methane source features for 250 mines. GEM's tracker catalogues coal mines worldwide across operating, inactive and proposed statuses at every production capacity, plus mines abandoned or permanently closed since 2015; it states no minimum capacity cutoff for mines, unlike GEM's Global Coal Plant Tracker, which only tracks units of 30 megawatts or more. Each row is a mine or a mine project phase, with status, capacity and production, mine type, coal type and grade, owners, location accuracy and GEM's methane estimates. Tiles carry a `coal-mines` layer and a `coal-mine-boundaries` layer; the styles in the [data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/coal/coal-mines/collection.json) colour the points by status, capacity, mine type, coal rank, estimated methane emissions and opening year. Join keys, quirks and tested SQL are in [AGENTS.md](AGENTS.md). Licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); cite as: Global Energy Monitor, Global Coal Mine Tracker, August 2026 release.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "coal",
+    "coal mine",
+    "coal mines",
+    "Global Coal Mine Tracker",
+    "coal mine methane",
+    "CMM",
+    "methane emissions",
+    "metallurgical coal",
+    "thermal coal",
+    "coal capacity",
+    "mine boundaries",
+    "Global Energy Monitor",
+    "GEM"
+  ],
+  "providers": [
+    {
+      "name": "Global Energy Monitor",
+      "description": "Non-profit research organization that builds the Global Energy Monitor trackers, asset-level databases of energy infrastructure researched from government, company and media sources and checked by regional researchers. Producer and licensor of all data here.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://globalenergymonitor.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes the GEM tracker releases as cloud-native GeoParquet and PMTiles with documentation and map styles. Converts formats, builds point geometry from GEM's own coordinates and renames columns to snake_case; adds no records and changes no values.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-energy-monitor-catalog"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -149.26,
+          -53.000695,
+          178.929691,
+          78.1568
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-08-01T00:00:00Z",
+          "2026-08-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T14:46:37Z",
+  "gem:release": "August 2026",
+  "gem:source_file": "Global Coal Mine Tracker, August 2026.xlsx",
+  "table:primary_geometry": "geometry",
+  "table:row_count": 7138,
+  "table:columns": [
+    {
+      "name": "gem_mine_id",
+      "type": "string",
+      "description": "A static unique alphanumeric identifier assigned to each coal mine by GEM for internal identification purposes. Source column: \"GEM Mine ID\"."
+    },
+    {
+      "name": "msha_id",
+      "type": "int32",
+      "description": "A static unique numerical identifier assigned to each US coal mine by the US Mine Safety and Health Administration (MSHA) for identification purposes nationwide. Stored as an integer; cells that are not a number are in the `_text` companion, if present. Source column: \"MSHA ID\"."
+    },
+    {
+      "name": "country_area",
+      "type": "string",
+      "description": "The geographic country or area where a coal mine or proposed coal mine project is located. Source column: \"Country / Area\"."
+    },
+    {
+      "name": "mine_name",
+      "type": "string",
+      "description": "The name of a coal mine or proposed coal mine project. Source column: \"Mine Name\"."
+    },
+    {
+      "name": "mine_name_akas",
+      "type": "string",
+      "description": "The nickname or alias of a coal mine or proposed coal mine project. AKAs are often used with proposed projects which have not yet been assigned an official name. Source column: \"Mine Name AKAs\"."
+    },
+    {
+      "name": "mine_name_non_eng",
+      "type": "string",
+      "description": "The non-English name of a coal mine or proposed coal mine project, as it appears in the official language of the country or area where the mine is located. Source column: \"Mine Name (Non-ENG)\"."
+    },
+    {
+      "name": "complex_name",
+      "type": "string",
+      "description": "The name of the larger mining complex or group that an individual coal mine belongs to (if any). This column exists only in the Non-closed mines sheet; it is null for closed mines. Source column: \"Complex Name\"."
+    },
+    {
+      "name": "gem_wiki_page_eng",
+      "type": "string",
+      "description": "The URL corresponding to a coal mine's or proposed coal mine project's English GEM wiki page. This column exists only in the Non-closed mines sheet; it is null for closed mines. Source column: \"GEM Wiki Page (ENG)\"."
+    },
+    {
+      "name": "gem_wiki_page_non_eng",
+      "type": "string",
+      "description": "The URL corresponding to a coal mine's or proposed coal mine project's non-English GEM wiki page. This column exists only in the Non-closed mines sheet; it is null for closed mines. Source column: \"GEM Wiki Page (Non-ENG)\"."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "description": "\"Status\" describes the various active/inactive stages of a coal mine or mine project. GEM's README defines these values: Operating: A coal mine where coal removal is occurring for commercial purposes. This includes mines that have produced coal within the year, even if operations were temporarily suspended for several months. Proposed: A coal mine project that has not yet begun operation. This includes projects that have been announced (via corporate or government planning documents), projects that are under permitting (including feasibility studies), projects that are under construction, as well as those in test operation. Mothballed: A coal mine that is neither operating nor retired, such as those that are idled or put on \"care and maintenance.\" Such mines could return to operation, but are not currently operating. Cancelled: A proposed coal mine project for which a cancellation announcement has been made by the owning company or government authorities. GEM also assigns a status of \"cancelled\" to projects when no progress has been observed for 4+ years. Shelved: A proposed coal mine project for which no public updates nor progress has been observed for 2+ years. Closed: A previously operating coal mine that has been permanently closed. This column exists only in the Non-closed mines sheet; it is null for closed mines. Source column: \"Status\"."
+    },
+    {
+      "name": "status_detail",
+      "type": "string",
+      "description": "\"Status detail\" describes the mine status on a granular level, such as which planning stage a proposed coal mine project has progressed to, or whether an operating mine is experiencing temporary work stoppages. GEM's README defines these values: Announced: A status assigned when a coal mine project has been described in corporate or government plans, but full details remain unknown. Pre-Permit: A status assigned when permit applications (environmental assessments, land use rights, water licenses, etc.) for a coal mine project have been filed, but not yet obtained. Permitted: A status assigned to a coal mine project that has been granted permit approvals, but has not yet begun construction. Construction: A status assigned when a coal mine project has begun construction of its mining infrastructure and facilities. Test Operation: A status assigned when a coal mine project begins coal removal, but not yet for commercial purposes. Care and Maintenance: A status assigned when an operating mine temporarily closes, but there is potential to recommence operations at a later date. During the care and maintenance period, coal production stops but the mine site is still managed by minimal staff to ensure it remains in a safe and stable condition. This column exists only in the Non-closed mines sheet; it is null for closed mines. Source column: \"Status Detail\"."
+    },
+    {
+      "name": "project_type",
+      "type": "string",
+      "description": "Refers to the type of coal mine project: expansion, extension, or new. GEM's README defines these values: New: A \"new\" mine is a greenfield mine planned to be developed in an area where there was no previous mining activity. Expansion: An \"expansion\" is when an existing mine seeks to increase its existing coal capacity. Extension: An \"extension\" is when an existing mine seeks to mine new areas to extend its mine life. Resource Consolidation and Restructuring: A mine that has been established, expanded, or reorganized through the consolidation of fragmented mining rights, resources, assets, or production capacity. This type of asset is predominantly found in China. This column exists only in the Non-closed mines sheet; it is null for closed mines. Source column: \"Project Type\"."
+    },
+    {
+      "name": "project_phase",
+      "type": "string",
+      "description": "Refers to proposed coal mine projects that will be developed in stages, often with initial development followed by subsequent expansions over time (e.g., Phase I, II, III). This column exists only in the Non-closed mines sheet; it is null for closed mines. Source column: \"Project Phase\"."
+    },
+    {
+      "name": "owners",
+      "type": "string",
+      "description": "The immediate owner of a coal mine or coal mine project who is responsible for the mining of the coal. The number in brackets next to the owning entity's name denotes the percentage of shares they hold. If an individual rather than a company owns the mine, this is indicated by the term \"natural person(s).\" Source column: \"Owners\"."
+    },
+    {
+      "name": "owners_gem_entity_id",
+      "type": "string",
+      "description": "A static unique identifier assigned by GEM's Global Energy Ownership Tracker team for internal ownership identification purposes. (GEM's README lists this column as \"Owner/Parent GEM Entity ID\".) This column exists only in the Non-closed mines sheet; it is null for closed mines. Source column: \"Owners GEM Entity ID\"."
+    },
+    {
+      "name": "owners_non_eng",
+      "type": "string",
+      "description": "The non-English name of the immediate owner of the coal mine or proposed coal mine project, as it appears in the official language of the country or area where the mine is located. Source column: \"Owners (Non-ENG)\"."
+    },
+    {
+      "name": "parent_company",
+      "type": "string",
+      "description": "The highest-level owner of a coal mine or coal mine project. The number in brackets next to the owning entity's name denotes the percentage of shares they hold. If an individual rather than a company owns the mine, this is indicated by the term \"natural person(s).\" Source column: \"Parent Company\"."
+    },
+    {
+      "name": "company_hqs",
+      "type": "string",
+      "description": "The geographic country or area where a coal mine or coal mine project’s parent company is headquartered in. Source column: \"Company HQs\"."
+    },
+    {
+      "name": "capacity_mtpa",
+      "type": "float64",
+      "description": "The maximum amount of coal a mine or mine project is engineered to produce, expressed in millions of tonnes per year. Source column: \"Capacity (Mtpa)\"."
+    },
+    {
+      "name": "production_mtpa",
+      "type": "float64",
+      "description": "The actual amount of coal produced by a mine, expressed in millions of tonnes per year. Source column: \"Production (Mtpa)\"."
+    },
+    {
+      "name": "year_of_production",
+      "type": "int32",
+      "description": "The calendar year (or financial year, depending on the country) during which the cited coal production occurred. (If coal output for the current year is unavailable, data for the most recently available year is given.) Stored as an integer; cells that are not a number are in the `_text` companion, if present. Source column: \"Year of Production\"."
+    },
+    {
+      "name": "year_of_production_text",
+      "type": "string",
+      "description": "The text GEM entered in \"Year of Production\" where it is not a number, kept unchanged; null when the cell is numeric or empty. Companion to `year_of_production`. Source column: \"Year of Production\"."
+    },
+    {
+      "name": "coal_output_annual_mst",
+      "type": "float64",
+      "description": "The actual amount of coal produced by a US mine, expressed in millions of short tons per year. This value applies to US coal mines only. This column exists only in the Non-closed mines sheet; it is null for closed mines. Source column: \"Coal Output (Annual, Mst)\"."
+    },
+    {
+      "name": "mine_type",
+      "type": "string",
+      "description": "The classification of a coal mine or coal mine project based upon the mining method it uses to extract coal. GEM's README defines these values: Surface: A coal mine or coal mine project that extracts coal from shallow seams near the earth’s surface. Underground: A coal mine or coal mine project that extracts coal from deep below the earth’s surface via shafts or tunnels. Also known as “UG” mines. Underground & Surface: A coal mine or coal mine project that extracts coal from both underground and surface methods. Source column: \"Mine Type\"."
+    },
+    {
+      "name": "mining_method",
+      "type": "string",
+      "description": "The specific technique used to extract coal from the earth. GEM's README defines these values: Open Pit: A surface mining method that extracts coal from open pits near ground level. Also known as “open cast” mining. Strip: A surface mining method where the overlying vegetation, rock, and soil (overburden) is removed in order to reach the underlying coal seam, which usually lies a few feet beneath the surface. Mountaintop Removal: A surface mining method that extracts coal at the summit or summit ridge of a mountain, often by using explosives to remove their “tops” and expose underlying coal seams. Board and Pillar: An underground mining method in which seams of coal are partially mined, leaving large pillars of coal intact to support the overlying layers of rock. Also known as “room and pillar.” Longwall: An underground mining method in which a large “wall” of coal is progressively sheared off. Mixed: Indicates a coal mine or coal mine project uses more than one mining method. Source column: \"Mining Method\"."
+    },
+    {
+      "name": "mine_size_km2",
+      "type": "float64",
+      "description": "The total surface area of the coal mining operation, including surface facilities, access roads, overburden dumps, and the underground or open-pit mine footprint. Stored as a number; cells that are not a number are in the `_text` companion, if present. Source column: \"Mine Size (Km2)\"."
+    },
+    {
+      "name": "mine_size_km2_text",
+      "type": "string",
+      "description": "The text GEM entered in \"Mine Size (Km2)\" where it is not a number, kept unchanged; null when the cell is numeric or empty. Companion to `mine_size_km2`. Source column: \"Mine Size (Km2)\"."
+    },
+    {
+      "name": "mine_depth_m",
+      "type": "float64",
+      "description": "The vertical distance between the ground surface and the coal seam that is being mined. Source column: \"Mine Depth (m)\"."
+    },
+    {
+      "name": "depth_accuracy",
+      "type": "string",
+      "description": "Indicates the confidence level in the reported depth of the coal mine. \"Exact\" means the depth is directly stated in a reliable source, while \"Estimated\" means it is inferred from averages at the national level in a variety of industry and government reports. GEM's note: For more details, please refer to GEM’s methodology wiki page on estimating methane emissions from coal mines. Source column: \"Depth Accuracy\"."
+    },
+    {
+      "name": "workforce_size",
+      "type": "int32",
+      "description": "The total number of personnel employed by a coal mining operation, including those directly involved in extraction and those supporting operations. Stored as an integer; cells that are not a number are in the `_text` companion, if present. Source column: \"Workforce Size\"."
+    },
+    {
+      "name": "workforce_size_text",
+      "type": "string",
+      "description": "The text GEM entered in \"Workforce Size\" where it is not a number, kept unchanged; null when the cell is numeric or empty. Companion to `workforce_size`. Source column: \"Workforce Size\"."
+    },
+    {
+      "name": "workforce_accuracy",
+      "type": "string",
+      "description": "Indicates the accuracy level of workforce data. \"Exact\" means the workforce size is explicitly reported in data sources, while \"Estimated\" refers to figures generated using GEM’s machine learning model when official data is unavailable. GEM's note: For more details, please refer to GEM's wiki page on estimating coal mine workforce size. Source column: \"Workforce Accuracy\"."
+    },
+    {
+      "name": "coal_type",
+      "type": "string",
+      "description": "The classification of coal based on its physical and chemical properties, particularly its carbon content, calorific value, moisture, volatile matter, and ash content. Global Coal Mine Tracker uses British coal types (lignite, subbituminous, bituminous, anthracite). Source column: \"Coal Type\"."
+    },
+    {
+      "name": "coal_grade",
+      "type": "string",
+      "description": "The classification of coal based on its reported or intended end use, as indicated by coal type, stated use, or project design information.: - Thermal Coal: Used for power generation or industrial heating. - Metallurgical Coal (Coking Coal): Used for steelmaking and other industrial processes. - Chemical Coal: Coal used primarily as a feedstock in coal-to-chemicals processes, which convert coal into gaseous, liquid, or solid fuels and chemical products, particularly in China. In the GCMT, this category includes coal-to-liquids and coal-to-natural gas. Source column: \"Coal Grade\"."
+    },
+    {
+      "name": "percentage_of_met_coal",
+      "type": "float64",
+      "description": "The proportion (expressed as a percentage) of metallurgical coal within the \"Thermal & Met\" classification under Coal Grades for operating coal mines. Applies to mines that produce a blend of “Thermal & Met” coal only. This column exists only in the Non-closed mines sheet; it is null for closed mines. Source column: \"Percentage of Met Coal\"."
+    },
+    {
+      "name": "percentage_of_thermal_coal",
+      "type": "float64",
+      "description": "The proportion (expressed as a percentage) of thermal coal within the \"Thermal & Met\" classification under Coal Grades for operating coal mines. Applies to mines that produce a blend of “Thermal & Met” coal only. This column exists only in the Non-closed mines sheet; it is null for closed mines. Source column: \"Percentage of Thermal Coal\"."
+    },
+    {
+      "name": "accuracy_rating",
+      "type": "string",
+      "description": "Indicates the confidence level in the accuracy of the information provided. A percentage split is marked as \"Exact\" when it is explicitly stated in the data source, and \"Estimated\" when it is based on the researcher’s interpretation or experience drawn from available sources. If no data is found, a 50/50 split is assumed and this default is also classified as “Estimated”. Applies to “Thermal & Met” coal mines only. This column exists only in the Non-closed mines sheet; it is null for closed mines. Source column: \"Accuracy Rating\"."
+    },
+    {
+      "name": "reported_year_of_percentage_split",
+      "type": "int32",
+      "description": "The year in which the percentage breakdown of coal grade was reported or documented. Applies to “Thermal & Met” coal mines only. Stored as an integer; cells that are not a number are in the `_text` companion, if present. This column exists only in the Non-closed mines sheet; it is null for closed mines. Source column: \"Reported Year of Percentage Split\"."
+    },
+    {
+      "name": "reported_year_of_percentage_split_text",
+      "type": "string",
+      "description": "The text GEM entered in \"Reported Year of Percentage Split\" where it is not a number, kept unchanged; null when the cell is numeric or empty. Companion to `reported_year_of_percentage_split`. Source column: \"Reported Year of Percentage Split\"."
+    },
+    {
+      "name": "total_reserves_proven_and_probable_mt",
+      "type": "float64",
+      "description": "The total amount of economically recoverable or minable coal. (This includes the measured coal quantities that are sufficiently \"proven\" plus indicated coal quantities that are \"probable.\") GEM's note: Please see GEM's wiki on coal reserves for details. This column exists only in the Non-closed mines sheet; it is null for closed mines. Source column: \"Total Reserves (Proven and Probable, Mt)\"."
+    },
+    {
+      "name": "year_of_total_reserves_recorded",
+      "type": "int32",
+      "description": "The year in which the total coal reserves of the mine were reported or evaluated. Stored as an integer; cells that are not a number are in the `_text` companion, if present. This column exists only in the Non-closed mines sheet; it is null for closed mines. Source column: \"Year of Total Reserves Recorded\"."
+    },
+    {
+      "name": "year_of_total_reserves_recorded_text",
+      "type": "string",
+      "description": "The text GEM entered in \"Year of Total Reserves Recorded\" where it is not a number, kept unchanged; null when the cell is numeric or empty. Companion to `year_of_total_reserves_recorded`. Source column: \"Year of Total Reserves Recorded\"."
+    },
+    {
+      "name": "total_resource_inferred_indicated_measured",
+      "type": "float64",
+      "description": "The total estimated volume of a coal deposit in the ground. Also known as “geological reserves” in some countries. This column exists only in the Non-closed mines sheet; it is null for closed mines. Source column: \"Total Resource (Inferred, Indicated, Measured)\"."
+    },
+    {
+      "name": "reserve_to_production_ratio_r_p",
+      "type": "float64",
+      "description": "A measure of how long a coal reserve will last at the current annual rate of production. This column exists only in the Non-closed mines sheet; it is null for closed mines. Source column: \"Reserve to Production Ratio (R/P)\"."
+    },
+    {
+      "name": "opening_year",
+      "type": "int32",
+      "description": "The year when the mine commenced its commercial operations. Stored as an integer; cells that are not a number are in the `_text` companion, if present. Source column: \"Opening Year\"."
+    },
+    {
+      "name": "opening_year_text",
+      "type": "string",
+      "description": "The text GEM entered in \"Opening Year\" where it is not a number, kept unchanged; null when the cell is numeric or empty. Companion to `opening_year`. Source column: \"Opening Year\"."
+    },
+    {
+      "name": "closing_year",
+      "type": "int32",
+      "description": "The year in which the coal mine is scheduled to permanently close or did close in, if it has already ceased operations. Stored as an integer; cells that are not a number are in the `_text` companion, if present. Source column: \"Closing Year\"."
+    },
+    {
+      "name": "closing_year_text",
+      "type": "string",
+      "description": "The text GEM entered in \"Closing Year\" where it is not a number, kept unchanged; null when the cell is numeric or empty. Companion to `closing_year`. Source column: \"Closing Year\"."
+    },
+    {
+      "name": "reported_life_of_mine",
+      "type": "float64",
+      "description": "The expected operational lifespan of a mine, expressed in years, based on the currently known and economically recoverable reserves, and the planned annual production rate. This column exists only in the Non-closed mines sheet; it is null for closed mines. Source column: \"Reported Life of Mine\"."
+    },
+    {
+      "name": "reported_year_of_mine_life",
+      "type": "int32",
+      "description": "The year in which the life of mine is reported or evaluated. Stored as an integer; cells that are not a number are in the `_text` companion, if present. This column exists only in the Non-closed mines sheet; it is null for closed mines. Source column: \"Reported Year of Mine Life\"."
+    },
+    {
+      "name": "reported_year_of_mine_life_text",
+      "type": "string",
+      "description": "The text GEM entered in \"Reported Year of Mine Life\" where it is not a number, kept unchanged; null when the cell is numeric or empty. Companion to `reported_year_of_mine_life`. Source column: \"Reported Year of Mine Life\"."
+    },
+    {
+      "name": "coalfield",
+      "type": "string",
+      "description": "The coalfield to which a coal mine belongs. Source column: \"Coalfield\"."
+    },
+    {
+      "name": "location",
+      "type": "string",
+      "description": "GEM's README does not define this column; it holds the place name GEM gives for the mine. Source column: \"Location\"."
+    },
+    {
+      "name": "prefecture_district",
+      "type": "string",
+      "description": "GEM's README does not define this column; it holds the prefecture or district name GEM gives for the mine. Source column: \"Prefecture, District\"."
+    },
+    {
+      "name": "state_province",
+      "type": "string",
+      "description": "GEM's README does not define this column; it holds the state or province name GEM gives for the mine. Source column: \"State, Province\"."
+    },
+    {
+      "name": "location_non_eng",
+      "type": "string",
+      "description": "GEM's README does not define this column; it holds the location name in the local language. This column exists only in the Non-closed mines sheet; it is null for closed mines. Source column: \"Location (Non-ENG)\"."
+    },
+    {
+      "name": "subregion",
+      "type": "string",
+      "description": "GEM's README does not define this column; it holds a subregion name such as `Eastern Asia` or `Australia and New Zealand`. Source column: \"Subregion\"."
+    },
+    {
+      "name": "region",
+      "type": "string",
+      "description": "GEM's README does not define this column; it holds a region name such as `Asia` or `Oceania`. Source column: \"Region\"."
+    },
+    {
+      "name": "location_accuracy",
+      "type": "string",
+      "description": "Indicates whether the location is \"Approximate\" or \"Exact\". Location is \"Approximate\" based on using nearest city or inferred from contextual information in the data source. Location is \"Exact\" when explicitly provided in the source materials. Source column: \"Location Accuracy\"."
+    },
+    {
+      "name": "primary_consumer_destination",
+      "type": "string",
+      "description": "The main end user or receiving entity of the coal produced by the mine. This may include coal power plants, steel plants, chemical plants, export terminals, or industrial facilities that rely on coal as a primary source. Source column: \"Primary Consumer, Destination\"."
+    },
+    {
+      "name": "primary_consumer_destination_name",
+      "type": "string",
+      "description": "The name of the end user or receiving entity of the coal. The project name should match exactly with those documented by GEM to ensure consistency wherever possible. GEM's note: Previously listed as “Coal Plant, Steel Plant, Terminal” for this column (GEM's README lists this column as \"Primary Consumer, DestinationName\".) Source column: \"Primary Consumer, Destination Name\"."
+    },
+    {
+      "name": "primary_consumer_destination_gem_wiki",
+      "type": "string",
+      "description": "GEM's Wiki URLs of end user or receiving entity of the coal GEM's note: Previously listed as “Coal Plant, Steel Plant, Terminal GEM Wiki” for this column. Source column: \"Primary Consumer, Destination GEM Wiki\"."
+    },
+    {
+      "name": "gas_level_rating",
+      "type": "string",
+      "description": "The gas-level rating of a coal mine is a classification system that indicates the methane content and gas-related risk level of a coal mine. GEM's note: In this release, this indicator is available only for coal mines in China, where mines are typically classified into three levels: Low-gas, High-gas, and Outburst. For a detailed explanation of the methodology, please visit the wiki page here. This column exists only in the Non-closed mines sheet; it is null for closed mines. Source column: \"Gas-level Rating\"."
+    },
+    {
+      "name": "gas_level_rating_appraisal_year",
+      "type": "int32",
+      "description": "The year in which the gas-level rating of the coal mine was appraised or officially reported. Stored as an integer; cells that are not a number are in the `_text` companion, if present. This column exists only in the Non-closed mines sheet; it is null for closed mines. Source column: \"Gas-level Rating Appraisal Year\"."
+    },
+    {
+      "name": "reported_coal_mine_methane_emissions_thousand_tonnes_ch4",
+      "type": "float64",
+      "description": "The amount of methane emissions from a coal mine as reported by an official source or company reports, expressed in thousands of metric tonnes per year. GEM's note: Column name changed from \"Reported Coal Mine Methane Emissions (thousand tonnes per year)\" to \"Reported Coal Mine Methane Emissions (thousand tonnes CH4) \" Source column: \"Reported Coal Mine Methane Emissions (thousand tonnes CH4)\"."
+    },
+    {
+      "name": "reported_coal_mine_methane_emissions_thousand_tonnes_co2_equivalent",
+      "type": "float64",
+      "description": "The amount of methane emissions from a coal mine as reported by an official source or company reports, expressed in thousands of metric tonnes of carbon dioxide equivalents (CO₂e) per year. Source column: \"Reported Coal Mine Methane Emissions (thousand tonnes CO2 equivalent)\"."
+    },
+    {
+      "name": "year_of_reported_coal_mine_methane_emissions",
+      "type": "int32",
+      "description": "The year in which the coal mine methane emissions were reported or released. Stored as an integer; cells that are not a number are in the `_text` companion, if present. Source column: \"Year of Reported Coal Mine Methane Emissions\"."
+    },
+    {
+      "name": "year_of_reported_coal_mine_methane_emissions_text",
+      "type": "string",
+      "description": "The text GEM entered in \"Year of Reported Coal Mine Methane Emissions\" where it is not a number, kept unchanged; null when the cell is numeric or empty. Companion to `year_of_reported_coal_mine_methane_emissions`. Source column: \"Year of Reported Coal Mine Methane Emissions\"."
+    },
+    {
+      "name": "reference_type",
+      "type": "string",
+      "description": "Indicates the official source (national government data or company report) where the reported coal mine methane figures were found. Source column: \"Reference Type\"."
+    },
+    {
+      "name": "source_id",
+      "type": "string",
+      "description": "The identifier assigned by the reporting agency to the coal mine associated with the reported methane emissions. Source column: \"Source ID\"."
+    },
+    {
+      "name": "has_mine_boundary_and_methane_emissions_sources_data",
+      "type": "string",
+      "description": "A “Yes” in this field indicates that a coal mine boundary/boundaries and potential sources of coal mine methane have been identified for this GCMT asset. GEM's note: See methodology wiki page here for more information. Source column: \"Has mine boundary and methane emissions sources data\"."
+    },
+    {
+      "name": "has_associated_plume_data",
+      "type": "string",
+      "description": "A “Yes” in this field indicates that the GCMT asset has been associated with a remotely sensed methane plume detailed in the Global Methane Emitters Tracker. Yes* refers to the one mine (Mandalong Coal Mine) which had methane plumes associated with it in the December 2024 briefing which were not included in the version of GMET public at the time due to minor differences in query methodology. GEM's note: Some mines may have multiple plumes from different dates/times of observation associated with them. See the wiki page for each GCMT asset for details and download the full Global Methane Emitters Tracker here. Source column: \"Has associated plume data\"."
+    },
+    {
+      "name": "has_associated_cmm_mitigation_data",
+      "type": "string",
+      "description": "A “Yes” in this field indicates that the GCMT asset has been associated with a known coal mine methane mitigation project (e.g., pre-mining drainage, flaring, ventilation air methane destruction, utilization, etc.). GEM's note: Some mitigation projects span multiple mines, and some mines are associated with multiple mitigation projects. See this companion dataset for more details, and methodology wiki page here. Source column: \"Has associated CMM mitigation data\"."
+    },
+    {
+      "name": "measurement_based_emission_estimate_kt_year",
+      "type": "float64",
+      "description": "The calculated or reported coal mine methane estimate, based on mine-scale emissions measurement data assembled by GEM's Coal Mine Methane Measurement Estimation Tool (CoMMET) GEM's note: See methodology wiki page on GEM's Coal Mine Methane Measurement Estimation Tool (CoMMET) Source column: \"Measurement Based Emission Estimate (kt/year)\"."
+    },
+    {
+      "name": "emissions_calculation_detail",
+      "type": "string",
+      "description": "An amalgam of the year and source from which the methane measurement was calculated or reported. Source column: \"Emissions Calculation Detail\"."
+    },
+    {
+      "name": "measurements_methodology",
+      "type": "string",
+      "description": "A brief description of the measurements methodology behind the methane emissions estimate. Source column: \"Measurements Methodology\"."
+    },
+    {
+      "name": "gem_coal_mine_methane_emissions_estimate_mcm_yr",
+      "type": "float64",
+      "description": "An estimate of annual methane emissions from a coal mine calculated by GEM, expressed in million cubic meters per year (MCM/yr). This estimate is based on the Model for Calculating Coal Mine Methane (MC2M). GEM's note: Due to limited production data for Chinese coal mines, CMM emissions are estimated using the latest annual capacity utilization rate—72.8% for the coal mining and washing industry—as reported by the National Bureau of Statistics of China in 2024. This column exists only in the Non-closed mines sheet; it is null for closed mines. Source column: \"GEM Coal Mine Methane Emissions Estimate (MCM/yr)\"."
+    },
+    {
+      "name": "gem_coal_mine_methane_emissions_estimate_m_tonnes_yr",
+      "type": "float64",
+      "description": "An estimate of annual methane emissions from a coal mine, expressed in million metric tonnes per year. This column exists only in the Non-closed mines sheet; it is null for closed mines. Source column: \"GEM Coal Mine Methane Emissions Estimate (M tonnes/yr)\"."
+    },
+    {
+      "name": "methane_gas_content_m3_tonne",
+      "type": "float64",
+      "description": "GEM's README does not define this column. The unit is in the header. GEM's methodology describes the MC2M methane estimate as production multiplied by gas content multiplied by an emission factor (Kholod et al. 2020), but does not say which sheet column feeds which term. This column exists only in the Non-closed mines sheet; it is null for closed mines. Source column: \"Methane Gas Content (m^3/tonne)\"."
+    },
+    {
+      "name": "methane_emissions_factor",
+      "type": "float64",
+      "description": "GEM's README does not define this column. GEM's methodology describes the MC2M methane estimate as production multiplied by gas content multiplied by an emission factor (Kholod et al. 2020), but does not say which sheet column feeds which term. This column exists only in the Non-closed mines sheet; it is null for closed mines. Source column: \"Methane Emissions Factor\"."
+    },
+    {
+      "name": "cmm_emissions_co2e_20_years",
+      "type": "float64",
+      "description": "An estimate of coal mine methane emissions, expressed in carbon dioxide equivalents (CO₂e) over a 20-year time horizon. GEM's note: Starting in 2022, the Global Coal Mine Tracker adopted the latest conversion factor from the IPCC’s Sixth Assessment Report (2022), using a 20-year Global Warming Potential (GWP) of 82.5. This column exists only in the Non-closed mines sheet; it is null for closed mines. Source column: \"CMM Emissions (CO2e 20 years)\"."
+    },
+    {
+      "name": "cmm_emissions_co2e_100_years",
+      "type": "float64",
+      "description": "An estimate of coal mine methane emissions, expressed in carbon dioxide equivalents (CO₂e) over a 100-year time horizon. GEM's note: Starting in 2022, the Global Coal Mine Tracker adopted the latest conversion factor from the IPCC’s Sixth Assessment Report (2022), using a 100-year Global Warming Potential (GWP) of 29.8. This column exists only in the Non-closed mines sheet; it is null for closed mines. Source column: \"CMM Emissions (CO2e 100 years)\"."
+    },
+    {
+      "name": "iso_code",
+      "type": "int64",
+      "description": "GEM's README does not define this column. Values in this file are numbers such as 156 for China and 356 for India, which match ISO 3166-1 numeric country codes; GEM does not say so. This column exists only in the Non-closed mines sheet; it is null for closed mines. Source column: \"ISO Code\"."
+    },
+    {
+      "name": "reason_for_closure",
+      "type": "string",
+      "description": "The primary factor or circumstance that led to a coal mine ceasing operations. This may include economic factors such as reserve exhaustion, end of permitted mine life, or economic unviability; regulatory or policy-driven closures such as government-mandated shutdowns or environmental regulations; safety-related closures following accidents or hazardous conditions; or operational factors such as consolidation, acquisition, or closure of an associated power plant. This column exists only in the Closed mines sheet; it is null for other mines. Source column: \"Reason for Closure\"."
+    },
+    {
+      "name": "mine_site_status",
+      "type": "string",
+      "description": "The present condition or land use of a coal mine site following the cessation of mining operations. This reflects what has happened to the site after closure. This column exists only in the Closed mines sheet; it is null for other mines. Source column: \"Mine Site Status\"."
+    },
+    {
+      "name": "sheet",
+      "type": "string",
+      "description": "Derived. Which GEM sheet the row came from: \"Non-closed mines\" or \"Closed mines\". The two sheets are stacked in this file. Not a GEM column. Source column: none."
+    },
+    {
+      "name": "mine_status",
+      "type": "string",
+      "description": "Derived. GEM's \"Status\" for rows from the Non-closed mines sheet, and the value \"Closed\" for every row from the Closed mines sheet (that sheet has no Status column). Use this column to colour or filter by status across both sheets. Not a GEM column. Source column: \"Status\" (Non-closed mines sheet)."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point geometry built from GEM's \"Latitude\" (y) and \"Longitude\" (x), which GEM describes as decimal degrees \"assumed to use the WGS84 coordinate system\"; stored as CRS84 (longitude, latitude) without rounding or adjustment. Many locations are approximate, see `location_accuracy`. Source column: \"Latitude\", \"Longitude\"."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax) of the point, added so that readers can filter by bounding box without reading geometry. Source column: \"Latitude\", \"Longitude\"."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./coal-mines.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Coal mines (GeoParquet)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 876668,
+      "file:checksum": "1220d6c2cb9980c757636d79d3b41be9c3ffcaf012778c0a154ebb0bdacdbdadc295",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 7138,
+      "description": "GeoParquet 1.1 table of all 7,138 mine rows, closed and non-closed (CRS84, WKB Point, bbox covering column, zstd, Hilbert-sorted). Use this for analysis."
+    },
+    "pmtiles": {
+      "href": "./coal-mines.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Coal mines and boundaries (PMTiles vector tiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 10436509,
+      "file:checksum": "1220645a197505645ea34b34876b7bd950868dc761296c706f4976fb703715dc1449",
+      "pmtiles:layers": [
+        "coal-mine-boundaries",
+        "coal-mines"
+      ],
+      "description": "Vector tiles for map display with layers `coal-mines` (points) and `coal-mine-boundaries` (polygons and source points). Carries a subset of columns; query the GeoParquet for the rest."
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Mine status: operating, proposed, stalled, closed",
+      "description": "Which mines are producing, which are only proposed, and which have stalled or closed.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2429,
+      "file:checksum": "1220f2e054fa926f3d31e0303d03182c58f42977b078fe303920c22673385d1a83b7"
+    },
+    "style-capacity": {
+      "href": "./styles/capacity.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Annual coal capacity (million tonnes a year)",
+      "description": "How large each mine or mine project is, by its stated annual production capacity in Mtpa.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3481,
+      "file:checksum": "12207384b0e494093a4480ed28948558f97d676613df64e966820db11267bacec8a6"
+    },
+    "style-mine-type": {
+      "href": "./styles/mine-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Underground, surface or both",
+      "description": "How coal is reached at each mine: underground, surface, or a combination of the two.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1760,
+      "file:checksum": "12200ba149b2654ccb9ce483e8775e606fda44a92e02cdcce9191e005538fb94d2fd"
+    },
+    "style-coal-type": {
+      "href": "./styles/coal-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Coal rank: anthracite to lignite",
+      "description": "The rank of coal each mine produces, from lignite (lightest) to anthracite (darkest).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1853,
+      "file:checksum": "12207e598aadbbdd5a9c47f635295f968a4ef8f7da9692bba8433feee77b83b69069"
+    },
+    "style-methane": {
+      "href": "./styles/methane.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Estimated methane emissions (million cubic metres a year)",
+      "description": "Which mines are the largest estimated sources of coal mine methane, by GEM's modelled annual estimate (closed mines carry no estimate and are hidden).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 4061,
+      "file:checksum": "1220142c41e09484b2c37fdbd8335fa64c608bba735e3ca8f428df784c204202927b"
+    },
+    "style-opening-era": {
+      "href": "./styles/opening-era.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "When mines opened",
+      "description": "How old each mine is, by the year it opened, with planned openings in the newest band.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3054,
+      "file:checksum": "12205053f686fca69becef2d6a831f1aa075575403bc0eeb1695ad8cbc97df694faf"
+    },
+    "style-boundaries-sources": {
+      "href": "./styles/boundaries-sources.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Mine boundaries and methane sources",
+      "description": "Where GEM mapped mine boundaries and likely methane sources (drainage, ventilation and other) for a subset of mines.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 4691,
+      "file:checksum": "1220138cc2af3512d046b6be739a03887df57e0f6753313dbbab1840e880f97728f3"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 133127,
+      "file:checksum": "1220c9bb3bdde8f06531e21f61bd52f6166c4ddb86aeec98a841073972ebfc5985bf",
+      "description": "Preview image rendered from the default map style."
+    },
+    "boundaries": {
+      "href": "./coal-mine-boundaries.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Coal mine boundaries and methane sources (GeoParquet)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 409511,
+      "file:checksum": "1220c8895d957260cc7f54ec752f7761cb4d4ccf0926dc3a7aa2c1574da556e01b96",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 2116,
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "GEM's README does not define the boundaries columns; this describes what the column holds in the data. Identifier of the feature, built from the mine ID and a suffix (for example `M0005.B1` for mine `M0005`). Unique per row. Source column: \"id\"."
+        },
+        {
+          "name": "mine_feature_category",
+          "type": "string",
+          "description": "GEM's README does not define the boundaries columns; this describes what the column holds in the data. Kind of feature: `degasification system`, `mine boundary`, `other`, `ventilation system`. Source column: \"mine feature category\"."
+        },
+        {
+          "name": "mine_feature_subcategory",
+          "type": "string",
+          "description": "GEM's README does not define the boundaries columns; this describes what the column holds in the data. More specific kind of feature, as GEM labels it (for example shaft, vent, gas well, drainage station, surface, underground). Source column: \"mine feature subcategory\"."
+        },
+        {
+          "name": "data_source_date",
+          "type": "string",
+          "description": "GEM's README does not define the boundaries columns; this describes what the column holds in the data. Date of the source data, as free text exactly as GEM supplies it: formats vary and some values are not dates. Not parsed. Source column: \"data source date\"."
+        },
+        {
+          "name": "notes",
+          "type": "string",
+          "description": "GEM's README does not define the boundaries columns; this describes what the column holds in the data. Free-text researcher notes on how the feature was located and what it is, including source links. Source column: \"notes\"."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "GEM's README does not define the boundaries columns; this describes what the column holds in the data. Short free-text label for the feature. Source column: \"description\"."
+        },
+        {
+          "name": "coordinates_precision",
+          "type": "string",
+          "description": "GEM's README does not define the boundaries columns; this describes what the column holds in the data. How the coordinates were obtained: `estimated`, `extracted`, `reported`. Source column: \"coordinates precision\"."
+        },
+        {
+          "name": "gem_mine_id",
+          "type": "string",
+          "description": "As GEM's README defines it for the mine sheets: A static unique alphanumeric identifier assigned to each coal mine by GEM for internal identification purposes. Carried unchanged on each boundary feature. Source column: \"GEM Mine ID\"."
+        },
+        {
+          "name": "owners",
+          "type": "string",
+          "description": "As GEM's README defines it for the mine sheets: The immediate owner of a coal mine or coal mine project who is responsible for the mining of the coal. The number in brackets next to the owning entity's name denotes the percentage of shares they hold. If an individual rather than a company owns the mine, this is indicated by the term \"natural person(s).\" Carried unchanged on each boundary feature. Source column: \"Owners\"."
+        },
+        {
+          "name": "owners_non_eng",
+          "type": "string",
+          "description": "As GEM's README defines it for the mine sheets: The non-English name of the immediate owner of the coal mine or proposed coal mine project, as it appears in the official language of the country or area where the mine is located. Carried unchanged on each boundary feature. Source column: \"Owners (Non-ENG)\"."
+        },
+        {
+          "name": "parent_company",
+          "type": "string",
+          "description": "As GEM's README defines it for the mine sheets: The highest-level owner of a coal mine or coal mine project. The number in brackets next to the owning entity's name denotes the percentage of shares they hold. If an individual rather than a company owns the mine, this is indicated by the term \"natural person(s).\" Carried unchanged on each boundary feature. Source column: \"Parent Company\"."
+        },
+        {
+          "name": "gem_wiki_page_eng",
+          "type": "string",
+          "description": "As GEM's README defines it for the mine sheets: The URL corresponding to a coal mine's or proposed coal mine project's English GEM wiki page. Carried unchanged on each boundary feature. Source column: \"GEM Wiki Page (ENG)\"."
+        },
+        {
+          "name": "gem_wiki_page_non_eng",
+          "type": "string",
+          "description": "As GEM's README defines it for the mine sheets: The URL corresponding to a coal mine's or proposed coal mine project's non-English GEM wiki page. Carried unchanged on each boundary feature. Source column: \"GEM Wiki Page (Non-ENG)\"."
+        },
+        {
+          "name": "coal_grade",
+          "type": "string",
+          "description": "As GEM's README defines it for the mine sheets: The classification of coal based on its reported or intended end use, as indicated by coal type, stated use, or project design information.: - Thermal Coal: Used for power generation or industrial heating. - Metallurgical Coal (Coking Coal): Used for steelmaking and other industrial processes. - Chemical Coal: Coal used primarily as a feedstock in coal-to-chemicals processes, which convert coal into gaseous, liquid, or solid fuels and chemical products, particularly in China. In the GCMT, this category includes coal-to-liquids and coal-to-natural gas. Carried unchanged on each boundary feature. Source column: \"Coal Grade\"."
+        },
+        {
+          "name": "mine_name",
+          "type": "string",
+          "description": "As GEM's README defines it for the mine sheets: The name of a coal mine or proposed coal mine project. Carried unchanged on each boundary feature. Source column: \"Mine Name\"."
+        },
+        {
+          "name": "country_area",
+          "type": "string",
+          "description": "As GEM's README defines it for the mine sheets: The geographic country or area where a coal mine or proposed coal mine project is located. Carried unchanged on each boundary feature. Source column: \"Country / Area\"."
+        },
+        {
+          "name": "last_researched",
+          "type": "date",
+          "description": "GEM's README does not define the boundaries columns; this describes what the column holds in the data. Date GEM last researched the feature, parsed from text of the form `Mon DD, YYYY`. Source column: \"Last researched\"."
+        },
+        {
+          "name": "build_version",
+          "type": "string",
+          "description": "GEM's README does not define the boundaries columns; this describes what the column holds in the data. Version and build time of GEM's boundaries and methane sources dataset that this feature came from. Source column: \"build_version\"."
+        },
+        {
+          "name": "geometry",
+          "type": "geometry",
+          "description": "Derived. Feature geometry (polygons for mine boundaries, points for methane sources, and occasionally lines) read from GEM's boundaries GeoJSON, whose CRS is CRS84, unchanged. Source column: \"geometry\"."
+        },
+        {
+          "name": "bbox",
+          "type": "struct",
+          "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax) of the feature geometry. Source column: \"geometry\"."
+        }
+      ],
+      "description": "GeoParquet 1.1 table of 2,116 mine boundary polygons and methane source features for 250 mines. Joins to the mines table on `gem_mine_id`."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Coal trackers"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/coal/coal-mines/collection.json",
+      "type": "application/json",
+      "title": "Global Coal Mine Tracker: coal mines and mine boundaries (August 2026)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/coal-mines.png",
+      "type": "image/png",
+      "title": "Global Coal Mine Tracker: coal mines and mine boundaries (August 2026) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://globalenergymonitor.org/projects/global-coal-mine-tracker/",
+      "type": "text/html",
+      "title": "Global Coal Mine Tracker, Global Energy Monitor (source page and download form)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./coal-mines.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Coal mines and boundaries (PMTiles vector tiles)",
+      "pmtiles:layers": [
+        "coal-mine-boundaries",
+        "coal-mines"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/coal/coal-mines/collection.json",
+      "type": "text/html",
+      "title": "Global Coal Mine Tracker: coal mines and mine boundaries (August 2026) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "related",
+      "href": "https://globalenergymonitor.org/coal",
+      "type": "text/html",
+      "title": "Coal theme, Global Energy Monitor"
+    },
+    {
+      "rel": "related",
+      "href": "https://www.gem.wiki",
+      "type": "text/html",
+      "title": "GEM.Wiki"
+    }
+  ]
+}

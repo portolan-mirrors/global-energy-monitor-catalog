@@ -1,0 +1,200 @@
+{
+  "version": 8,
+  "name": "Coal project finance by plant status",
+  "metadata": {
+    "portolan:collection": "coal-finance"
+  },
+  "sources": {
+    "coal-finance": {
+      "type": "vector",
+      "url": "pmtiles://../coal-finance.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "rows",
+      "type": "circle",
+      "source": "coal-finance",
+      "source-layer": "coal-finance",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "status_norm"
+          ],
+          "operating",
+          "#543005",
+          "construction",
+          "#8c510a",
+          "pre-construction",
+          "#a9641b",
+          "permitted",
+          "#bf812d",
+          "pre-permit",
+          "#c9953f",
+          "announced",
+          "#d2b48c",
+          "shelved",
+          "#b0a18c",
+          "cancelled",
+          "#8a8577",
+          "retired",
+          "#5c4033",
+          "mothballed",
+          "#776a56",
+          "#e8e2d6"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            1.0,
+            50,
+            1.6,
+            1000,
+            2.6
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            2.0,
+            50,
+            3.2,
+            1000,
+            5.5
+          ],
+          10,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            3.5,
+            50,
+            6,
+            1000,
+            10
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "status_norm"
+          ],
+          "operating",
+          "rgba(255,255,255,0.85)",
+          "construction",
+          "rgba(255,255,255,0.85)",
+          "pre-construction",
+          "rgba(255,255,255,0.85)",
+          "permitted",
+          "rgba(20,20,20,0.6)",
+          "pre-permit",
+          "rgba(20,20,20,0.6)",
+          "announced",
+          "rgba(20,20,20,0.6)",
+          "shelved",
+          "rgba(20,20,20,0.6)",
+          "cancelled",
+          "rgba(20,20,20,0.6)",
+          "retired",
+          "rgba(255,255,255,0.85)",
+          "mothballed",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "match",
+          [
+            "get",
+            "status_norm"
+          ],
+          "operating",
+          10,
+          "construction",
+          9,
+          "pre-construction",
+          8,
+          "permitted",
+          7,
+          "pre-permit",
+          6,
+          "announced",
+          5,
+          "shelved",
+          4,
+          "cancelled",
+          3,
+          "retired",
+          2,
+          "mothballed",
+          1,
+          0
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "energy-transition",
+  "title": "Energy transition trackers",
+  "description": "GEM's Global Integrated Power Tracker merges its single-fuel power trackers into one release, so that one query can compare coal, gas, oil, nuclear, hydro, wind, solar, geothermal and bioenergy on the same columns. That release is the [power plants](power-plants/README.md) collection, the largest in this catalog. Start here for any question that crosses fuels, such as what is under construction in a country, or how a company's fleet divides by technology. Go to the matching collection under [renewables and other power](../renewables-and-other-power/README.md) or [oil and gas](../oil-and-gas/README.md) when you need a column GEM publishes only for one technology. GEM's own IDs join the two directions.",
+  "updated": "2026-12-02T14:47:29Z",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/energy-transition/catalog.json",
+      "type": "application/json",
+      "title": "Energy transition trackers"
+    },
+    {
+      "rel": "icon",
+      "href": "../_assets/icons/energy-transition.png",
+      "type": "image/png",
+      "title": "Energy transition trackers icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Energy transition trackers README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Energy transition trackers agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://globalenergymonitor.org/energy-transition",
+      "type": "text/html",
+      "title": "Energy transition, Global Energy Monitor (theme page)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/energy-transition/catalog.json",
+      "type": "text/html",
+      "title": "Energy transition trackers in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "child",
+      "href": "./power-plants/collection.json",
+      "type": "application/json",
+      "title": "Global Integrated Power Tracker, September 2026: power plant units and phases worldwide"
+    }
+  ]
+}

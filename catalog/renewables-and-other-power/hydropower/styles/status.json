@@ -1,0 +1,200 @@
+{
+  "version": 8,
+  "name": "Hydropower projects by development status",
+  "metadata": {
+    "portolan:collection": "hydropower"
+  },
+  "sources": {
+    "hydropower": {
+      "type": "vector",
+      "url": "pmtiles://../hydropower.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "projects",
+      "type": "circle",
+      "source": "hydropower",
+      "source-layer": "hydropower",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "operating",
+          "#1e88e5",
+          "construction",
+          "#ff8c00",
+          "pre-construction",
+          "#43a047",
+          "announced",
+          "#8e24aa",
+          "shelved",
+          "#90a4ae",
+          "shelved - inferred 2 y",
+          "#cfd8dc",
+          "cancelled",
+          "#e53935",
+          "cancelled - inferred 4 y",
+          "#ffab91",
+          "retired",
+          "#37474f",
+          "mothballed",
+          "#8d6e63",
+          "#ece8f2"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            1.2,
+            300,
+            2.2,
+            5000,
+            3.8
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            2.5,
+            300,
+            4.5,
+            5000,
+            8
+          ],
+          10,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            4,
+            300,
+            7,
+            5000,
+            13
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "operating",
+          "rgba(20,20,20,0.6)",
+          "construction",
+          "rgba(20,20,20,0.6)",
+          "pre-construction",
+          "rgba(20,20,20,0.6)",
+          "announced",
+          "rgba(255,255,255,0.85)",
+          "shelved",
+          "rgba(20,20,20,0.6)",
+          "shelved - inferred 2 y",
+          "rgba(20,20,20,0.6)",
+          "cancelled",
+          "rgba(20,20,20,0.6)",
+          "cancelled - inferred 4 y",
+          "rgba(20,20,20,0.6)",
+          "retired",
+          "rgba(255,255,255,0.85)",
+          "mothballed",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "operating",
+          10,
+          "construction",
+          9,
+          "pre-construction",
+          8,
+          "announced",
+          7,
+          "shelved",
+          6,
+          "shelved - inferred 2 y",
+          5,
+          "cancelled",
+          4,
+          "cancelled - inferred 4 y",
+          3,
+          "retired",
+          2,
+          "mothballed",
+          1,
+          0
+        ]
+      }
+    }
+  ]
+}

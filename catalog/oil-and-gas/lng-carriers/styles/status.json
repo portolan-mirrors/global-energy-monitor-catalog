@@ -1,0 +1,103 @@
+{
+  "version": 8,
+  "name": "LNG carriers by status, at their build shipyard",
+  "metadata": {
+    "portolan:collection": "lng-carriers"
+  },
+  "sources": {
+    "lng-carriers": {
+      "type": "vector",
+      "url": "pmtiles://../lng-carriers.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "vessels",
+      "type": "circle",
+      "source": "lng-carriers",
+      "source-layer": "lng-carriers",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "active",
+          "#268bd2",
+          "on order",
+          "#b58900",
+          "proposed",
+          "#2aa198",
+          "#c6c2b6"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          2.0,
+          5,
+          4.0,
+          9,
+          6.0,
+          12,
+          8.0
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "active",
+          "rgba(20,20,20,0.6)",
+          "on order",
+          "rgba(20,20,20,0.6)",
+          "proposed",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "active",
+          3,
+          "on order",
+          2,
+          "proposed",
+          1,
+          0
+        ]
+      }
+    }
+  ]
+}

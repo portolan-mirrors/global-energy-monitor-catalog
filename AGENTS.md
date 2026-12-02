@@ -28,16 +28,48 @@ Files between `ops-sync` markers are synced from [portolan-ops](https://github.c
 One canonical home per fact. If a value like a color, URL, or policy line exists in portolan-ops, link to it rather than copying it.
 <!-- ops-sync:end -->
 
-> **Unfinished work: read [HANDOFF.md](HANDOFF.md) before anything else.** It
-> lists what remains (push, Source Cooperative publish, CI credentials, gas
-> refresh, next collections) and the decisions not to undo. Delete HANDOFF.md
-> and this note when it is done.
-
 ## This Repository
 
 The git-backed Portolan mirror of Global Energy Monitor tracker releases,
-published to `s3://portolan-mirrors/global-energy-monitor` and served at
-https://data.source.coop/portolan-mirrors/global-energy-monitor.
+published to `s3://portolan-mirrors/global-energy-monitor-catalog` and served at
+https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog.
+
+### Catalog shape: six thematic subcatalogs
+
+GEM groups its own trackers into six themes on its website. This catalog uses
+the same six, in the order GEM's home page lists them: Coal, Oil and gas,
+Renewables and other power, Heavy industry, Energy transition, Finance and
+corporates. `tools/sources.json` holds the themes and gives every collection a
+`theme`.
+
+Each theme is a subcatalog at `catalog/<slug>/`, and every collection lives at
+`catalog/<slug>/<id>/`. A collection's STAC id is its path from the catalog
+root, which is what the Portolan spec requires for a nested collection. The
+coal mines collection has the id `coal/coal-mines`.
+
+Use the helpers in `tools/gemcommon.py` for every path. `coll_path(id)` gives
+the published path, `catalog_dir(id)` and `publish_dir(id)` give the two
+directories, and `coll_url(id)` gives the public URL prefix. Never join
+`CATALOG / id` or `PUBLISH / id` yourself, because that gives the old flat path.
+
+A collection moves theme by changing `theme` in `tools/sources.json` and
+rebuilding. The old directory does not move itself: delete it, and delete the
+stale objects in the bucket, because neither `publish.py` nor `upload_data.py`
+ever deletes.
+
+### Icons
+
+Every catalog, subcatalog and collection carries a `rel: "icon"` link to
+`catalog/_assets/icons/<name>.png`. The spec uses `icon` as the logo relation
+and notes that stac-js rejects `image/svg+xml`, so the icons are PNG.
+
+`tools/icons.py` draws all of them from plain geometry with Pillow. One hue per
+theme, a white glyph per collection. Run `python tools/icons.py --sheet` to also
+write `staging/icon-sheet-light.png` and `staging/icon-sheet-dark.png`, and look
+at both before you change a glyph. A new collection needs a glyph function and
+an entry in `GLYPHS`; without one it has no icon.
+
+The icons are this project's own drawings. GEM's logo is not used.
 
 ### The publish boundary
 
@@ -45,6 +77,15 @@ https://data.source.coop/portolan-mirrors/global-energy-monitor.
 nothing outside it ever is. Data is staged in `staging/publish/` and uploaded
 by `tools/upload_data.py`, whose suffix allow-list admits only `.parquet` and
 `.pmtiles`. Never move a file into `catalog/` to make it publish.
+
+### Removing a published object
+
+`tools/publish.py` and `tools/upload_data.py` never delete. Renaming a file or
+moving a collection therefore leaves the old object in the bucket, still served
+at its old URL. `tools/prune_bucket.py` is the one tool that deletes. It lists
+the bucket, subtracts the keys this checkout produces, and removes the rest.
+Run it only after a successful publish, never before one, and read its dry run
+first.
 
 ### GEM's original files are never published
 
@@ -68,11 +109,13 @@ cannot fetch them. This repository publishes with `tools/publish.py`, not
 
 Every file under `catalog/` is generated. Edit the generator, never the output:
 
-- `catalog/catalog.json`, `catalog/README.md`, `catalog/AGENTS.md`:
+- `catalog/catalog.json`, `catalog/README.md`, `catalog/AGENTS.md` and every
+  `catalog/<theme>/catalog.json`, `README.md` and `AGENTS.md`:
   `tools/make_catalog.py`
-- `catalog/<id>/**`: `tools/collections/build_<id>.py`, using shared code in
-  `tools/gemcommon.py` (providers, links, checksums, README skeleton)
-- the tracker registry: `tools/sources.json`
+- `catalog/<theme>/<id>/**`: `tools/collections/build_<id>.py`, using shared code
+  in `tools/gemcommon.py` (providers, links, checksums, README skeleton)
+- `catalog/_assets/icons/*.png`: `tools/icons.py`
+- the tracker registry and the theme list: `tools/sources.json`
 
 ### Builders must not hardcode data
 
@@ -82,6 +125,27 @@ new GEM release with no edits. `tests/test_styles.py` fails when a legend class
 has no rows; `tests/test_queries.py` runs every ```sql fence in the published
 docs (locally against `staging/publish/`, or live with `GEM_QUERY_REMOTE=1`).
 
+### Rows without usable geometry are kept, not dropped
+
+GEM tracks some assets without a usable coordinate. A builder keeps every such
+row, with NULL `geometry` and NULL `bbox`. It never drops the row. The
+published `table:row_count` must equal GEM's own row count for the release.
+
+The reason is that the attributes still answer most questions. A field without
+a coordinate still has an operator, a status and a capacity. The row also still
+joins to other collections by its GEM ID.
+
+This applies to a blank coordinate cell and to a sentinel value such as `-`,
+`--`, `unknown` or `approximate`. Keep GEM's original text in a `*_text`
+companion column when the cell holds text. GeoParquet 1.1, `gpio` and `rashid`
+all accept a null-geometry row. `tylertoo` skips it with a warning, so the
+tiles carry only the rows that have geometry.
+
+State three numbers in the collection's README and AGENTS: the total row count,
+the null-geometry count, and the count that reaches the tiles. Compute all
+three at build time. Follow the wording in `catalog/gas-pipelines/AGENTS.md`,
+which is the precedent.
+
 ### Tiling
 
 Use tylertoo for PMTiles, not tippecanoe (maintainer decision). Record the
@@ -89,15 +153,19 @@ command in the collection's AGENTS.md.
 
 ### Adding a collection
 
-1. Set `"built": true` and fill in `release_date`, `file_pattern` and `citation`
-   in `tools/sources.json`.
+1. Set `"built": true` and fill in `theme`, `release_date`, `file_pattern` and
+   `citation` in `tools/sources.json`. The `theme` must be one of the six slugs
+   in the same file. Put the collection in the theme GEM puts the tracker in.
 2. Copy the closest builder (points: `build_lng-terminals.py`; lines:
    `build_gas-pipelines.py`; two layers: `build_coal_mines.py`) to
    `tools/collections/build_<id>.py`.
 3. Give it at least 3 styles (5 or more when the data supports them), a palette
    distinct from its siblings, and a `match` or `step` colour on a circle or fill
    layer for the browser legend.
-4. Run the builder, `tools/make_catalog.py` and `tests/run_all.py`.
+4. Add a glyph to `tools/icons.py` and name it in `GLYPHS` under the collection
+   id, then run `python tools/icons.py --sheet` and look at both sheets.
+5. Run the builder, `tools/icons.py`, `tools/make_catalog.py` and
+   `tests/run_all.py`.
 
 ### Licensing carve-outs
 
@@ -105,6 +173,21 @@ All data here is CC BY 4.0, with two notes GEM itself makes. TransitionZero
 (CC BY-NC 4.0) and wiki-solar (proprietary) derived solar rows are flagged in
 power-plants. The Global Methane Emitters Tracker "Plumes" tab is CC
 BY-NC-SA 4.0 plus Carbon Mapper terms: never mirror that tab.
+
+### The gates
+
+`python tests/run_all.py` runs every gate. Two of them catch the mistakes that
+reach the bucket:
+
+- `tests/test_boundary.py` walks the whole catalog. It compares every asset's
+  recorded size and checksum with the bytes on disk, refuses a `source`-role
+  asset or an href pointing at a workbook format, holds the style floor, and
+  checks that every collection is reachable from the root through exactly one
+  theme catalog.
+- `tests/test_links.py` resolves every relative href in the STAC JSON **and**
+  every relative link in the published Markdown. The READMEs carry hundreds of
+  hand-written cross-links between collections, and moving a collection to a
+  different theme breaks every `../../` path that points at it.
 
 ### The conformance allow-list
 

@@ -1,0 +1,209 @@
+{
+  "version": 8,
+  "name": "Wind phases by capacity (MW)",
+  "metadata": {
+    "portolan:collection": "wind"
+  },
+  "sources": {
+    "wind": {
+      "type": "vector",
+      "url": "pmtiles://../wind.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "no-capacity",
+      "type": "circle",
+      "source": "wind",
+      "source-layer": "wind",
+      "paint": {
+        "circle-color": "#bdc6c0",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          1.0,
+          5,
+          2.0,
+          10,
+          3.5
+        ],
+        "circle-opacity": 0.6,
+        "circle-stroke-color": "#0a2a1f",
+        "circle-stroke-width": 0.3,
+        "circle-stroke-opacity": 0.5
+      },
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          0
+        ]
+      },
+      "filter": [
+        "!",
+        [
+          "has",
+          "capacity_mw"
+        ]
+      ]
+    },
+    {
+      "id": "phases",
+      "type": "circle",
+      "source": "wind",
+      "source-layer": "wind",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          "#e8fcf1",
+          25,
+          "#9ae6b8",
+          50,
+          "#4fc78a",
+          100,
+          "#1f9e6e",
+          250,
+          "#0b6b4f",
+          2000,
+          "#063d2d"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            1.0,
+            50,
+            1.6,
+            1000,
+            2.6
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            2.0,
+            50,
+            3.2,
+            1000,
+            5.5
+          ],
+          10,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            3.5,
+            50,
+            6,
+            1000,
+            10
+          ]
+        ],
+        "circle-opacity": 0.88,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          "rgba(20,20,20,0.6)",
+          25,
+          "rgba(20,20,20,0.6)",
+          50,
+          "rgba(20,20,20,0.6)",
+          100,
+          "rgba(20,20,20,0.6)",
+          250,
+          "rgba(255,255,255,0.85)",
+          2000,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          0
+        ]
+      },
+      "filter": [
+        "has",
+        "capacity_mw"
+      ]
+    }
+  ]
+}

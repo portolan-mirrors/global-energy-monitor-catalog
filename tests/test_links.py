@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Every relative link and asset href resolves to a file that exists.
+"""Every relative link, asset href and Markdown link resolves to a file.
 
 This catches the most common hand-edit mistake: adding a child link before the
 directory it points at exists. Dependency-free and offline, so it runs in
@@ -10,10 +10,16 @@ git. Set CI_LIGHT=1 there. It exempts asset hrefs with a data suffix, and
 nothing else. Every structural link still resolves. Leave CI_LIGHT unset
 locally, where the bytes are on disk, and the gate checks every href.
 
+The Markdown walk matters as much as the STAC walk. The READMEs and agent
+guides carry hundreds of hand-written cross-links between collections, and a
+collection that moves to a different theme breaks every `../../` path that
+points at it. Nothing else catches that.
+
 Run: python3 tests/test_links.py
 """
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -81,6 +87,43 @@ def stac_documents() -> list[Path]:
 
 
 documents = stac_documents()
+# [text](target) and [text](target "title"), skipping ![images] and [ref]: forms.
+MD_LINK = re.compile(r"(?<!\!)\[[^\]\n]*\]\(\s*(<[^>\n]*>|[^()\s]+)(?:\s+[\"'(][^\n]*)?\s*\)")
+
+
+def markdown_documents() -> list[Path]:
+    """Every published Markdown file."""
+    return [p for p in sorted(BASE.rglob("*.md"))
+            if not any(part.startswith(".") for part in p.relative_to(BASE).parts)]
+
+
+def md_targets(text: str):
+    """Every link target in a Markdown document, with its fragment removed."""
+    for match in MD_LINK.finditer(text):
+        href = match.group(1).strip()
+        if href.startswith("<") and href.endswith(">"):
+            href = href[1:-1].strip()
+        yield href
+
+
+md_docs = markdown_documents()
+md_checked = 0
+
+for path in md_docs:
+    rel_path = path.relative_to(ROOT)
+    for href in md_targets(path.read_text()):
+        if not href or is_remote(href):
+            continue
+        target = href.split("#", 1)[0]
+        if not target:
+            continue  # a link to an anchor in this same document
+        if is_unpublished_data(target):
+            skipped += 1
+            continue
+        md_checked += 1
+        if not resolves(path, target):
+            errors.append(f"{rel_path}: markdown link -> {href} does not exist")
+
 checked = 0
 
 for path in documents:
@@ -122,4 +165,5 @@ if errors:
     print("\n".join(f"error  {e}" for e in errors))
     raise SystemExit(1)
 
-print(f"OK: {checked} relative href(s) across {len(documents)} object(s)")
+print(f"OK: {checked} relative href(s) across {len(documents)} object(s), "
+      f"{md_checked} markdown link(s) across {len(md_docs)} document(s)")

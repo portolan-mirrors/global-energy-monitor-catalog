@@ -1,0 +1,200 @@
+{
+  "version": 8,
+  "name": "Geothermal units by development status",
+  "metadata": {
+    "portolan:collection": "geothermal"
+  },
+  "sources": {
+    "geothermal": {
+      "type": "vector",
+      "url": "pmtiles://../geothermal.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "units",
+      "type": "circle",
+      "source": "geothermal",
+      "source-layer": "geothermal",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "operating",
+          "#4b2994",
+          "construction",
+          "#5e7cdb",
+          "pre-construction",
+          "#7b93e0",
+          "announced",
+          "#9a86d6",
+          "shelved",
+          "#a79bb0",
+          "shelved - inferred 2 y",
+          "#c3bcc9",
+          "cancelled",
+          "#6f5f78",
+          "cancelled - inferred 4 y",
+          "#8d7f94",
+          "retired",
+          "#332640",
+          "mothballed",
+          "#5c4a68",
+          "#d9d4e3"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "unit_capacity_mw"
+              ],
+              2
+            ],
+            0,
+            1.5,
+            30,
+            2.5,
+            300,
+            4
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "unit_capacity_mw"
+              ],
+              2
+            ],
+            0,
+            3,
+            30,
+            5,
+            300,
+            9
+          ],
+          10,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "unit_capacity_mw"
+              ],
+              2
+            ],
+            0,
+            5,
+            30,
+            9,
+            300,
+            16
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "operating",
+          "rgba(255,255,255,0.85)",
+          "construction",
+          "rgba(20,20,20,0.6)",
+          "pre-construction",
+          "rgba(20,20,20,0.6)",
+          "announced",
+          "rgba(20,20,20,0.6)",
+          "shelved",
+          "rgba(20,20,20,0.6)",
+          "shelved - inferred 2 y",
+          "rgba(20,20,20,0.6)",
+          "cancelled",
+          "rgba(255,255,255,0.85)",
+          "cancelled - inferred 4 y",
+          "rgba(20,20,20,0.6)",
+          "retired",
+          "rgba(255,255,255,0.85)",
+          "mothballed",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "operating",
+          10,
+          "construction",
+          9,
+          "pre-construction",
+          8,
+          "announced",
+          7,
+          "shelved",
+          6,
+          "shelved - inferred 2 y",
+          5,
+          "cancelled",
+          4,
+          "cancelled - inferred 4 y",
+          3,
+          "retired",
+          2,
+          "mothballed",
+          1,
+          0
+        ]
+      }
+    }
+  ]
+}

@@ -5,23 +5,34 @@ The git-backed [Portolan](https://www.portolan-sdi.org/) catalog that mirrors
 releases as cloud-native GeoParquet and PMTiles, with map styles and
 documentation.
 
-Published catalog: **[source.coop/portolan-mirrors/global-energy-monitor](https://source.coop/portolan-mirrors/global-energy-monitor)**
-(open in the [data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor/catalog.json)).
+Published catalog: **[source.coop/portolan-mirrors/global-energy-monitor-catalog](https://source.coop/portolan-mirrors/global-energy-monitor-catalog)**
+(open in the [data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/catalog.json)).
 
-| Collection | GEM tracker | Styles |
-|---|---|---|
-| `power-plants` | Global Integrated Power Tracker (every fuel, unit level) | 6 |
-| `coal-mines` | Global Coal Mine Tracker, plus mine boundaries and methane sources | 7 |
-| `gas-pipelines` | Global Gas Infrastructure Tracker, pipelines | 7 |
-| `lng-terminals` | Global Gas Infrastructure Tracker, LNG terminals | 8 |
+GEM groups its own trackers into six themes. This catalog uses the same six, in
+GEM's order, and every collection sits under its theme:
 
-`tools/sources.json` lists every other GEM tracker as a candidate collection.
+| Subcatalog | What it holds |
+|---|---|
+| `coal/` | coal mines with mapped boundaries, coal terminals, methane emitters |
+| `oil-and-gas/` | extraction fields, gas pipelines, oil and NGL pipelines, LNG terminals, LNG carriers, oil and gas power plants |
+| `renewables-and-other-power/` | solar, wind, hydropower, nuclear, geothermal, bioenergy |
+| `heavy-industry/` | iron and steel plants, cement plants, iron ore mines, chemical plants |
+| `energy-transition/` | power plants of every fuel, from GEM's Integrated Power Tracker |
+| `finance-and-corporates/` | energy ownership, coal project finance, gas finance |
+
+A collection's STAC id is its path from the catalog root, for example
+`coal/coal-mines`, which is what the Portolan spec requires for a nested
+collection. The published [catalog README](https://source.coop/portolan-mirrors/global-energy-monitor-catalog)
+has the full table with row counts and the release each collection mirrors.
+
+`tools/sources.json` is the registry: the six themes, every GEM tracker, the
+release each collection mirrors, and the trackers not yet mirrored.
 
 ## Layout
 
 | Path | What it is | Published? | In git? |
 |---|---|---|---|
-| `catalog/` | STAC JSON, READMEs, agent guides, styles, thumbnails | yes, 1:1 | yes |
+| `catalog/` | STAC JSON, READMEs, agent guides, styles, thumbnails, icons | yes, 1:1 | yes |
 | `staging/publish/` | built GeoParquet and PMTiles | yes, by `upload_data.py` | no |
 | `sources/` | GEM's original downloads (xlsx, zip) | **never** | no |
 | `staging/raw/` | per-sheet Parquet extracted from the workbooks | never | no |
@@ -40,12 +51,15 @@ pip install duckdb pandas pyarrow openpyxl geopandas pyogrio matplotlib \
 # put the GEM downloads in sources/ (file names: tools/sources.json)
 python tools/extract_raw.py
 for b in tools/collections/build_*.py; do python "$b"; done
+python tools/icons.py
 python tools/make_catalog.py
 python tests/run_all.py
 ```
 
 Tiles are built with [tylertoo](https://github.com/geoparquet-io/tylertoo);
-each collection's AGENTS.md records the exact command.
+each collection's AGENTS.md records the exact command. `tools/icons.py` draws
+every catalog, subcatalog and collection icon with Pillow; run it with
+`--sheet` to review them all on a light and a dark ground.
 
 ## Keeping it in sync with GEM
 
@@ -83,6 +97,6 @@ page.
 The data is © Global Energy Monitor, licensed
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) per each workbook's
 About sheet. GEM notes that solar records carrying TransitionZero IDs derive
-partly from a CC BY-NC 4.0 source; see `catalog/power-plants/AGENTS.md`. The
+partly from a CC BY-NC 4.0 source; see `catalog/energy-transition/power-plants/AGENTS.md`. The
 catalog metadata, styles and tooling are Apache-2.0 (`LICENSE`). GEM does not
 endorse this mirror.

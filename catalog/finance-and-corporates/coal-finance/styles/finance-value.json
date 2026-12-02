@@ -1,0 +1,205 @@
+{
+  "version": 8,
+  "name": "Coal project finance by financier's unit share",
+  "metadata": {
+    "portolan:collection": "coal-finance"
+  },
+  "sources": {
+    "coal-finance": {
+      "type": "vector",
+      "url": "pmtiles://../coal-finance.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "no-value",
+      "type": "circle",
+      "source": "coal-finance",
+      "source-layer": "coal-finance",
+      "paint": {
+        "circle-color": "#cec2ac",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          1.0,
+          5,
+          2.0,
+          10,
+          3.5
+        ],
+        "circle-opacity": 0.55,
+        "circle-stroke-color": "#3a2000",
+        "circle-stroke-width": 0.3,
+        "circle-stroke-opacity": 0.5
+      },
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          0
+        ]
+      },
+      "filter": [
+        "!",
+        [
+          "has",
+          "this_financier_s_unit_share_per_transaction"
+        ]
+      ]
+    },
+    {
+      "id": "rows",
+      "type": "circle",
+      "source": "coal-finance",
+      "source-layer": "coal-finance",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "this_financier_s_unit_share_per_transaction"
+          ],
+          "#f6e8c3",
+          15000000,
+          "#dfc27d",
+          35000000,
+          "#bf812d",
+          65000000,
+          "#8c510a",
+          125000000,
+          "#543005"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            1.0,
+            50,
+            1.6,
+            1000,
+            2.6
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            2.0,
+            50,
+            3.2,
+            1000,
+            5.5
+          ],
+          10,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            3.5,
+            50,
+            6,
+            1000,
+            10
+          ]
+        ],
+        "circle-opacity": 0.88,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "this_financier_s_unit_share_per_transaction"
+          ],
+          "rgba(20,20,20,0.6)",
+          15000000,
+          "rgba(20,20,20,0.6)",
+          35000000,
+          "rgba(20,20,20,0.6)",
+          65000000,
+          "rgba(255,255,255,0.85)",
+          125000000,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          0
+        ]
+      },
+      "filter": [
+        "has",
+        "this_financier_s_unit_share_per_transaction"
+      ]
+    }
+  ]
+}

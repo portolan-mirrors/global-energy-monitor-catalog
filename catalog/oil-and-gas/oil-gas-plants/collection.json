@@ -1,0 +1,501 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "oil-and-gas/oil-gas-plants",
+  "title": "Oil and gas power plants (units): Global Oil and Gas Plant Tracker, August 2026",
+  "description": "14,099 oil and gas-fired generating units from the [Global Oil and Gas Plant Tracker](https://globalenergymonitor.org/projects/global-oil-gas-plant-tracker/) of [Global Energy Monitor](https://globalenergymonitor.org/), August 2026 release: units at 6,300 plants in 171 countries and areas. GEM's tracker is a worldwide dataset of oil- and gas-fired power plants across every development status it tracks, from announced through retired, above the capacity cutoff it states on the tracker page. Each row is one unit with GEM's status (operating 9,780, pre-construction 1,085, announced 738, construction 637, cancelled - inferred 4 y 468, retired 395, mothballed 326, shelved - inferred 2 y 297, cancelled 281, shelved 92), capacity in MW, fuel classification (Gas 8,177, Multi Fuel 3,674, Oil 1,312, LNG only 936), turbine or engine technology, combined heat and power and CCS attachment flags, owners and parents with their GEM entity IDs, and commissioning and retirement years, at GEM's own coordinates. These units also appear, re-coded into a cross-fuel schema, as the oil/gas rows of this catalog's [power-plants](../../energy-transition/power-plants/README.md) collection; read [AGENTS.md](AGENTS.md) for the measured overlap and which collection to prefer for which question. Licensed CC BY 4.0; cite Global Energy Monitor.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "oil power plant",
+    "gas power plant",
+    "natural gas",
+    "LNG",
+    "fossil fuel",
+    "combined cycle",
+    "gas turbine",
+    "combined heat and power",
+    "CHP",
+    "energy infrastructure",
+    "Global Energy Monitor",
+    "Global Oil and Gas Plant Tracker",
+    "GOGPT"
+  ],
+  "providers": [
+    {
+      "name": "Global Energy Monitor",
+      "description": "Non-profit research organization that builds the Global Energy Monitor trackers, asset-level databases of energy infrastructure researched from government, company and media sources and checked by regional researchers. Producer and licensor of all data here.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://globalenergymonitor.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes the GEM tracker releases as cloud-native GeoParquet and PMTiles with documentation and map styles. Converts formats, builds point geometry from GEM's own coordinates and renames columns to snake_case; adds no records and changes no values.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-energy-monitor-catalog"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -158.128853,
+          -51.634092,
+          175.194783,
+          70.99517
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-08-01T00:00:00Z",
+          "2026-08-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T14:40:34Z",
+  "gem:release": "August 2026",
+  "gem:source_file": "Global Oil and Gas Plant Tracker (GOGPT) - August 2026.xlsx",
+  "table:primary_geometry": "geometry",
+  "table:row_count": 14099,
+  "table:columns": [
+    {
+      "name": "wiki_url",
+      "type": "string",
+      "description": "GEM.wiki URL for plant. Source column: \"Wiki URL\"."
+    },
+    {
+      "name": "country_area",
+      "type": "string",
+      "description": "Country/area location of the power station (unabbreviated). The Country/Area column presents energy data within various economic contexts, and the geographical unit does not strictly follow political boundaries. Source column: \"Country/Area\"."
+    },
+    {
+      "name": "plant_name",
+      "type": "string",
+      "description": "Commonly used name. Source column: \"Plant name\"."
+    },
+    {
+      "name": "plant_name_in_local_language_script",
+      "type": "string",
+      "description": "Commonly used name in the locally used script. Source column: \"Plant Name in Local Language / Script\"."
+    },
+    {
+      "name": "other_name_s",
+      "type": "string",
+      "description": "Alternative names. Source column: \"Other Name(s)\"."
+    },
+    {
+      "name": "unit_name",
+      "type": "string",
+      "description": "Sequential numbers, grouped by blocks with emdash is necessary (e.g. 1-1, 2-1). Source column: \"Unit name\"."
+    },
+    {
+      "name": "fuel",
+      "type": "string",
+      "description": "All fuel types supported. See Abbreviations tab for mapping to previous abbreviations. Free text, often several fuels joined by commas with an optional percentage in brackets. Use fuel_classification for a clean, four-value category. Source column: \"Fuel\"."
+    },
+    {
+      "name": "capacity_mw",
+      "type": "float64",
+      "description": "Installed capacity of the unit, in megawatts. Source column: \"Capacity (MW)\"."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "description": "Current status of plant, see definitions in About tab. Status definitions from GEM's About sheet: announced — Projects that have been publicly reported but have not yet moved actively forward by applying for permits or seeking land, material, or financing.; pre-construction — Projects that are actively moving forward in seeking governmental approvals, land rights, or financing.; construction — Site preparation and other activities are underway.; operating — The plant has been formally commissioned; commercial operation has begun.; shelved — Two years have passed with no action on a project after the project proposal.; cancelled — A cancellation announcement has been made. The status is marked as ‘cancelled – inferred 4 y’ if no progress has been observed for at least four years.; mothballed — The project is disused, but not dismantled.; retired — The project has been decommissioned; this term is also used if the plant has been destroyed by war. Source column: \"Status\"."
+    },
+    {
+      "name": "turbine_engine_technology",
+      "type": "string",
+      "description": "Equipment technology. Options include: internal combustion, combined cycle, gas turbine, internal combustion combined cycle, integrated solar combined cycle, steam turbine, Allam-Fetvedt Cycle. Source column: \"Turbine/Engine Technology\"."
+    },
+    {
+      "name": "equipment_manufacturer_model",
+      "type": "string",
+      "description": "Equpment manufacturer and model. Source column: \"Equipment Manufacturer/Model\"."
+    },
+    {
+      "name": "chp",
+      "type": "string",
+      "description": "Combined heat and power/cogeneration. Options include: yes, no, not found. Three states, not boolean: 'yes', 'no' or the literal text 'not found'; null means GEM recorded nothing, a fourth and distinct meaning. Source column: \"CHP\"."
+    },
+    {
+      "name": "ccs_attachment",
+      "type": "string",
+      "description": "Carbon capture and storage (CCS) is most relevant for in development projects. Options include: yes, no, not found. Three states, not boolean: 'yes', 'no' or the literal text 'not found'; null means GEM recorded nothing, a fourth and distinct meaning. Source column: \"CCS attachment?\"."
+    },
+    {
+      "name": "conversion_replacement",
+      "type": "string",
+      "description": "Options include: \nconversion - converts the steam turbine of an existing plant to burn gas.\nreplacement - existing plant is retired and replaced with a new  gas-fired plant. \nchange of plans - cases in which one or more  units were planned and those plans were cancelled and subsequently gas units were planned at the same location.\nuse of ST in CC set - cases where there is a steam turbine (usually coal) and is then repurposed to be part of a gas-fired combined cycle unit. Can also be referred to as “repowering” into a combined cycle where gas turbine(s) and HSRGs are added to the existing steam turbine. Was labeled as \"partial conversion\" in previous GOGPT data releases\nnot found. Source column: \"Conversion/replacement?\"."
+    },
+    {
+      "name": "conversion_from_replacement_of_fuel",
+      "type": "string",
+      "description": "Fuel that unit is converted from, or being replaced. Source column: \"Conversion from/replacement of (fuel)\"."
+    },
+    {
+      "name": "conversion_from_replacement_of_gem_unit_id",
+      "type": "string",
+      "description": "GEM Unit ID of unit that is being converted from, or being replaced. Self-referential: a GEM unit ID of another row in this same collection, where GEM records one. Source column: \"Conversion from/replacement of (GEM unit ID)\"."
+    },
+    {
+      "name": "conversion_to_fuel",
+      "type": "string",
+      "description": "Fuel that the unit is converted to. Source column: \"Conversion to (fuel)\"."
+    },
+    {
+      "name": "conversion_to_gem_unit_id",
+      "type": "string",
+      "description": "GEM unit ID of the unit that is converted to. Self-referential: a GEM unit ID of another row in this same collection, where GEM records one. Source column: \"Conversion to (GEM unit ID)\"."
+    },
+    {
+      "name": "start_year",
+      "type": "int32",
+      "description": "Year for the unit's commissioning; For combined cycle sets, which are composed of multiple gas and steam turbines which may not have all been built at the same time, the start year reflects when they began combined cycle operation together. Stored as integer (a year); GEM stores whole-number years. Source column: \"Start year\"."
+    },
+    {
+      "name": "retired_year",
+      "type": "int32",
+      "description": "Year the plant is decommissioned. Stored as integer (a year); GEM stores whole-number years. Source column: \"Retired year\"."
+    },
+    {
+      "name": "planned_retire",
+      "type": "int32",
+      "description": "Future date for the unit's planned retirement. Stored as integer (a year); GEM stores whole-number years. Source column: \"Planned retire\"."
+    },
+    {
+      "name": "operator_s",
+      "type": "string",
+      "description": "The company that is responsible for day-to-day operations at a plant. This is usually only one company. Source column: \"Operator(s)\"."
+    },
+    {
+      "name": "owner_s",
+      "type": "string",
+      "description": "The company that directly owns the project (as in, the lowest-level identified owner in the chain of ownership). Source column: \"Owner(s)\"."
+    },
+    {
+      "name": "owner_share_imputed",
+      "type": "string",
+      "description": "Indicates the proportion of asset owned by. Holds 'Y' where GEM imputed (estimated) the ownership share rather than finding it reported; null means not imputed. Source column: \"Owner Share Imputed\"."
+    },
+    {
+      "name": "owner_s_gem_entity_id",
+      "type": "string",
+      "description": "GEM's Column Key sheet does not define this column. Entity IDs are separated by semicolons. Join key to the Global Energy Ownership Tracker's 'Entity ID'. Source column: \"Owner(s) GEM Entity ID\"."
+    },
+    {
+      "name": "parent_s",
+      "type": "string",
+      "description": "Highest-level project owner in the chain of ownership and ultimate parents (e.g., corporations, investment firms, and governments). Source column: \"Parent(s)\"."
+    },
+    {
+      "name": "parent_gem_entity_id",
+      "type": "string",
+      "description": "GEM's Column Key sheet does not define this column. Entity IDs are separated by semicolons. Join key to the Global Energy Ownership Tracker's 'Entity ID'. Source column: \"Parent GEM Entity ID\"."
+    },
+    {
+      "name": "parent_share_imputed",
+      "type": "string",
+      "description": "Indicates the share of ownership attributed to each entity is imputed. Holds 'Y' where GEM imputed (estimated) the ownership share rather than finding it reported; null means not imputed. Source column: \"Parent Share Imputed\"."
+    },
+    {
+      "name": "location_accuracy",
+      "type": "string",
+      "description": "Location is \"approximate\" based by using nearest city or other information in research, or Location is \"exact\" based on visibility on map or given in research. Source column: \"Location accuracy\"."
+    },
+    {
+      "name": "city",
+      "type": "string",
+      "description": "City, town, or village where project is located. Source column: \"City\"."
+    },
+    {
+      "name": "local_area_taluk_county",
+      "type": "string",
+      "description": "county/taluk where project is located. Source column: \"Local area (taluk, county)\"."
+    },
+    {
+      "name": "major_area_prefecture_district",
+      "type": "string",
+      "description": "Prefecture or district where project is located. Source column: \"Major area (prefecture, district)\"."
+    },
+    {
+      "name": "state_province",
+      "type": "string",
+      "description": "Province or state where project is located. Source column: \"State/Province\"."
+    },
+    {
+      "name": "subregion",
+      "type": "string",
+      "description": "Based on definitons of sub-regions from the United National Statistics Division M49: https://unstats.un.org/unsd/methodology/m49/. Source column: \"Subregion\"."
+    },
+    {
+      "name": "region",
+      "type": "string",
+      "description": "Based on definitons of sub-regions from the United National Statistics Division M49: https://unstats.un.org/unsd/methodology/m49/. Source column: \"Region\"."
+    },
+    {
+      "name": "other_ids_location",
+      "type": "string",
+      "description": "For example, government database ID. Source column: \"Other IDs (location)\"."
+    },
+    {
+      "name": "other_ids_unit",
+      "type": "string",
+      "description": "For example, government database ID. Source column: \"Other IDs (unit)\"."
+    },
+    {
+      "name": "captive_industry_use",
+      "type": "string",
+      "description": "\"Captive\" power plants are those that are within industrial facilities. These power plants typically supply most of their power (and if they're CHP, most of their heat as well) to the industrial facility. Options include: heat, power, both. Null means the unit is not a captive plant, not a missing value. Source column: \"Captive industry use\"."
+    },
+    {
+      "name": "captive_industry_type",
+      "type": "string",
+      "description": "The type of captive industry use. Options include: agriculture, aluminum, automobiles, cement & building, chemicals, coal mining & coal products, cryptocurrency, dairy, data center, electronics, hydrogen production, industrial park, iron & steel, machinery, nickel, nutrition, oil & refining, other, other metals & mining, pulp & paper, rubber, sugar, textiles, unknown. Null where Captive industry use is null (not a captive plant). Source column: \"Captive industry type\"."
+    },
+    {
+      "name": "captive_non_industry_use",
+      "type": "string",
+      "description": "Indicate if heat or power is used outside of the captive industrial facility or complex. Options include: heat, power, both, none. 'None' indicates an entirely captive plant. Null where Captive industry use is null (not a captive plant). Source column: \"Captive non-industry use\"."
+    },
+    {
+      "name": "backup_power",
+      "type": "string",
+      "description": "Indicate if a unit has been listed as a backup or emergency generation unit for a data center. Holds the text 'yes' where GEM flags the unit as backup/emergency generation for a data center; null means not flagged. Source column: \"Backup Power\"."
+    },
+    {
+      "name": "gem_location_id",
+      "type": "string",
+      "description": "Internal generated ID for the power station (non-unique). Non-unique: repeats across every unit of the same plant. Join key to the Global Energy Ownership Tracker's asset-level sheets and to other GEM trackers that share a location. Source column: \"GEM location ID\"."
+    },
+    {
+      "name": "gem_unit_id",
+      "type": "string",
+      "description": "Internal generated ID for the unit (unique). Unique per row of this collection. Also the join key `power-plants` uses for this release's oil/gas rows; see AGENTS.md for the measured overlap between the two collections. Source column: \"GEM unit ID\"."
+    },
+    {
+      "name": "fuel_classification",
+      "type": "string",
+      "description": "Fuel classification options include: Oil only, LNG only, Gas only, Multi fuel.   Note \"Gas only\" does not include LNG. Source column: \"Fuel classification\"."
+    },
+    {
+      "name": "start_era",
+      "type": "string",
+      "description": "Derived. start_year grouped into: before 1980, 1980-1999, 2000-2009, 2010-2019, 2020-2026, 2027 or later, and 'no start year' where start_year is null. Mixes realised and planned starts; check status. Source column: \"Start year\"."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point geometry (WKB, OGC:CRS84, longitude/latitude order) built from GEM's own coordinates. Source columns: \"Longitude\", \"Latitude\" (both dropped from this file)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax) of geometry; for a point it repeats the coordinates. Use it to filter by bounding box."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./oil-gas-plants.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Oil and gas plant units, GeoParquet (August 2026)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 951798,
+      "file:checksum": "12206988c485ae198ba1ee8cd19d7fcb519f4d6bed478628090901c9dbd042ae8d44",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 14099,
+      "description": "GeoParquet 1.1, one point per oil or gas generating unit with every GEM column, snake_case names, a bbox covering column, zstd compression, Hilbert order."
+    },
+    "pmtiles": {
+      "href": "./oil-gas-plants.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Oil and gas plant units, PMTiles (August 2026)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 5449213,
+      "file:checksum": "122065d54c7009534406d8f5ab8d305288199790bb569e11b394fc36830d7900a180",
+      "pmtiles:layers": [
+        "oil-gas-plants"
+      ],
+      "description": "Vector tiles of the same points, layer 'oil-gas-plants', with only the attributes the styles and popups need; the GeoParquet holds all columns."
+    },
+    "style-fuel-classification": {
+      "href": "./styles/fuel-classification.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Fuel classification",
+      "description": "GEM's four-value fuel classification: gold for gas, bronze for multi fuel, pale brass for oil and dark brown for LNG only. Size follows capacity in MW.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2953,
+      "file:checksum": "122012ee8489120635da740dbf3b1811f634f0bd6973f8fd7187f2562321bdf03fa6"
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Development status",
+      "description": "Colour is GEM's status for each unit: operating, construction, pre-construction, announced, shelved, cancelled, retired or mothballed; faded colours mark the inferred shelved and cancelled classes.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 4006,
+      "file:checksum": "12207725a517315d234f04a982a9e49a2090aabd18f0f38c74606b7709753ae2943a"
+    },
+    "style-capacity": {
+      "href": "./styles/capacity.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Capacity (MW)",
+      "description": "Darker, larger bronze dots are bigger units on GEM's Capacity (MW) scale.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3973,
+      "file:checksum": "12201f19a9037bfdf194f9e90b42672ed1b91cb9deaea58ea43fe8373edd37229671"
+    },
+    "style-turbine-technology": {
+      "href": "./styles/turbine-technology.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Turbine or engine technology",
+      "description": "Colour is GEM's equipment technology: combined cycle, gas turbine, steam turbine, internal combustion and the smaller ICCC, ISCC and AFC classes; grey dots are unknown.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3404,
+      "file:checksum": "1220559edc8c492e48b327358907b099672568f3ec495c3acf28fd11dde327c9fa11"
+    },
+    "style-start-era": {
+      "href": "./styles/start-era.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Commissioning era",
+      "description": "Dark-to-pale colour runs from units commissioned before 1980 to those planned for 2027 or later, using the actual start year where GEM has one; pale grey dots have no start year.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3276,
+      "file:checksum": "12201150a77eab64f8ec4cf04aa5ac18cb4993c8295775f3dd84bf4fd6278893afc9"
+    },
+    "style-chp": {
+      "href": "./styles/chp.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Combined heat and power (CHP)",
+      "description": "Bronze dots are combined heat and power units, pale brass dots are not, and grey dots are units GEM marks 'not found'; units with no CHP information at all fall back to the lightest shade.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2826,
+      "file:checksum": "122019ada2e37506ce5cb2361edd2b306911a8dd5e3afbbd17d567ed3b6f3df57f46"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 164860,
+      "file:checksum": "122052bcf805548098d3053f92bd06d4eeac25e6b6e8f446e4fff290822b6ae6bfff",
+      "description": "World map of the default style: oil and gas plant units coloured by fuel classification."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Oil and gas trackers"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-gas-plants/collection.json",
+      "type": "application/json",
+      "title": "Oil and gas power plants (units): Global Oil and Gas Plant Tracker, August 2026"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/oil-gas-plants.png",
+      "type": "image/png",
+      "title": "Oil and gas power plants (units): Global Oil and Gas Plant Tracker, August 2026 icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://globalenergymonitor.org/projects/global-oil-gas-plant-tracker/",
+      "type": "text/html",
+      "title": "Global Oil and Gas Plant Tracker, Global Energy Monitor (source page and download form)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./oil-gas-plants.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Oil and gas plant units, PMTiles (August 2026)",
+      "pmtiles:layers": [
+        "oil-gas-plants"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-gas-plants/collection.json",
+      "type": "text/html",
+      "title": "Oil and gas power plants (units): Global Oil and Gas Plant Tracker, August 2026 in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ]
+}

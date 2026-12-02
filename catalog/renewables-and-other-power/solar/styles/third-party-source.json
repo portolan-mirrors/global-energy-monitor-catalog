@@ -1,0 +1,165 @@
+{
+  "version": 8,
+  "name": "Solar phases by third-party source",
+  "metadata": {
+    "portolan:collection": "solar"
+  },
+  "sources": {
+    "solar": {
+      "type": "vector",
+      "url": "pmtiles://../solar.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "phases",
+      "type": "circle",
+      "source": "solar",
+      "source-layer": "solar",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "third_party_source"
+          ],
+          "none",
+          "#e0e0e0",
+          "transitionzero",
+          "#d90429",
+          "wikisolar",
+          "#3a0ca3",
+          "both",
+          "#f72585",
+          "#ece8f2"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            1.0,
+            50,
+            1.6,
+            1000,
+            2.6
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            2.0,
+            50,
+            3.2,
+            1000,
+            5.5
+          ],
+          10,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            3.5,
+            50,
+            6,
+            1000,
+            10
+          ]
+        ],
+        "circle-opacity": [
+          "match",
+          [
+            "get",
+            "third_party_source"
+          ],
+          "none",
+          0.45,
+          0.9
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "third_party_source"
+          ],
+          "none",
+          "rgba(20,20,20,0.6)",
+          "transitionzero",
+          "rgba(255,255,255,0.85)",
+          "wikisolar",
+          "rgba(255,255,255,0.85)",
+          "both",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          0
+        ]
+      }
+    }
+  ]
+}

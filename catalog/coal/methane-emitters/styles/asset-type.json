@@ -1,0 +1,118 @@
+{
+  "version": 8,
+  "name": "Kind of asset: mine, terminal, extraction area or reserve",
+  "metadata": {
+    "description": "The four point sheets this collection combines, by colour. Pipelines are not points and are shown unselected here; use the status or emissions style to see them."
+  },
+  "sources": {
+    "gmet": {
+      "type": "vector",
+      "url": "pmtiles://../methane-emitters.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "points-asset-type",
+      "type": "circle",
+      "source": "gmet",
+      "source-layer": "methane-emitters",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "asset_type"
+          ],
+          "Coal Mine",
+          "#0d0887",
+          "Oil and Gas Extraction Area",
+          "#b12a90",
+          "LNG Terminal",
+          "#fca636",
+          "Oil and Gas Reserve",
+          "#f0f921",
+          "#9a938a"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.2,
+          3,
+          2.0,
+          6,
+          3.2,
+          10,
+          6.5,
+          14,
+          9.75
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "asset_type"
+          ],
+          "Coal Mine",
+          "rgba(255,255,255,0.85)",
+          "Oil and Gas Extraction Area",
+          "rgba(255,255,255,0.85)",
+          "LNG Terminal",
+          "rgba(20,20,20,0.6)",
+          "Oil and Gas Reserve",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    },
+    {
+      "id": "pipelines-context",
+      "type": "line",
+      "source": "gmet",
+      "source-layer": "methane-emitters-pipelines",
+      "paint": {
+        "line-color": "#c9c2b6",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.6,
+          6,
+          1.4,
+          12,
+          3.0
+        ],
+        "line-opacity": 0.35
+      }
+    }
+  ]
+}

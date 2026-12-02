@@ -1,0 +1,164 @@
+{
+  "version": 8,
+  "name": "Hydropower projects by technology type",
+  "metadata": {
+    "portolan:collection": "hydropower"
+  },
+  "sources": {
+    "hydropower": {
+      "type": "vector",
+      "url": "pmtiles://../hydropower.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "projects",
+      "type": "circle",
+      "source": "hydropower",
+      "source-layer": "hydropower",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "technology_type"
+          ],
+          "pumped storage",
+          "#00e5ff",
+          "conventional storage",
+          "#2f6fd0",
+          "run-of-river",
+          "#7fd3c2",
+          "conventional and pumped storage",
+          "#8561c5",
+          "conventional and run-of-river",
+          "#a5d6a7",
+          "unknown",
+          "#a3a3ab",
+          "#ece8f2"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            1.2,
+            300,
+            2.2,
+            5000,
+            3.8
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            2.5,
+            300,
+            4.5,
+            5000,
+            8
+          ],
+          10,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            4,
+            300,
+            7,
+            5000,
+            13
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "technology_type"
+          ],
+          "pumped storage",
+          "rgba(20,20,20,0.6)",
+          "conventional storage",
+          "rgba(255,255,255,0.85)",
+          "run-of-river",
+          "rgba(20,20,20,0.6)",
+          "conventional and pumped storage",
+          "rgba(255,255,255,0.85)",
+          "conventional and run-of-river",
+          "rgba(20,20,20,0.6)",
+          "unknown",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          0
+        ]
+      }
+    }
+  ]
+}

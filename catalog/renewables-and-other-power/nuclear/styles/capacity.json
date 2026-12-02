@@ -1,0 +1,160 @@
+{
+  "version": 8,
+  "name": "Nuclear units by capacity (MW)",
+  "metadata": {
+    "portolan:collection": "nuclear"
+  },
+  "sources": {
+    "nuclear": {
+      "type": "vector",
+      "url": "pmtiles://../nuclear.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "units",
+      "type": "circle",
+      "source": "nuclear",
+      "source-layer": "nuclear",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          "#fde6ea",
+          300,
+          "#f3a8b8",
+          600,
+          "#e8839a",
+          900,
+          "#e05c7a",
+          1200,
+          "#b02246",
+          1500,
+          "#6b0f26"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              500
+            ],
+            0,
+            1.2,
+            500,
+            2.0,
+            1500,
+            3.2
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              500
+            ],
+            0,
+            2.5,
+            500,
+            4.0,
+            1500,
+            6.5
+          ],
+          9,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              500
+            ],
+            0,
+            4.0,
+            500,
+            6.5,
+            1500,
+            10.0
+          ]
+        ],
+        "circle-opacity": 0.88,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          "rgba(20,20,20,0.6)",
+          300,
+          "rgba(20,20,20,0.6)",
+          600,
+          "rgba(20,20,20,0.6)",
+          900,
+          "rgba(20,20,20,0.6)",
+          1200,
+          "rgba(255,255,255,0.85)",
+          1500,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          0
+        ]
+      }
+    }
+  ]
+}

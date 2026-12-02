@@ -1,0 +1,109 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "heavy-industry",
+  "title": "Heavy industry trackers",
+  "description": "GEM puts steel, cement and chemicals at about 70 percent of industrial carbon dioxide emissions, and argues that cutting them needs asset-level data on production routes, fuels and new technology. This subcatalog mirrors four GEM trackers: [iron and steel plants](iron-steel-plants/README.md), [cement plants](cement-plants/README.md), [iron ore mines](iron-ore-mines/README.md) and [chemical plants](chemical-plants/README.md). These trackers describe a plant and its separate production units, so several collections here publish both levels and the README says which level a row is. Production route matters more than capacity alone in this theme: a blast furnace and an electric arc furnace of the same size have very different emissions, and GEM records the route per unit.",
+  "updated": "2026-12-02T14:47:29Z",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/heavy-industry/catalog.json",
+      "type": "application/json",
+      "title": "Heavy industry trackers"
+    },
+    {
+      "rel": "icon",
+      "href": "../_assets/icons/heavy-industry.png",
+      "type": "image/png",
+      "title": "Heavy industry trackers icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Heavy industry trackers README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Heavy industry trackers agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://globalenergymonitor.org/heavy-industry",
+      "type": "text/html",
+      "title": "Heavy industry, Global Energy Monitor (theme page)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/heavy-industry/catalog.json",
+      "type": "text/html",
+      "title": "Heavy industry trackers in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "child",
+      "href": "./iron-steel-plants/collection.json",
+      "type": "application/json",
+      "title": "Iron and steel plants: Global Iron and Steel Tracker, September 2026"
+    },
+    {
+      "rel": "child",
+      "href": "./iron-ore-mines/collection.json",
+      "type": "application/json",
+      "title": "Iron ore mines: Global Iron Ore Mines Tracker, September 2026"
+    },
+    {
+      "rel": "child",
+      "href": "./cement-plants/collection.json",
+      "type": "application/json",
+      "title": "Cement and concrete plants: Global Cement and Concrete Tracker, July 2026"
+    },
+    {
+      "rel": "child",
+      "href": "./chemical-plants/collection.json",
+      "type": "application/json",
+      "title": "Chemical plants: Global Chemicals Tracker, November 2026"
+    }
+  ]
+}

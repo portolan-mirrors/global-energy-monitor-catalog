@@ -1,0 +1,213 @@
+{
+  "version": 8,
+  "name": "Oil and gas plants by capacity (MW)",
+  "metadata": {
+    "portolan:collection": "oil-gas-plants"
+  },
+  "sources": {
+    "oil-gas-plants": {
+      "type": "vector",
+      "url": "pmtiles://../oil-gas-plants.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "no-capacity",
+      "type": "circle",
+      "source": "oil-gas-plants",
+      "source-layer": "oil-gas-plants",
+      "paint": {
+        "circle-color": "#c9c2b6",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          1.0,
+          5,
+          2.0,
+          10,
+          3.5
+        ],
+        "circle-opacity": 0.6,
+        "circle-stroke-color": "#2a1c0a",
+        "circle-stroke-width": 0.3,
+        "circle-stroke-opacity": 0.5
+      },
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          0
+        ]
+      },
+      "filter": [
+        "!",
+        [
+          "has",
+          "capacity_mw"
+        ]
+      ]
+    },
+    {
+      "id": "units",
+      "type": "circle",
+      "source": "oil-gas-plants",
+      "source-layer": "oil-gas-plants",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          "#f6e7c1",
+          50,
+          "#e8d29a",
+          100,
+          "#dcb96a",
+          200,
+          "#c9983f",
+          500,
+          "#b8860b",
+          1000,
+          "#8a5a00",
+          2000,
+          "#4a2e00"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            20,
+            1.0,
+            400,
+            1.6,
+            2000,
+            2.6
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            20,
+            2.0,
+            400,
+            3.2,
+            2000,
+            5.5
+          ],
+          10,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            20,
+            3.5,
+            400,
+            6,
+            2000,
+            10
+          ]
+        ],
+        "circle-opacity": 0.88,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          "rgba(20,20,20,0.6)",
+          50,
+          "rgba(20,20,20,0.6)",
+          100,
+          "rgba(20,20,20,0.6)",
+          200,
+          "rgba(20,20,20,0.6)",
+          500,
+          "rgba(20,20,20,0.6)",
+          1000,
+          "rgba(255,255,255,0.85)",
+          2000,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          0
+        ]
+      },
+      "filter": [
+        "has",
+        "capacity_mw"
+      ]
+    }
+  ]
+}

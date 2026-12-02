@@ -1,0 +1,459 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "oil-and-gas/lng-carriers",
+  "title": "LNG carriers, at their build shipyard: Global Gas Infrastructure Tracker, June 2026",
+  "description": "1,202 LNG carrier vessels from the [Global Gas Infrastructure Tracker](https://globalenergymonitor.org/projects/global-gas-infrastructure-tracker/) of [Global Energy Monitor](https://globalenergymonitor.org/), June 2026 release. GEM calls LNG carriers the gas 'pipelines of the sea' and publishes this LNG Carrier Tracker component jointly with Solutions for Our Climate (SFOC). **Each point is the shipyard where the vessel was built, not the vessel's location**: this sheet carries no GEM entity or asset ID and so joins to no other collection in this catalog, and it holds no vessel position at all, only the build site. 32 shipyards in 12 countries and areas built these vessels; several vessels of the same yard stack at one point, so a derived `yard_vessel_count` and a dedicated style show fleet size per yard. Status counts: active 822, on order 362, proposed 18. Read [AGENTS.md](AGENTS.md) before querying, especially the notes on the build-site geometry and the failed join attempt. Licensed CC BY 4.0; cite Global Energy Monitor.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "LNG carrier",
+    "LNG tanker",
+    "liquefied natural gas",
+    "LNG",
+    "shipyard",
+    "shipbuilding",
+    "vessel",
+    "fleet",
+    "FSRU",
+    "FSU",
+    "maritime",
+    "natural gas",
+    "fossil fuel",
+    "energy infrastructure",
+    "Global Energy Monitor",
+    "Global Gas Infrastructure Tracker",
+    "GGIT"
+  ],
+  "providers": [
+    {
+      "name": "Global Energy Monitor",
+      "description": "Non-profit research organization that builds the Global Energy Monitor trackers, asset-level databases of energy infrastructure researched from government, company and media sources and checked by regional researchers. Producer and licensor of all data here.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://globalenergymonitor.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes the GEM tracker releases as cloud-native GeoParquet and PMTiles with documentation and map styles. Converts formats, builds point geometry from GEM's own coordinates and renames columns to snake_case; adds no records and changes no values.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-energy-monitor-catalog"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -75.188622,
+          1.460397,
+          140.0945,
+          60.153931
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-06-01T00:00:00Z",
+          "2026-06-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T14:43:59Z",
+  "gem:release": "June 2026",
+  "gem:source_file": "GEM LNG Carrier Tracker - June 2026 release.xlsx",
+  "table:primary_geometry": "geometry",
+  "table:row_count": 1202,
+  "table:columns": [
+    {
+      "name": "imo_number",
+      "type": "float64",
+      "description": "IMO (International Maritime Organization) number; unique for each ship. The vessel's own international identifier, not a GEM entity or asset ID. This sheet carries no GEM entity ID, GEM location ID or GEM asset ID of any kind, so it does not join by ID to any other collection in this catalog, including lng-terminals. Source column: \"IMO number\"."
+    },
+    {
+      "name": "imo_number_ref",
+      "type": "string",
+      "description": "IMO number reference. Source column: \"IMO number [ref]\"."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Name of LNG carrier, with a preference given to the most common name available in an IMO number lookup. Note if the ship is not yet named, and is only identified by a hull number without more specific characteristics, we add an abbreviated name of the shipyard in parentheses to distinguish any hull numbers that might be duplicated across shipyards. This ensures that all carrier names are unique in the data set. Note also that if a ship has not been formally named yet, we do not consider it active. Alternatively, if a naming ceremony has occurred, we consider construction complete and mark the carrier active unless public evidence points to the contrary, e.g., for Arctic LNG 2 sanctioned ships built by Zvezda. Source column: \"Name\"."
+    },
+    {
+      "name": "name_ref",
+      "type": "string",
+      "description": "Name reference. Source column: \"Name [ref]\"."
+    },
+    {
+      "name": "other_names",
+      "type": "string",
+      "description": "Any alternative names the ship has had in past or currently has. Source column: \"Other names\"."
+    },
+    {
+      "name": "other_names_ref",
+      "type": "string",
+      "description": "Other names reference. Source column: \"Other names [ref]\"."
+    },
+    {
+      "name": "hull_number",
+      "type": "string",
+      "description": "Shipyard hull numbers. Assigned by the shipyard; not globally unique across shipyards. See Name for how GEM disambiguates it. Source column: \"Hull number\"."
+    },
+    {
+      "name": "hull_number_ref",
+      "type": "string",
+      "description": "Hull number reference. Source column: \"Hull number [ref]\"."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "description": "Status (currently proposed, on order, active). Values in this release: active, on order, proposed. This is the vessel's own status, not the shipyard's. Source column: \"Status\"."
+    },
+    {
+      "name": "researcher",
+      "type": "string",
+      "description": "Last person or team to do research on carrier. Source column: \"Researcher\"."
+    },
+    {
+      "name": "last_updated",
+      "type": "timestamp_ns",
+      "description": "Date of last update. Source column: \"Last updated\"."
+    },
+    {
+      "name": "status_ref",
+      "type": "string",
+      "description": "Status reference. Source column: \"Status [ref]\"."
+    },
+    {
+      "name": "shipowner",
+      "type": "string",
+      "description": "Owner. Source column: \"Shipowner\"."
+    },
+    {
+      "name": "shipowner_ref",
+      "type": "string",
+      "description": "Shipowner reference. Source column: \"Shipowner [ref]\"."
+    },
+    {
+      "name": "shipowner_country_area",
+      "type": "string",
+      "description": "Headquarters country/area of owner. Headquarters country of the owner named by Shipowner; not the vessel's flag state. Source column: \"Shipowner country/area\"."
+    },
+    {
+      "name": "shipowner_country_area_ref",
+      "type": "string",
+      "description": "Shipowner country/area reference. Source column: \"Shipowner country/area [ref]\"."
+    },
+    {
+      "name": "shipbuilder",
+      "type": "string",
+      "description": "Builder; in some cases, a carrier is converted from a traditional LNG carrier to a FSRU, and when that is the case, the shipyard and delivery year are the most recent (e.g., the LNGT Antarctica). Source column: \"Shipbuilder\"."
+    },
+    {
+      "name": "shipbuilder_ref",
+      "type": "string",
+      "description": "Shipbuilder reference. Source column: \"Shipbuilder [ref]\"."
+    },
+    {
+      "name": "shipbuilder_yard_country_area",
+      "type": "string",
+      "description": "Builder's yard location (national level only). The country of the shipyard named by Shipbuilder, at national level only; not the vessel's flag state. Source column: \"Shipbuilder yard country/area\"."
+    },
+    {
+      "name": "shipbuilder_yard_country_area_ref",
+      "type": "string",
+      "description": "Shipbuilder yard country/area reference. Source column: \"Shipbuilder yard country/area [ref]\"."
+    },
+    {
+      "name": "yard_location_plus_code",
+      "type": "string",
+      "description": "Plus code from Google Maps, for easier lookup online. A Google Maps plus code for the shipyard, for lookup only; not used to build geometry here. Source column: \"Yard location plus code\"."
+    },
+    {
+      "name": "yard_location_accuracy",
+      "type": "string",
+      "description": "\"exact\" or \"approximate\" — whether lat/lon values are exact (i.e., determined from satellite view) or approximate. Whether yard_latitude/yard_longitude are exact (determined from satellite view) or approximate. Source column: \"Yard location accuracy\"."
+    },
+    {
+      "name": "yard_location_lat_lon_ref",
+      "type": "string",
+      "description": "Yard location lat/lon reference. Source column: \"Yard location lat/lon [ref]\"."
+    },
+    {
+      "name": "capacity",
+      "type": "float64",
+      "description": "LNG carrying capacity of vessel (stripped of units). Paired with Capacity units, which is 'cbm' wherever Capacity is given. Do not assume cbm for a row where Capacity units is null. Source column: \"Capacity\"."
+    },
+    {
+      "name": "capacity_units",
+      "type": "string",
+      "description": "Capacity units (typically cbm, or cubic meters). Source column: \"Capacity units\"."
+    },
+    {
+      "name": "capacity_ref",
+      "type": "string",
+      "description": "Capacity reference. Source column: \"Capacity [ref]\"."
+    },
+    {
+      "name": "cargo_type",
+      "type": "string",
+      "description": "Cargo type for vessel (membrane, self-supporting prismatic, spherical, type C). Source column: \"Cargo type\"."
+    },
+    {
+      "name": "cargo_type_ref",
+      "type": "string",
+      "description": "Cargo type reference. Source column: \"Cargo type [ref]\"."
+    },
+    {
+      "name": "vessel_type",
+      "type": "string",
+      "description": "conventional, FSRU, FSU, icebreaker, supporting, q-flex, q-max. Source column: \"Vessel type\"."
+    },
+    {
+      "name": "vessel_type_ref",
+      "type": "string",
+      "description": "Vessel type reference. Source column: \"Vessel type [ref]\"."
+    },
+    {
+      "name": "propulsion_type",
+      "type": "string",
+      "description": "DFDE, ME-GA, ME-GI, prismatic conventional DFDE, prismatic small-scale DFDE, SSD, STaGE, steam, steam reheat, X-DF. Source column: \"Propulsion type\"."
+    },
+    {
+      "name": "propulsion_type_ref",
+      "type": "string",
+      "description": "Propulsion type reference. Source column: \"Propulsion type [ref]\"."
+    },
+    {
+      "name": "delivery_year_ref",
+      "type": "string",
+      "description": "Delivery year reference. Source column: \"Delivery year [ref]\"."
+    },
+    {
+      "name": "yard_latitude",
+      "type": "float64",
+      "description": "Latitude of shipyard (rounded to 6 decimal places). Source column: \"Yard location latitude\". This is the shipyard where the vessel was built, not the vessel's current or operating location. Vessels move after delivery and GEM does not track live vessel position in this file. Several vessels are built at the same shipyard and so share the same point."
+    },
+    {
+      "name": "yard_longitude",
+      "type": "float64",
+      "description": "Longitude of shipyard (rounded to 6 decimal places). Source column: \"Yard location longitude\". This is the shipyard where the vessel was built, not the vessel's current or operating location. Vessels move after delivery and GEM does not track live vessel position in this file. Several vessels are built at the same shipyard and so share the same point."
+    },
+    {
+      "name": "delivery_year",
+      "type": "int32",
+      "description": "Year construction was complete and vessel was delivered for service. Source column: \"Delivery year\". Stored as integer (a year) where GEM gives a single year."
+    },
+    {
+      "name": "delivery_year_text",
+      "type": "string",
+      "description": "Text kept verbatim where delivery_year is not a single year (4 row(s) hold a year range such as \"2029-2030\"). Source column: \"Delivery year\"."
+    },
+    {
+      "name": "yard_vessel_count",
+      "type": "int32",
+      "description": "Derived. Count of vessels in this file sharing this vessel's Shipbuilder (its shipyard), including this vessel itself. Not a GEM column; computed here because every vessel built at the same yard shares one point, so a reader needs this to tell a busy yard from a quiet one without a vessel count mistakenly reading as one vessel. Null where Shipbuilder is null. Source column: \"Shipbuilder\"."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point geometry (WKB, OGC:CRS84, longitude/latitude order) of the SHIPYARD where this vessel was built, not the vessel's location. Vessels move after delivery; GEM does not track live vessel position in this file. Built from yard_latitude/yard_longitude (GEM's \"Yard location latitude\"/\"Yard location longitude\"). Many vessels of the same shipyard share one point."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax) of geometry; for a point it repeats the coordinates. Use it to filter by bounding box."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./lng-carriers.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "LNG carrier vessels, GeoParquet (June 2026)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 70012,
+      "file:checksum": "12200c2d46075163fc740311ac9f3b7a717f31cd8252427238b1694288d9a079b44e",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 1202,
+      "description": "GeoParquet 1.1, one point per LNG carrier vessel, every GEM column, snake_case names, a bbox covering column, zstd compression, Hilbert order. The point is the SHIPYARD where the vessel was built, not the vessel's location; see yard_latitude/yard_longitude and the geometry column's description."
+    },
+    "pmtiles": {
+      "href": "./lng-carriers.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "LNG carrier vessels, PMTiles (June 2026)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 169439,
+      "file:checksum": "122063e2ca4927e763db5c714138db830fd68de5c307cda284b05947d255d23f2c4e",
+      "pmtiles:layers": [
+        "lng-carriers"
+      ],
+      "description": "Vector tiles of the same points, layer 'lng-carriers', with only the attributes the styles and popups need; the GeoParquet holds all columns."
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Vessel status",
+      "description": "Colour is GEM's status for each vessel: blue is active, gold is on order, teal is proposed. Every point is the vessel's shipyard, not its location; vessels of the same yard stack at one point.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1917,
+      "file:checksum": "1220c828bce5283e4e2f2a797e4c80ba37d602e63313e81aaab738fa823c35622562"
+    },
+    "style-vessel-type": {
+      "href": "./styles/vessel-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Vessel type",
+      "description": "Colour is GEM's vessel type (conventional, FSRU, FSU, icebreaker, q-flex, q-max and others); pale points have no type recorded. Points are shipyards, not vessel positions.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2269,
+      "file:checksum": "1220471959a304dc789e24808efd3a56a69ce9542eb6ee76cad6893b6367229e6be6"
+    },
+    "style-propulsion-type": {
+      "href": "./styles/propulsion-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Propulsion type",
+      "description": "Colour is GEM's propulsion type (X-DF, DFDE, steam and others); pale points have no propulsion type recorded. Points are shipyards, not vessel positions.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2418,
+      "file:checksum": "122008c8fdcbd2ad96b0dc7b44217895fac99b24bffa932e59fe7d3f57512a0ecb68"
+    },
+    "style-vessels-per-yard": {
+      "href": "./styles/vessels-per-yard.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Vessels built per shipyard",
+      "description": "Darker, larger points are shipyards that have built more vessels in this file, from cream (a handful) to navy (the biggest yards); size and colour both follow the count, since every vessel of a yard stacks at the same point.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3500,
+      "file:checksum": "12201de3bdb71d9d571ebf81dfe99df4046aa4e7d27043ae61328a2f09da02618ef5"
+    },
+    "style-capacity": {
+      "href": "./styles/capacity.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Carrying capacity (cbm)",
+      "description": "Darker, larger teal points are vessels with greater LNG carrying capacity in cubic metres; grey points have no capacity reported. Points are the build shipyard, not the vessel's location.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3508,
+      "file:checksum": "1220768f056f2a8909294f9e12e3610ed56b62ffe35f73684d304ee8039681f82ac8"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 84159,
+      "file:checksum": "122083fff57fe4b54fa4f21f15092d83d2310ea057ce9b4799842411ef0ce2b6e4e1",
+      "description": "World map of the default style: LNG carrier vessels at their build shipyard, coloured by status."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Oil and gas trackers"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/lng-carriers/collection.json",
+      "type": "application/json",
+      "title": "LNG carriers, at their build shipyard: Global Gas Infrastructure Tracker, June 2026"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/lng-carriers.png",
+      "type": "image/png",
+      "title": "LNG carriers, at their build shipyard: Global Gas Infrastructure Tracker, June 2026 icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://globalenergymonitor.org/projects/global-gas-infrastructure-tracker/",
+      "type": "text/html",
+      "title": "Global Gas Infrastructure Tracker (LNG carriers), Global Energy Monitor (source page and download form)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./lng-carriers.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "LNG carrier vessels, PMTiles (June 2026)",
+      "pmtiles:layers": [
+        "lng-carriers"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/lng-carriers/collection.json",
+      "type": "text/html",
+      "title": "LNG carriers, at their build shipyard: Global Gas Infrastructure Tracker, June 2026 in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ]
+}

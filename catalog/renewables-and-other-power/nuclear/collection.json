@@ -1,0 +1,457 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "renewables-and-other-power/nuclear",
+  "title": "Nuclear power units: Global Nuclear Power Tracker, August 2026",
+  "description": "1,825 nuclear reactor units from the [Global Nuclear Power Tracker](https://globalenergymonitor.org/projects/global-nuclear-power-tracker/) of [Global Energy Monitor](https://globalenergymonitor.org/), August 2026 release, in 62 countries and areas, at 592 plant locations. Each row is one reactor unit with GEM's status (operating 424, announced 328, cancelled 303, cancelled - inferred 4 y 232, retired 230, pre-construction 137, construction 85, shelved - inferred 2 y 49, mothballed 23, shelved 14), reactor type, capacity in MW, start, retirement and cancellation years, owners and operators, at GEM's own coordinates. GEM's own About sheet states \"No capacity threshold\" for the unit capacity column: every nuclear unit GEM identifies is in scope, regardless of size. GEM also publishes these same units, alongside every other generating technology, in its Global Integrated Power Tracker. Read [AGENTS.md](AGENTS.md) before querying, especially the notes on reactor type grouping, the three capacity columns and retirement year. Licensed CC BY 4.0; cite Global Energy Monitor.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "nuclear power",
+    "nuclear reactor",
+    "reactor",
+    "nuclear energy",
+    "small modular reactor",
+    "SMR",
+    "power plant",
+    "energy infrastructure",
+    "Global Energy Monitor",
+    "Global Nuclear Power Tracker"
+  ],
+  "providers": [
+    {
+      "name": "Global Energy Monitor",
+      "description": "Non-profit research organization that builds the Global Energy Monitor trackers, asset-level databases of energy infrastructure researched from government, company and media sources and checked by regional researchers. Producer and licensor of all data here.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://globalenergymonitor.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes the GEM tracker releases as cloud-native GeoParquet and PMTiles with documentation and map styles. Converts formats, builds point geometry from GEM's own coordinates and renames columns to snake_case; adds no records and changes no values.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-energy-monitor-catalog"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -147.06157,
+          -33.968699,
+          170.3011,
+          69.99634
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-08-01T00:00:00Z",
+          "2026-08-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T14:43:11Z",
+  "gem:release": "August 2026",
+  "gem:source_file": "Global-Nuclear-Power-Tracker-August-2026.xlsx",
+  "table:primary_geometry": "geometry",
+  "table:row_count": 1825,
+  "table:columns": [
+    {
+      "name": "date_last_researched",
+      "type": "string",
+      "description": "Date that this unit was last researched by the researcher. Units: yyyy-mm-dd. Source column: \"Date Last Researched\"."
+    },
+    {
+      "name": "country_area",
+      "type": "string",
+      "description": "Country/area where the project is located (unabbreviated). Source column: \"Country/Area\"."
+    },
+    {
+      "name": "project_name",
+      "type": "string",
+      "description": "Commonly used name. Preference is for a government provided name. Without that information, the name used by the owner or operating company is listed. Source column: \"Project Name\"."
+    },
+    {
+      "name": "unit_name",
+      "type": "string",
+      "description": "Common name of the unit. Roman numerals are changed to numbers. If the owner uses non-sequential numbers or other characters, those are used. Source column: \"Unit Name\"."
+    },
+    {
+      "name": "project_name_in_local_language_script",
+      "type": "string",
+      "description": "Commonly used name in the locally used script. Left blank for local languages that use the Roman/Latin alphabet. Otherwise local name(s) in local script provided if possible. Source column: \"Project Name in Local Language / Script\"."
+    },
+    {
+      "name": "other_name_s",
+      "type": "string",
+      "description": "Alternative names, including the name in local script. Source column: \"Other Name(s)\"."
+    },
+    {
+      "name": "capacity_mw",
+      "type": "float64",
+      "description": "Nameplate capacity, or best available data, of the unit in megawatts. Units: MW. No capacity threshold. The canonical capacity column for this collection; use it for styling, sizing and totals. Reference Net Capacity (MW), Design Net Capacity (MW) and Thermal Capacity (MWt) are separate, narrower GEM figures, not alternate units of this one; see AGENTS.md. Source column: \"Capacity (MW)\"."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "description": "GEM's development status for the unit. Values in this release: announced (The unit has been described in corporate or government plans but concrete steps such as applying for permits have not yet been taken); pre-construction (The unit is actively moving forward in seeking governmental approvals, land rights, or financing); construction (The unit has site preparation and equipment installation underway); operating (The unit has been formally commissioned; commercial operation has begun); shelved (Unit suspension has been announced); shelved - inferred 2 y (The unit is inferred to be shelved because no progress has been observed for at least two years); cancelled (A cancellation announcement for the unit has been made); cancelled - inferred 4 y (The unit is inferred to be cancelled because no progress has been observed for at least four years); mothballed (The unit is disused, but not dismantled); retired (The unit has been decommissioned). Source column: \"Status\"."
+    },
+    {
+      "name": "reactor_type",
+      "type": "string",
+      "description": "Classification of power reactors by coolant and moderator material. 18 distinct values in this release. The derived reactor_group column groups them into 6 classes for the map legend; see AGENTS.md for the exact mapping and why. Source column: \"Reactor Type\"."
+    },
+    {
+      "name": "model",
+      "type": "string",
+      "description": "Specific design series of the reactor. Source column: \"Model\"."
+    },
+    {
+      "name": "start_year",
+      "type": "int32",
+      "description": "Year the unit is commissioned. Units: yyyy. Stored as integer (a year); GEM stores whole-number years. Source column: \"Start Year\"."
+    },
+    {
+      "name": "retirement_year",
+      "type": "int32",
+      "description": "Year the unit is taken offline. Units: yyyy. Stored as integer (a year); GEM stores whole-number years. Source column: \"Retirement Year\"."
+    },
+    {
+      "name": "planned_retirement",
+      "type": "string",
+      "description": "Indicates if the Retirement Year is planned or actual. Units: Y or N. 'Y' means Retirement Year is a planned future date for a unit still operating; 'N' means the unit has already retired and Retirement Year is the actual year it happened; null where GEM gives no Retirement Year at all. Source column: \"Planned Retirement\"."
+    },
+    {
+      "name": "cancellation_year",
+      "type": "int32",
+      "description": "Year the unit is cancelled. Units: yyyy. Stored as integer (a year); GEM stores whole-number years. Source column: \"Cancellation Year\"."
+    },
+    {
+      "name": "construction_start_date",
+      "type": "string",
+      "description": "Date that unit construction begins. Units: yyyy-mm-dd [when available]. Source column: \"Construction Start Date\"."
+    },
+    {
+      "name": "first_criticality_date",
+      "type": "string",
+      "description": "Date that the unit first achieves criticality. Units: yyyy-mm-dd [when available]. Source column: \"First Criticality Date\"."
+    },
+    {
+      "name": "first_grid_connection",
+      "type": "string",
+      "description": "Date that the unit first connects to the grid. Units: yyyy-mm-dd [when available]. Source column: \"First Grid Connection\"."
+    },
+    {
+      "name": "commercial_operation_date",
+      "type": "string",
+      "description": "Date that the unit begins commercial operation. Units: yyyy-mm-dd [when available]. Source column: \"Commercial Operation Date\"."
+    },
+    {
+      "name": "retirement_date",
+      "type": "string",
+      "description": "Date that the unit is retired. Units: yyyy-mm-dd [when available]. Source column: \"Retirement Date\"."
+    },
+    {
+      "name": "owner",
+      "type": "string",
+      "description": "The company(ies) that directly own(s) the unit. If percent ownership is known format is CompanyA [X%]; CompanyB [Y%]. Source column: \"Owner\"."
+    },
+    {
+      "name": "owner_name_in_local_language_script",
+      "type": "string",
+      "description": "Company name(s) of owner(s) in the locally used script. Left blank for local languages that use the Roman/Latin alphabet. Otherwise owner name(s) in local script included if possible. Source column: \"Owner Name in Local Language / Script\"."
+    },
+    {
+      "name": "operator",
+      "type": "string",
+      "description": "The company(ies) that operates the unit. Company that performs day-to-day operations and maintenance of the unit. Source column: \"Operator\"."
+    },
+    {
+      "name": "operator_name_in_local_language_script",
+      "type": "string",
+      "description": "Company name(s) of operator(s) in the locally used script. Left blank for local languages that use the Roman/Latin alphabet. Otherwise operator name(s) in local script included if possible. Source column: \"Operator Name in Local Language / Script\"."
+    },
+    {
+      "name": "reference_net_capacity_mw",
+      "type": "float64",
+      "description": "Net capacity of the unit for the reference period. Units: MW. Source column: \"Reference Net Capacity (MW)\"."
+    },
+    {
+      "name": "design_net_capacity_mw",
+      "type": "float64",
+      "description": "Net capacity of the unit as originally designed by the manufacturer. Units: MW. Source column: \"Design Net Capacity (MW)\"."
+    },
+    {
+      "name": "thermal_capacity_mwt",
+      "type": "float64",
+      "description": "Net capacity for heat transferred from nuclear fuel to coolant. Units: MWt. Source column: \"Thermal Capacity (MWt)\"."
+    },
+    {
+      "name": "data_center_ppa",
+      "type": "int32",
+      "description": "Indicates if the unit is connected to a data center through a power purchase agreement (PPA). Units: Y [else blank]. Stored as integer 1 where GEM flags the unit; null means not flagged (GEM's column is blank), not that GEM confirmed no data center PPA. Source column: \"Data Center PPA\"."
+    },
+    {
+      "name": "location_accuracy",
+      "type": "string",
+      "description": "Location is Approximate based by using nearest city or other information in research, or Location is Exact based on visibility on map or given in research. Units: approximate, exact. Source column: \"Location Accuracy\"."
+    },
+    {
+      "name": "city",
+      "type": "string",
+      "description": "City, town, or village where unit is located. Source column: \"City\"."
+    },
+    {
+      "name": "local_area_taluk_county",
+      "type": "string",
+      "description": "County/taluk where unit is located. Source column: \"Local Area (taluk, county)\"."
+    },
+    {
+      "name": "major_area_prefecture_district",
+      "type": "string",
+      "description": "Prefecture or district where unit is located. Source column: \"Major Area (prefecture, district)\"."
+    },
+    {
+      "name": "state_province",
+      "type": "string",
+      "description": "Subnational unit where unit is located. Source column: \"State/Province\"."
+    },
+    {
+      "name": "subregion",
+      "type": "string",
+      "description": "Subregion (using UN Population and Statistics definitions) where unit is located. Source column: \"Subregion\"."
+    },
+    {
+      "name": "region",
+      "type": "string",
+      "description": "Region (using UN Population and Statistics definitions) where unit is located. Source column: \"Region\"."
+    },
+    {
+      "name": "gem_location_id",
+      "type": "string",
+      "description": "GEM-generated ID unique for each project. Units: L100000500001 - L100000599999 for nuclear projects. Join key to the Global Energy Ownership Tracker's asset-level sheets and to other GEM trackers that share a location. Source column: \"GEM location ID\"."
+    },
+    {
+      "name": "gem_unit_id",
+      "type": "string",
+      "description": "GEM-generated ID unique for each unit. Units: G100000500001 - G100000599999 for nuclear units. Unique per row of this collection. Source column: \"GEM unit ID\"."
+    },
+    {
+      "name": "wiki_url",
+      "type": "string",
+      "description": "URL of corresponding GEM.wiki pages. Source column: \"Wiki URL\"."
+    },
+    {
+      "name": "reactor_group",
+      "type": "string",
+      "description": "Derived. Reactor Type (18 GEM values) grouped into 6 classes for a readable map legend: 'light water reactor' (pressurized water reactor, boiling water reactor, advanced boiling water reactor), 'heavy water reactor' (pressurized heavy water reactor, heavy water gas-cooled reactor, heavy water light water reactor, steam-generating heavy water reactor), 'gas-cooled reactor' (gas-cooled reactor, high temperature gas reactor), 'small modular reactor' (small modular reactor, microreactor), 'other advanced design' (light water graphite reactor, fast breeder reactor, liquid-metal-cooled fast reactor, fast neutron reactor, molten salt reactor, fusion), and 'unknown' (GEM's own 'unknown' value). Source column: \"Reactor Type\"."
+    },
+    {
+      "name": "start_era",
+      "type": "string",
+      "description": "Derived. Start Year grouped into: before 1990, 1990-1999, 2000-2009, 2010-2019, 2020-2029, 2030 or later, and 'no start year' where Start Year is null (announced, cancelled or shelved units mostly have none). Source column: \"Start Year\"."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point geometry (WKB, OGC:CRS84, longitude/latitude order) built from GEM's own coordinates. Source columns: \"Longitude\", \"Latitude\" (both dropped from this file)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax) of geometry; for a point it repeats the coordinates. Use it to filter by bounding box."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./nuclear.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Nuclear power units, GeoParquet (August 2026)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 113243,
+      "file:checksum": "122025cba9acc90c5c35e7d17eab9a29fa8dd233378687e5c68aa9b6e65d9cc00e80",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 1825,
+      "description": "GeoParquet 1.1, one point per nuclear reactor unit with every GEM column, snake_case names, a bbox covering column, zstd compression, Hilbert order."
+    },
+    "pmtiles": {
+      "href": "./nuclear.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Nuclear power units, PMTiles (August 2026)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1142556,
+      "file:checksum": "1220ad97960d845b75b885d7c568f7617bc0eb89d5fb0e7b29e41b7524407571b685",
+      "pmtiles:layers": [
+        "nuclear"
+      ],
+      "description": "Vector tiles of the same points, layer 'nuclear', with only the attributes the styles and popups need; the GeoParquet holds all columns."
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Development status",
+      "description": "Colour is GEM's status for each unit: operating, construction, pre-construction, announced, shelved, cancelled, retired or mothballed; faded colours mark the inferred shelved and cancelled classes. Size follows capacity in MW.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 3980,
+      "file:checksum": "1220fc70c21c17909a1ecea445dd209b2d309af887b88acfcf5602060b8e72b76de2"
+    },
+    "style-reactor-type": {
+      "href": "./styles/reactor-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Reactor type",
+      "description": "Colour is the unit's reactor type grouped into 6 classes: light water, heavy water, gas-cooled, small modular, other advanced design, and unknown. See AGENTS.md for the exact grouping of GEM's 18 reactor type values.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3228,
+      "file:checksum": "1220105feb01e3aa70cf1a6f7e0b5c6b391c17573d0df722ebad1b150b7805ca5586"
+    },
+    "style-capacity": {
+      "href": "./styles/capacity.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Capacity (MW)",
+      "description": "Darker, larger rose-to-crimson dots are bigger units on GEM's Capacity (MW) scale.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2942,
+      "file:checksum": "12201ec3c19ad3abc3974fd8e2911f491f4d91a67106ff53582ba2cd5151ce63e040"
+    },
+    "style-start-era": {
+      "href": "./styles/start-era.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Start year",
+      "description": "Dark-to-light colour runs from units that started before 1990 to those planned for 2030 or later; grey dots have no start year (mostly announced, cancelled or shelved units).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3231,
+      "file:checksum": "12204770b239f6576138fe8e163aeb7a5378b95e168f2a23e3ae5496fd78e2966231"
+    },
+    "style-retirement-year": {
+      "href": "./styles/retirement-year.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Retirement year",
+      "description": "Blue-to-pale dots are units with a Retirement Year, darkest for the earliest retirements and palest for retirements planned 2030 or later; grey dots have no Retirement Year (most units still operating or not yet built).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3870,
+      "file:checksum": "1220abeb85910a83c8eb44a4d6e2206f93ba06978f566656a3030035baee14822c5f"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 112495,
+      "file:checksum": "122011642b4b91759d3fcf960f7b6f11d564d9c2eee0a534ef042f7c5a10631989aa",
+      "description": "World map of the default style: nuclear power units coloured by development status."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Renewables and other power trackers"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/nuclear/collection.json",
+      "type": "application/json",
+      "title": "Nuclear power units: Global Nuclear Power Tracker, August 2026"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/nuclear.png",
+      "type": "image/png",
+      "title": "Nuclear power units: Global Nuclear Power Tracker, August 2026 icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://globalenergymonitor.org/projects/global-nuclear-power-tracker/",
+      "type": "text/html",
+      "title": "Global Nuclear Power Tracker, Global Energy Monitor (source page and download form)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./nuclear.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Nuclear power units, PMTiles (August 2026)",
+      "pmtiles:layers": [
+        "nuclear"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/nuclear/collection.json",
+      "type": "text/html",
+      "title": "Nuclear power units: Global Nuclear Power Tracker, August 2026 in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ]
+}

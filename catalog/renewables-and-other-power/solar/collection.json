@@ -1,0 +1,455 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "renewables-and-other-power/solar",
+  "title": "Utility-scale solar (phases): Global Solar Power Tracker, February 2026",
+  "description": "103,940 utility-scale (1 MW and above) solar phases from the [Global Solar Power Tracker](https://globalenergymonitor.org/projects/global-solar-power-tracker/) of [Global Energy Monitor](https://globalenergymonitor.org/), February 2026 release, in 214 countries and areas, at 94,491 project locations. GEM's tracker also publishes a separate, country-aggregated distributed-solar sheet alongside this facility-level utility-scale sheet; only the utility-scale sheet is mirrored here. Each row is one phase with GEM's status (operating 81,377, pre-construction 12,715, announced 3,092, construction 2,844, cancelled 1,401, shelved - inferred 2 y 1,118, cancelled - inferred 4 y 859, shelved 470, retired 46, mothballed 18), capacity in MW, capacity rating convention, technology type, start year, owners and operators, at GEM's own coordinates. License: CC BY 4.0 from GEM, with a caveat GEM states itself: rows with a TransitionZero ID were partly sourced under CC BY-NC 4.0, and rows with a wiki-solar ID from a proprietary dataset. They are flagged per row (`transitionzero_sourced`, `wikisolar_sourced`) so commercial users can exclude them. Read [AGENTS.md](AGENTS.md) before querying, especially the licensing and status notes.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "solar",
+    "utility-scale solar",
+    "photovoltaic",
+    "PV",
+    "solar thermal",
+    "solar power",
+    "renewable energy",
+    "energy infrastructure",
+    "Global Energy Monitor",
+    "Global Solar Power Tracker"
+  ],
+  "providers": [
+    {
+      "name": "Global Energy Monitor",
+      "description": "Non-profit research organization that builds the Global Energy Monitor trackers, asset-level databases of energy infrastructure researched from government, company and media sources and checked by regional researchers. Producer and licensor of all data here.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://globalenergymonitor.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes the GEM tracker releases as cloud-native GeoParquet and PMTiles with documentation and map styles. Converts formats, builds point geometry from GEM's own coordinates and renames columns to snake_case; adds no records and changes no values.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-energy-monitor-catalog"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -175.3292,
+          -53.1502,
+          179.2125,
+          68.3784
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-02-01T00:00:00Z",
+          "2026-02-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T14:41:12Z",
+  "gem:release": "February 2026",
+  "gem:source_file": "Global-Solar-Power-Tracker-February-2026.xlsx",
+  "table:primary_geometry": "geometry",
+  "table:row_count": 103940,
+  "table:columns": [
+    {
+      "name": "date_last_researched",
+      "type": "string",
+      "description": "Date that this project was last researched by the researcher. Units: yyyy/mm/dd. Source column: \"Date Last Researched\"."
+    },
+    {
+      "name": "country_area",
+      "type": "string",
+      "description": "Country or area the project is located in (Unabbreviated). Source column: \"Country/Area\"."
+    },
+    {
+      "name": "project_name",
+      "type": "string",
+      "description": "Commonly used name. Source column: \"Project Name\"."
+    },
+    {
+      "name": "phase_name",
+      "type": "string",
+      "description": "Common name of the project phase. Source column: \"Phase Name\"."
+    },
+    {
+      "name": "project_name_in_local_language_script",
+      "type": "string",
+      "description": "Commonly used name in the locally used script. Source column: \"Project Name in Local Language / Script\"."
+    },
+    {
+      "name": "other_name_s",
+      "type": "string",
+      "description": "Alternative names, including the name in local script. Source column: \"Other Name(s)\"."
+    },
+    {
+      "name": "capacity_mw",
+      "type": "float64",
+      "description": "Nameplate capacity, or best available data, of the phase in megawatts rounded to its nearest tenth. Units: Megawatt (MW). Source column: \"Capacity (MW)\"."
+    },
+    {
+      "name": "capacity_rating",
+      "type": "string",
+      "description": "The reported capacity rating, unknown selected if not provided. Units: MWac, MWp/dc, unknown. Source column: \"Capacity Rating\"."
+    },
+    {
+      "name": "technology_type",
+      "type": "string",
+      "description": "If the solar installation uses PV (Photovoltaic) technology to create a current or uses heat from the sun to run a turbine. Units: PV, Solar Thermal, Assumed PV. Source column: \"Technology Type\"."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "description": "see rows 20-27 above. Units: see above. Source column: \"Status\"."
+    },
+    {
+      "name": "start_year",
+      "type": "int32",
+      "description": "Year the project is or is expected to be commissioned. Units: yyyy. Stored as integer (a year); GEM stores whole-number years. Source column: \"Start year\"."
+    },
+    {
+      "name": "retired_year",
+      "type": "int32",
+      "description": "Year the plant is or is expected to be taken offline. Units: yyyy. Stored as integer (a year); GEM stores whole-number years. Source column: \"Retired year\"."
+    },
+    {
+      "name": "operator",
+      "type": "string",
+      "description": "The company that operates the project. Source column: \"Operator\"."
+    },
+    {
+      "name": "operator_name_in_local_language_script",
+      "type": "string",
+      "description": "Company name that operates the project in the locally used script. Source column: \"Operator Name in Local Language / Script\"."
+    },
+    {
+      "name": "owner",
+      "type": "string",
+      "description": "The company that directly owns the plant. Source column: \"Owner\"."
+    },
+    {
+      "name": "owner_name_in_local_language_script",
+      "type": "string",
+      "description": "Company name that directly owns the project in the locally used script. Source column: \"Owner Name in Local Language / Script\"."
+    },
+    {
+      "name": "hydrogen",
+      "type": "int32",
+      "description": "True if a project phase is dedicated for green hydrogen production. Units: True, blank. Stored as integer 1 where GEM flags the phase; null means not flagged (GEM's column is blank), not that GEM confirmed no hydrogen production. Source column: \"Hydrogen\"."
+    },
+    {
+      "name": "associated_storage",
+      "type": "int32",
+      "description": "True if a project phase has existing or planned co-located storage. Units: True, blank. Stored as integer 1 where GEM flags the phase; null means not flagged, not that GEM confirmed no storage. Source column: \"Associated Storage\"."
+    },
+    {
+      "name": "location_accuracy",
+      "type": "string",
+      "description": "Location is Approximate based on using nearest city or other information in data sources, or Location is Exact when explicitly provided in data source. Units: approximate, exact. GEM's sheet holds a capitalised duplicate, \"Approximate\", alongside \"approximate\"; both are kept verbatim as separate values rather than merged, since the house rule here is to change no values. Source column: \"Location accuracy\"."
+    },
+    {
+      "name": "city",
+      "type": "string",
+      "description": "City, town, village, or township (China) where project is located. Source column: \"City\"."
+    },
+    {
+      "name": "local_area_taluk_county",
+      "type": "string",
+      "description": "County, taluk, or district (China) where project is located. Source column: \"Local area (taluk, county)\"."
+    },
+    {
+      "name": "major_area_prefecture_district",
+      "type": "string",
+      "description": "Prefecture, district, or municipality (China) where project is located. Source column: \"Major area (prefecture, district)\"."
+    },
+    {
+      "name": "state_province",
+      "type": "string",
+      "description": "Subnational unit where project is located. Source column: \"State/Province\"."
+    },
+    {
+      "name": "subregion",
+      "type": "string",
+      "description": "Subregion location based on United Nations definition. Source column: \"Subregion\"."
+    },
+    {
+      "name": "region",
+      "type": "string",
+      "description": "Region location based on United Nations definition. Source column: \"Region\"."
+    },
+    {
+      "name": "gem_location_id",
+      "type": "string",
+      "description": "GEM generated ID unique for each project. Units: L1+11 digits. Join key to the Global Energy Ownership Tracker's asset-level sheets and to other GEM trackers that share a location. Source column: \"GEM location ID\"."
+    },
+    {
+      "name": "gem_phase_id",
+      "type": "string",
+      "description": "GEM generated ID unique for each phase. Units: G1+11 digits. Unique per row of this collection. Source column: \"GEM phase ID\"."
+    },
+    {
+      "name": "other_ids_location",
+      "type": "string",
+      "description": "Location identifier from external datasets. A record whose Other IDs (location) or Other IDs (unit/phase) holds a TransitionZero ID (text \"TZ:\") or a wiki-solar ID (text \"WKSL:\") is flagged by the derived transitionzero_sourced and wikisolar_sourced columns; see their descriptions and AGENTS.md. Source column: \"Other IDs (location)\"."
+    },
+    {
+      "name": "other_ids_unit_phase",
+      "type": "string",
+      "description": "Unit or Phase identifier from external datasets. A record whose Other IDs (location) or Other IDs (unit/phase) holds a TransitionZero ID (text \"TZ:\") or a wiki-solar ID (text \"WKSL:\") is flagged by the derived transitionzero_sourced and wikisolar_sourced columns; see their descriptions and AGENTS.md. Source column: \"Other IDs (unit/phase)\"."
+    },
+    {
+      "name": "wiki_url",
+      "type": "string",
+      "description": "URL of existing, footnoted factsheet GEM.wiki page. Source column: \"Wiki URL\"."
+    },
+    {
+      "name": "transitionzero_sourced",
+      "type": "bool",
+      "description": "Derived. True when the record's Other IDs (location) or Other IDs (unit/phase) holds a TransitionZero ID (the text \"TZ:\"). GEM states such records were partially or fully sourced from the TransitionZero Solar Asset Mapper, August 2025, distributed under CC BY-NC 4.0, quoted verbatim in AGENTS.md. Not a GEM column. Source columns: \"Other IDs (location)\", \"Other IDs (unit/phase)\"."
+    },
+    {
+      "name": "wikisolar_sourced",
+      "type": "bool",
+      "description": "Derived. True when the record's Other IDs (location) or Other IDs (unit/phase) holds a wiki-solar ID (the text \"WKSL:\"). GEM states such records were partially or fully sourced from the wiki-solar.org April 2023 proprietary dataset, quoted verbatim in AGENTS.md. Not a GEM column. Source columns: \"Other IDs (location)\", \"Other IDs (unit/phase)\"."
+    },
+    {
+      "name": "third_party_source",
+      "type": "string",
+      "description": "Derived, for map styling only: 'transitionzero' or 'wikisolar' when exactly one of the two flags above is set, 'both' when both are, 'none' when neither is (GEM's own research only). Carries the same meaning as transitionzero_sourced/wikisolar_sourced, just as one field. Source columns: \"transitionzero_sourced\", \"wikisolar_sourced\"."
+    },
+    {
+      "name": "start_era",
+      "type": "string",
+      "description": "Derived. start_year grouped into: before 1990, 1990-1999, 2000-2009, 2010-2019, 2020-2026, 2027 or later, and 'no start year' where start_year is null. Mixes realised and planned starts; check status. Source column: \"Start year\"."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point geometry (WKB, OGC:CRS84, longitude/latitude order) built from GEM's own coordinates. Source columns: \"Longitude\", \"Latitude\" (both dropped from this file)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax) of geometry; for a point it repeats the coordinates. Use it to filter by bounding box."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./solar.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Utility-scale solar phases, GeoParquet (February 2026)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 6453834,
+      "file:checksum": "12201cbd5a84ec43a4db10ae04ab3ee4823c99c555cb2a57cad771bc6d0f2199f268",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 103940,
+      "description": "GeoParquet 1.1, one point per utility-scale solar phase with every GEM column, snake_case names, a bbox covering column, zstd compression, Hilbert order."
+    },
+    "pmtiles": {
+      "href": "./solar.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Utility-scale solar phases, PMTiles (February 2026)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 28786902,
+      "file:checksum": "1220d5bd18dd21571fbd294443f48055fa6cf860c333500e2e814f6233d0c17ce3e2",
+      "pmtiles:layers": [
+        "solar"
+      ],
+      "description": "Vector tiles of the same points, layer 'solar', with only the attributes the styles and popups need; the GeoParquet holds all columns."
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Development status",
+      "description": "Colour is GEM's status for each utility-scale phase: operating, construction, pre-construction, announced, shelved, cancelled, retired or mothballed; faded colours mark the inferred shelved and cancelled classes. Size follows capacity in MW.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 3954,
+      "file:checksum": "12204e8fb7b574de0281d7227b51c641bc8b44fc11701fa3689434c9b85fce9c72c7"
+    },
+    "style-capacity": {
+      "href": "./styles/capacity.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Capacity (MW)",
+      "description": "Darker, larger yellow-to-red dots are bigger phases on GEM's Capacity (MW) scale.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3887,
+      "file:checksum": "12206b6bd62c86d81b577fc961587975603edd752b9523e76dbffc7ea4d864aadf03"
+    },
+    "style-technology": {
+      "href": "./styles/technology.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Technology type",
+      "description": "Blue dots use photovoltaic (PV) cells, pale blue dots are assumed PV where GEM found no technology stated, and orange dots are solar thermal.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2802,
+      "file:checksum": "12208ff2656c4f9a16d4cac56d722dc6592b5ec331cfa3f7f5218d60d86620fd14c0"
+    },
+    "style-capacity-rating": {
+      "href": "./styles/capacity-rating.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Capacity rating convention",
+      "description": "Which capacity convention GEM reports: MWac (grid-tied AC), MWp/dc (panel DC/peak rating) or unknown where GEM could not tell. The two conventions are not directly comparable.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2801,
+      "file:checksum": "122005bfe6ebda4f2701203cbedeee1c41cac16a51277d3ccee431069fbab5d0f577"
+    },
+    "style-start-era": {
+      "href": "./styles/start-era.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Start year",
+      "description": "Dark-to-light colour runs from phases that started before 1990 to those planned for 2027 or later; grey dots have no start year (cancelled or shelved phases rarely carry one).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3209,
+      "file:checksum": "1220e839bfc335fe1a33ce18ee054cca388606449531b362cc58148684b52ce9ef56"
+    },
+    "style-third-party-source": {
+      "href": "./styles/third-party-source.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Third-party sourced rows (licensing)",
+      "description": "Red dots carry a TransitionZero ID (CC BY-NC 4.0), purple dots a wiki-solar ID (proprietary), and magenta dots both; pale grey dots are sourced by GEM alone. See AGENTS.md before any commercial use.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3059,
+      "file:checksum": "1220548438b7bc905427c8c0534f9944910346b11eed3acf818668d48993f41eecfd"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 221652,
+      "file:checksum": "1220a8e8bed9890bb2d39b2ce5ed825aeab66ac4e03e18a43607276f38493dd76783",
+      "description": "World map of the default style: utility-scale solar phases coloured by development status."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Renewables and other power trackers"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/solar/collection.json",
+      "type": "application/json",
+      "title": "Utility-scale solar (phases): Global Solar Power Tracker, February 2026"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/solar.png",
+      "type": "image/png",
+      "title": "Utility-scale solar (phases): Global Solar Power Tracker, February 2026 icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://globalenergymonitor.org/projects/global-solar-power-tracker/",
+      "type": "text/html",
+      "title": "Global Solar Power Tracker, Global Energy Monitor (source page and download form)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./solar.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Utility-scale solar phases, PMTiles (February 2026)",
+      "pmtiles:layers": [
+        "solar"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/solar/collection.json",
+      "type": "text/html",
+      "title": "Utility-scale solar (phases): Global Solar Power Tracker, February 2026 in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "related",
+      "href": "https://globalenergymonitor.org/renewables-and-other-power",
+      "type": "text/html",
+      "title": "Renewables and Other Power"
+    },
+    {
+      "rel": "related",
+      "href": "https://www.gem.wiki/Global_Solar_Power_Tracker_Methodology",
+      "type": "text/html",
+      "title": "Global Solar Power Tracker Methodology"
+    }
+  ]
+}

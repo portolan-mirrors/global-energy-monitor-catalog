@@ -1,0 +1,87 @@
+{
+  "version": 8,
+  "name": "Onshore or offshore",
+  "metadata": {
+    "description": "Whether a field sits predominantly on land or offshore; a small number are not stated."
+  },
+  "sources": {
+    "fields": {
+      "type": "vector",
+      "url": "pmtiles://../oil-gas-extraction.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "fields-onoff",
+      "type": "circle",
+      "source": "fields",
+      "source-layer": "oil-gas-extraction",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "onshore_offshore"
+          ],
+          "onshore",
+          "#8a5a2b",
+          "offshore",
+          "#c9a227",
+          "unknown",
+          "#d9cdb4",
+          "#d8cbb0"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.96,
+          3,
+          1.6,
+          6,
+          3.0,
+          10,
+          6.0
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "onshore_offshore"
+          ],
+          "onshore",
+          "rgba(255,255,255,0.85)",
+          "offshore",
+          "rgba(20,20,20,0.6)",
+          "unknown",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

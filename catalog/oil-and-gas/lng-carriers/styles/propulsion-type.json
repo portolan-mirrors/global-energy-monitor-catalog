@@ -1,0 +1,115 @@
+{
+  "version": 8,
+  "name": "LNG carriers by propulsion type, at their build shipyard",
+  "metadata": {
+    "portolan:collection": "lng-carriers"
+  },
+  "sources": {
+    "lng-carriers": {
+      "type": "vector",
+      "url": "pmtiles://../lng-carriers.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "vessels",
+      "type": "circle",
+      "source": "lng-carriers",
+      "source-layer": "lng-carriers",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "propulsion_type"
+          ],
+          "X-DF",
+          "#073642",
+          "DFDE",
+          "#0a3d4a",
+          "steam",
+          "#0f4c5c",
+          "ME-GA",
+          "#268bd2",
+          "ME-GI",
+          "#2aa198",
+          "SSD",
+          "#1a6e6e",
+          "steam reheat",
+          "#8a6d1f",
+          "STaGE",
+          "#b58900",
+          "prismatic conventional DFDE",
+          "#d4a017",
+          "prismatic small-scale DFDE",
+          "#cb4b16",
+          "#c6c2b6"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          2.0,
+          5,
+          4.0,
+          9,
+          6.0,
+          12,
+          8.0
+        ],
+        "circle-opacity": 0.82,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "propulsion_type"
+          ],
+          "X-DF",
+          "rgba(255,255,255,0.85)",
+          "DFDE",
+          "rgba(255,255,255,0.85)",
+          "steam",
+          "rgba(255,255,255,0.85)",
+          "ME-GA",
+          "rgba(20,20,20,0.6)",
+          "ME-GI",
+          "rgba(20,20,20,0.6)",
+          "SSD",
+          "rgba(255,255,255,0.85)",
+          "steam reheat",
+          "rgba(255,255,255,0.85)",
+          "STaGE",
+          "rgba(20,20,20,0.6)",
+          "prismatic conventional DFDE",
+          "rgba(20,20,20,0.6)",
+          "prismatic small-scale DFDE",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

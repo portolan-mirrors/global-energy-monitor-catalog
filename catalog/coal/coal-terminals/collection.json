@@ -1,0 +1,373 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "coal/coal-terminals",
+  "title": "Coal terminals: Global Coal Terminals Tracker, December 2024",
+  "description": "521 coal terminal units or phases from the [Global Coal Terminals Tracker](https://globalenergymonitor.org/projects/global-coal-terminals-tracker/) of [Global Energy Monitor](https://globalenergymonitor.org/), December 2024 release: terminals of 1 million tonnes capacity or more, grouped into 468 terminals in 46 countries and areas. GEM's tracker catalogues import, export and domestic coal terminals worldwide, including each terminal's capacity and development status; GEM documents its inclusion criteria and research process on the tracker page. Each row carries GEM's status (Operating 369, Cancelled 54, Proposed 40, Retired 21, Construction 20, Shelved 13, Mothballed 4), terminal type (export, import, domestic, or a combination), product type, capacity in Mt and location accuracy, at GEM's own coordinates. Open it in the [data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/coal/coal-terminals/collection.json). Read [AGENTS.md](AGENTS.md) before querying, especially the notes on sentinel values and the two rows with no coordinates. Licensed CC BY 4.0. Cite Global Energy Monitor.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "coal terminal",
+    "coal export terminal",
+    "coal import terminal",
+    "coal port",
+    "bulk terminal",
+    "coal",
+    "coal trade",
+    "energy infrastructure",
+    "Global Energy Monitor",
+    "Global Coal Terminals Tracker"
+  ],
+  "providers": [
+    {
+      "name": "Global Energy Monitor",
+      "description": "Non-profit research organization that builds the Global Energy Monitor trackers, asset-level databases of energy infrastructure researched from government, company and media sources and checked by regional researchers. Producer and licensor of all data here.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://globalenergymonitor.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes the GEM tracker releases as cloud-native GeoParquet and PMTiles with documentation and map styles. Converts formats, builds point geometry from GEM's own coordinates and renames columns to snake_case; adds no records and changes no values.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-energy-monitor-catalog"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -149.43046,
+          -43.606064,
+          179.367137,
+          72.848721
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2024-12-01T00:00:00Z",
+          "2024-12-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T14:47:09Z",
+  "gem:release": "December 2024",
+  "gem:source_file": "Global-Coal-Terminals-Tracker-December-2024.xlsx",
+  "table:primary_geometry": "geometry",
+  "table:row_count": 521,
+  "table:columns": [
+    {
+      "name": "coal_terminal_name",
+      "type": "string",
+      "description": "GEM's About sheet does not define this column. It holds the terminal's primary name. Source column: \"Coal Terminal Name\"."
+    },
+    {
+      "name": "coal_terminal_name_detail_or_other",
+      "type": "string",
+      "description": "GEM's About sheet does not define this column. It holds a secondary name, alias or detail GEM records for the terminal, where one exists. Source column: \"Coal Terminal Name (detail or other)\"."
+    },
+    {
+      "name": "parent_port_name",
+      "type": "string",
+      "description": "GEM's About sheet does not define this column. It holds the name of the port the terminal sits within, as GEM gives it. Source column: \"Parent Port Name\"."
+    },
+    {
+      "name": "wiki_url",
+      "type": "string",
+      "description": "GEM's About sheet does not define this column. It holds a URL on GEM.wiki with background and references (About sheet Note 3). Source column: \"Wiki URL\"."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "description": "GEM's Status Definitions (About sheet): Proposed: Projects announced or in planning, but not yet under physical construction., Construction: Projects where physical construction has begun., Shelved: Projects officially shelved by a sponsor, or that show no activity over a period of 2 years., Cancelled: Projects officially cancelled by a sponsor, or that show no activity over a period of 4 years., Operating: Terminals that have been formally commissioned or that have entered commercial operation., Mothballed: Terminals that have been deactivated or put into an inactive state but are not retired., Retired: Terminals that have been permanently shut down. Source column: \"Status\"."
+    },
+    {
+      "name": "project_type",
+      "type": "string",
+      "description": "GEM's About sheet does not define this column. The only value in this release is \"Expansion\", flagging an expansion of an existing terminal. Null means GEM did not flag the row, not that GEM confirmed a new terminal. Source column: \"Project Type\"."
+    },
+    {
+      "name": "owner",
+      "type": "string",
+      "description": "GEM's About sheet does not define this column. It holds the company or companies GEM records as owner, as free text. Source column: \"Owner\"."
+    },
+    {
+      "name": "capacity_mt",
+      "type": "float64",
+      "description": "Capacity in Mt (GEM's Units section defines Mt as \"Million tonnes\"). GEM's own sentinel \"*\" (see AGENTS.md) marks capacity not reported and becomes NULL here. Source column: \"Capacity (Mt)\"."
+    },
+    {
+      "name": "product_type",
+      "type": "string",
+      "description": "GEM's About sheet does not define this column. It holds what the terminal moves: Coal, All Cargo (coal plus other bulk cargo) or Dry Bulk. Source column: \"Product Type\"."
+    },
+    {
+      "name": "terminal_type",
+      "type": "string",
+      "description": "GEM's About sheet does not define this column. It holds which trade flows the terminal serves (Exports, Imports, Domestic), comma-separated where more than one applies. The same combination is sometimes written in a different word order or with a trailing comma or space. See the derived terminal_type_combo column for a normalized version used for styling. Source column: \"Terminal Type\"."
+    },
+    {
+      "name": "start_year",
+      "type": "float64",
+      "description": "GEM's About sheet does not define this column. It holds the year the terminal started or is planned to start. Source column: \"Start Year\"."
+    },
+    {
+      "name": "retired_year",
+      "type": "float64",
+      "description": "GEM's About sheet does not define this column. It holds the year the terminal retired, where GEM records one. Source column: \"Retired Year\"."
+    },
+    {
+      "name": "location",
+      "type": "string",
+      "description": "GEM's About sheet does not define this column. It holds the place name GEM gives for the terminal. Source column: \"Location\"."
+    },
+    {
+      "name": "state_province",
+      "type": "string",
+      "description": "GEM's About sheet does not define this column. It holds the state or province name GEM gives for the terminal. Source column: \"State/Province\"."
+    },
+    {
+      "name": "country_area",
+      "type": "string",
+      "description": "GEM's About sheet does not define this column. It holds the country or area name GEM gives for the terminal. Source column: \"Country/Area\"."
+    },
+    {
+      "name": "subregion",
+      "type": "string",
+      "description": "GEM's About sheet does not define this column. It holds a subregion name such as \"Eastern Asia\". Source column: \"Subregion\"."
+    },
+    {
+      "name": "region",
+      "type": "string",
+      "description": "GEM's About sheet does not define this column. It holds a region name such as \"Asia\". Source column: \"Region\"."
+    },
+    {
+      "name": "location_accuracy",
+      "type": "string",
+      "description": "GEM's About sheet does not define this column. It holds whether the coordinates are Exact or Approximate. Source column: \"Location Accuracy\"."
+    },
+    {
+      "name": "coal_source",
+      "type": "string",
+      "description": "GEM's About sheet does not define this column. It holds the country or countries GEM records as the source of coal the terminal handles, as free text. A literal \"-\" (5 rows) is GEM's own sentinel for unknown within this text column and is kept verbatim. This mirror changes no values in text columns. Source column: \"Coal Source\"."
+    },
+    {
+      "name": "gem_terminal_id",
+      "type": "string",
+      "description": "GEM's About sheet does not define this column. It identifies the whole terminal and repeats across every unit or phase row of that terminal. Source column: \"GEM Terminal ID\"."
+    },
+    {
+      "name": "gem_unit_phase_id",
+      "type": "string",
+      "description": "GEM's About sheet does not define this column. It is unique per row of this collection. Source column: \"GEM Unit/Phase ID\"."
+    },
+    {
+      "name": "terminal_type_combo",
+      "type": "string",
+      "description": "Derived. Normalizes \"Terminal Type\": splits the comma-separated value, trims whitespace, drops empty parts, removes duplicates and sorts the remaining parts alphabetically, so combinations written in a different word order or with stray punctuation collapse to one value. Used for map styling. Null where Terminal Type is null or GEM's own sentinel \"-\". Source column: \"Terminal Type\"."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point geometry (WKB, OGC:CRS84, longitude/latitude order) built from GEM's own coordinates. NULL for rows where GEM recorded the sentinel \"-\" instead of a coordinate (kept so the row count matches GEM's workbook). Source columns: \"Longitude\", \"Latitude\" (both dropped from this file)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax) of geometry. For a point it repeats the coordinates. NULL where geometry is NULL. Use it to filter by bounding box."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./coal-terminals.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Coal terminals, GeoParquet (December 2024)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 53884,
+      "file:checksum": "122089de2c648c7c9ce8f5a5eb05b7e723921abae272bf0ea34d57a570824a3cacb4",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 521,
+      "description": "GeoParquet 1.1, one point per coal terminal unit or phase with every GEM column, snake_case names, a bbox covering column, zstd compression, Hilbert order. 2 rows carry NULL geometry and NULL bbox (see AGENTS.md)."
+    },
+    "pmtiles": {
+      "href": "./coal-terminals.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Coal terminals, PMTiles (December 2024)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 260647,
+      "file:checksum": "12208d958c387a42fb4e3b48ce16e1b99804e54b310ce33d7f45b6dc4cff3416c114",
+      "pmtiles:layers": [
+        "coal-terminals"
+      ],
+      "description": "Vector tiles of the same points, layer 'coal-terminals', with only the attributes the styles and popups need. The GeoParquet holds all columns. The 2 rows with no coordinates are not in the tiles."
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Development status",
+      "description": "Gold marks operating terminals. Shades of steel grey-blue to near-black mark construction, proposed, shelved, cancelled, retired and mothballed terminals. Size follows capacity in Mt.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 3469,
+      "file:checksum": "122046a45d911c3ac51c165b81a4a46e6278486122e9b04006d47cf9de574ee27d34"
+    },
+    "style-terminal-type": {
+      "href": "./styles/terminal-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Terminal type (export, import, domestic)",
+      "description": "Colour is the normalized set of trade flows the terminal serves (terminal_type_combo): export, import, domestic, or a combination of two or three.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3383,
+      "file:checksum": "122059d0b4dcc896f8c8914694eba9b271770ea8f1c1680e6bfc25d810044a87480a"
+    },
+    "style-product-type": {
+      "href": "./styles/product-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Product type",
+      "description": "Near-black marks terminals that move Coal, grey marks All Cargo (coal plus other bulk cargo) and light grey marks Dry Bulk.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2882,
+      "file:checksum": "1220e61c9d260eb5dc917937d66ec21d33245f08cc203ed3659618aec31ce8d584f1"
+    },
+    "style-capacity": {
+      "href": "./styles/capacity.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Capacity (million tonnes)",
+      "description": "Darker, larger dots are bigger terminals on GEM's Capacity (Mt) scale. A separate light warm-grey dot marks terminals with no capacity reported.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3974,
+      "file:checksum": "1220f27d16450ee791be9fce40433b10affe812685674712a712bab7bf7b627f39b8"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 99338,
+      "file:checksum": "12208007a612a09c5edde15d95880f9ae23d4454beae2b6192d17c47b3203a1e8f00",
+      "description": "World map of the default style: coal terminals coloured by development status, gold marking operating terminals."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Coal trackers"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/coal/coal-terminals/collection.json",
+      "type": "application/json",
+      "title": "Coal terminals: Global Coal Terminals Tracker, December 2024"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/coal-terminals.png",
+      "type": "image/png",
+      "title": "Coal terminals: Global Coal Terminals Tracker, December 2024 icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://globalenergymonitor.org/projects/global-coal-terminals-tracker/",
+      "type": "text/html",
+      "title": "Global Coal Terminals Tracker, Global Energy Monitor (source page and download form)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./coal-terminals.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Coal terminals, PMTiles (December 2024)",
+      "pmtiles:layers": [
+        "coal-terminals"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/coal/coal-terminals/collection.json",
+      "type": "text/html",
+      "title": "Coal terminals: Global Coal Terminals Tracker, December 2024 in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "related",
+      "href": "https://globalenergymonitor.org/coal",
+      "type": "text/html",
+      "title": "Coal theme, Global Energy Monitor"
+    },
+    {
+      "rel": "related",
+      "href": "https://www.gem.wiki",
+      "type": "text/html",
+      "title": "GEM.Wiki"
+    }
+  ]
+}

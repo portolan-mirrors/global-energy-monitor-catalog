@@ -75,7 +75,7 @@ def main() -> int:
                 elif remote != path.read_bytes():
                     errors.append(f"{rel}: published copy differs from main")
 
-    for coll_path in sorted(catalog.glob("*/collection.json")):
+    for coll_path in sorted(catalog.rglob("collection.json")):
         coll = json.loads(coll_path.read_text())
         for key, asset in coll.get("assets", {}).items():
             href = asset.get("href", "")

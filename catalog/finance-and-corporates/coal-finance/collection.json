@@ -1,0 +1,664 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "finance-and-corporates/coal-finance",
+  "title": "Coal project finance (financier rows): Global Coal Project Finance Tracker, August 2026",
+  "description": "6,745 financier/transaction/unit rows from the [Global Coal Project Finance Tracker](https://globalenergymonitor.org/projects/global-coal-project-finance-tracker/) of [Global Energy Monitor](https://globalenergymonitor.org/), August 2026 release: financial transactions to coal-fired power units since January 2010, at 2,848 units of 1,283 plants in 91 countries and areas. GEM tracks only financing earmarked for a coal-fired power project, not a lender's general corporate financing, and the tracker excludes Chinese coal-fired power stations because GEM has no public financing data for them. Each row names one financier's part in one transaction for one unit, with GEM's plant status (operating 4,650, cancelled 902, construction 353, pre-permit 242, announced 194, permitted 146, shelved 118, retired 90, mothballed 37, pre-construction 13), financing status, financing instrument, combustion technology, and the financier's own share of the transaction, at GEM's own coordinates. Joins to the power-plants collection by gem_unit_phase_id, matched 99.8% in this release. Read [AGENTS.md](AGENTS.md) before querying, especially the notes on repeated totals and case-duplicate categories. Licensed CC BY 4.0; cite Global Energy Monitor.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "coal finance",
+    "project finance",
+    "coal power",
+    "coal plant",
+    "lending",
+    "bonds",
+    "equity",
+    "energy finance",
+    "financial institutions",
+    "energy infrastructure",
+    "Global Energy Monitor",
+    "Global Coal Project Finance Tracker"
+  ],
+  "providers": [
+    {
+      "name": "Global Energy Monitor",
+      "description": "Non-profit research organization that builds the Global Energy Monitor trackers, asset-level databases of energy infrastructure researched from government, company and media sources and checked by regional researchers. Producer and licensor of all data here.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://globalenergymonitor.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes the GEM tracker releases as cloud-native GeoParquet and PMTiles with documentation and map styles. Converts formats, builds point geometry from GEM's own coordinates and renames columns to snake_case; adds no records and changes no values.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-energy-monitor-catalog"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -151.661459,
+          -51.546015,
+          173.854552,
+          68.809724
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-08-01T00:00:00Z",
+          "2026-08-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T14:43:04Z",
+  "gem:release": "August 2026",
+  "gem:source_file": "Global Coal Project Finance Tracker_August 2026_Global Energy Monitor.xlsx",
+  "table:primary_geometry": "geometry",
+  "table:row_count": 6745,
+  "table:columns": [
+    {
+      "name": "financier",
+      "type": "string",
+      "description": "The organization that provided this financing. Source column: \"Financier\"."
+    },
+    {
+      "name": "financier_public_or_private",
+      "type": "string",
+      "description": "Whether the financier is public, private, both, or unknown. Source column: \"Financier Public or Private\"."
+    },
+    {
+      "name": "financier_type",
+      "type": "string",
+      "description": "GEM's category for the financier, such as a government policy institution or a commercial bank. Source column: \"Financier Type\"."
+    },
+    {
+      "name": "domestic_international",
+      "type": "string",
+      "description": "Whether the financier is domestic or international to the plant's country. Source column: \"Domestic/International\"."
+    },
+    {
+      "name": "financier_country_area",
+      "type": "string",
+      "description": "The financier's home country or area. Source column: \"Financier Country/Area\"."
+    },
+    {
+      "name": "advisor",
+      "type": "string",
+      "description": "The financial advisor on this transaction, if GEM found one. Source column: \"Advisor\"."
+    },
+    {
+      "name": "type_of_finance",
+      "type": "string",
+      "description": "The financing instrument, such as a loan, a bond, or an equity stake. GEM's sheet holds several lowercase duplicates (\"bond\", \"equity\", \"reFinancing loan\", \"reFinancing bond\", \"unknown\") alongside capitalized forms; all are kept verbatim. See type_of_finance_norm for a case-normalized version used in map styles. Source column: \"Type of Finance\"."
+    },
+    {
+      "name": "type_of_finance_norm",
+      "type": "string",
+      "description": "Derived. Type of Finance, case-normalized: every spelling that differs from another only by letter case is mapped to whichever spelling has more rows this release. Used for map legends and grouping. Source column: \"Type of Finance\"."
+    },
+    {
+      "name": "equity_partnership",
+      "type": "string",
+      "description": "The ownership structure for an equity deal, such as a joint venture or a BOOT contract. Source column: \"Equity Partnership\"."
+    },
+    {
+      "name": "units_included",
+      "type": "string",
+      "description": "Which units of the plant this transaction covers, as GEM recorded it. Source column: \"Units Included\"."
+    },
+    {
+      "name": "financing_status",
+      "type": "string",
+      "description": "Whether the deal is closed, still being arranged, or stopped. GEM's sheet holds a lowercase duplicate, \"unknown\", alongside \"Unknown\"; both are kept verbatim. See financing_status_norm for a case-normalized version used in map styles. Source column: \"Financing Status\"."
+    },
+    {
+      "name": "financing_status_norm",
+      "type": "string",
+      "description": "Derived. Financing Status, case-normalized: every spelling that differs from another only by letter case is mapped to whichever spelling has more rows this release. Used for map legends and grouping. Source column: \"Financing Status\"."
+    },
+    {
+      "name": "repaid",
+      "type": "string",
+      "description": "Whether the loan has been repaid, where GEM tracked that. Source column: \"Repaid?\"."
+    },
+    {
+      "name": "close_date",
+      "type": "string",
+      "description": "The date the deal closed, as GEM recorded it. Dates are not in one format: some are DD/MM/YYYY, others are a full timestamp. Source column: \"Close Date\"."
+    },
+    {
+      "name": "close_year",
+      "type": "int32",
+      "description": "The year the deal closed. Text \"Unknown\" is kept in the companion close_year_text column. Source column: \"Close Year\". Stored as integer (a year)."
+    },
+    {
+      "name": "close_year_text",
+      "type": "string",
+      "description": "Text kept verbatim where close_year is not numeric (65 row(s) this release). Source column: \"Close Year\"."
+    },
+    {
+      "name": "total_closed_financing_at_plant_all_financiers_all_transactions",
+      "type": "float64",
+      "description": "The plant's total closed financing across every financier and transaction. Repeats on every row for the plant; summing it across rows double counts. Text \"Unknown\" is kept in a companion column. Source column: \"Total Closed Financing at Plant (All Financiers, All Transactions)\"."
+    },
+    {
+      "name": "total_closed_financing_at_plant_all_financiers_all_transactions_text",
+      "type": "string",
+      "description": "Text kept verbatim where total_closed_financing_at_plant_all_financiers_all_transactions is not numeric (581 row(s) this release). Source column: \"Total Closed Financing at Plant (All Financiers, All Transactions)\"."
+    },
+    {
+      "name": "this_financier_s_total_financing_per_transaction",
+      "type": "float64",
+      "description": "This financier's full contribution to one transaction, in US dollars. Repeats across every unit row of the same multi-unit transaction; summing it across unit rows double counts. Use this_financier_s_unit_share_per_transaction for a per-unit figure. Text \"Unknown\" is kept in a companion column. Source column: \"This Financier's Total Financing per Transaction\"."
+    },
+    {
+      "name": "this_financier_s_total_financing_per_transaction_text",
+      "type": "string",
+      "description": "Text kept verbatim where this_financier_s_total_financing_per_transaction is not numeric (745 row(s) this release). Source column: \"This Financier's Total Financing per Transaction\"."
+    },
+    {
+      "name": "this_financier_s_unit_share_per_transaction",
+      "type": "float64",
+      "description": "This financier's share of the transaction attributed to this unit, in US dollars. Divides the transaction's amount across the units it covers, so summing it across a transaction's unit rows reproduces the transaction total. Text \"Unknown\" is kept in a companion column. Source column: \"This Financier's Unit Share per Transaction\"."
+    },
+    {
+      "name": "this_financier_s_unit_share_per_transaction_text",
+      "type": "string",
+      "description": "Text kept verbatim where this_financier_s_unit_share_per_transaction is not numeric (740 row(s) this release). Source column: \"This Financier's Unit Share per Transaction\"."
+    },
+    {
+      "name": "epc_company",
+      "type": "string",
+      "description": "The engineering, procurement and construction contractor. Source column: \"EPC Company\"."
+    },
+    {
+      "name": "insurance",
+      "type": "string",
+      "description": "The insurer or export credit agency covering this financing, where GEM found one. Source column: \"Insurance\"."
+    },
+    {
+      "name": "equipment_genmfr",
+      "type": "string",
+      "description": "The generator equipment manufacturer. Source column: \"Equipment (GENMFR)\"."
+    },
+    {
+      "name": "turbmfr",
+      "type": "string",
+      "description": "The turbine manufacturer. Source column: \"TurbMFR\"."
+    },
+    {
+      "name": "boilermfr",
+      "type": "string",
+      "description": "The boiler manufacturer. Source column: \"BoilerMFR\"."
+    },
+    {
+      "name": "gem_unit_phase_id",
+      "type": "string",
+      "description": "GEM's ID for the plant unit or phase. Join key to power-plants' gem_unit_phase_id (see AGENTS.md for the measured match rate and a tested join). Not unique per row: repeats once per financier and transaction on the same unit. Source column: \"GEM unit/phase ID\"."
+    },
+    {
+      "name": "gem_location_id",
+      "type": "string",
+      "description": "GEM's ID for the plant. Repeats across every unit, financier and transaction of the plant. Source column: \"GEM location ID\"."
+    },
+    {
+      "name": "country_area",
+      "type": "string",
+      "description": "The country or area where the plant sits. Source column: \"Country/Area\"."
+    },
+    {
+      "name": "wiki_url",
+      "type": "string",
+      "description": "The unit's page on GEM's wiki. Source column: \"Wiki URL\"."
+    },
+    {
+      "name": "plant_name",
+      "type": "string",
+      "description": "The plant's name. Source column: \"Plant name\"."
+    },
+    {
+      "name": "unit_name",
+      "type": "string",
+      "description": "The unit's name within the plant. Source column: \"Unit name\"."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "description": "The unit's status. GEM's sheet holds a capitalized duplicate, \"Pre-construction\", alongside \"pre-construction\"; both are kept verbatim. See status_norm for a case-normalized version used in map styles. Source column: \"Status\"."
+    },
+    {
+      "name": "status_norm",
+      "type": "string",
+      "description": "Derived. Status, case-normalized: every spelling that differs from another only by letter case is mapped to whichever spelling has more rows this release. Used for map legends and grouping. Source column: \"Status\"."
+    },
+    {
+      "name": "capacity_mw",
+      "type": "float64",
+      "description": "The unit's capacity in megawatts. Source column: \"Capacity (MW)\"."
+    },
+    {
+      "name": "start_year",
+      "type": "int32",
+      "description": "The year the unit started, or is planned to start. Source column: \"Start year\". Stored as integer (a year)."
+    },
+    {
+      "name": "plant_name_other",
+      "type": "string",
+      "description": "An alternate name GEM records for the plant. Source column: \"Plant name (other)\"."
+    },
+    {
+      "name": "plant_name_local",
+      "type": "string",
+      "description": "The plant's name in the local language. Source column: \"Plant name (local)\"."
+    },
+    {
+      "name": "owner",
+      "type": "string",
+      "description": "The unit's owner, with its ownership share in brackets. Source column: \"Owner\"."
+    },
+    {
+      "name": "owner_gem_entity_id",
+      "type": "string",
+      "description": "GEM's entity ID for the owner, with its ownership share in brackets. Join key to the Global Energy Ownership Tracker's Entity ID. The ownership share is in square brackets. Source column: \"Owner GEM Entity ID\"."
+    },
+    {
+      "name": "parent",
+      "type": "string",
+      "description": "The owner's parent company, with its ownership share in brackets. Source column: \"Parent\"."
+    },
+    {
+      "name": "parent_gem_entity_id",
+      "type": "string",
+      "description": "GEM's entity ID for the parent company, with its ownership share in brackets. Join key to the Global Energy Ownership Tracker's Entity ID. The ownership share is in square brackets. Source column: \"Parent GEM Entity ID\"."
+    },
+    {
+      "name": "retired_year",
+      "type": "int32",
+      "description": "The year the unit retired, where it has. Source column: \"Retired year\". Stored as integer (a year)."
+    },
+    {
+      "name": "planned_retirement",
+      "type": "int32",
+      "description": "The year GEM expects the unit to retire. Source column: \"Planned retirement\". Stored as integer (a year)."
+    },
+    {
+      "name": "combustion_technology",
+      "type": "string",
+      "description": "The boiler's combustion technology. One row's value is several tab-separated fields pasted into one cell; kept verbatim here. See combustion_technology_norm, which keeps only the text before the tab and is used in map styles. Source column: \"Combustion technology\"."
+    },
+    {
+      "name": "combustion_technology_norm",
+      "type": "string",
+      "description": "Derived. Combustion technology with everything from the first tab character onward dropped (fixes one row whose cell holds several tab-separated fields), then case-normalized the same way as the other _norm columns. Used for map legends. Source column: \"Combustion technology\"."
+    },
+    {
+      "name": "coal_type",
+      "type": "string",
+      "description": "The coal type the unit burns, such as bituminous or lignite. Source column: \"Coal type\"."
+    },
+    {
+      "name": "coal_source",
+      "type": "string",
+      "description": "Where the plant sources its coal, as GEM recorded it. Source column: \"Coal source\"."
+    },
+    {
+      "name": "conversion_to_fuel",
+      "type": "string",
+      "description": "The fuel the unit converted to, where it stopped burning coal. Source column: \"Conversion to (fuel)\"."
+    },
+    {
+      "name": "conversion_to_gem_unit_id",
+      "type": "string",
+      "description": "GEM's ID for the unit's record after a fuel conversion. Source column: \"Conversion to (GEM unit ID)\"."
+    },
+    {
+      "name": "alternate_fuel",
+      "type": "string",
+      "description": "A second fuel the unit can burn besides coal. Source column: \"Alternate Fuel\"."
+    },
+    {
+      "name": "location",
+      "type": "string",
+      "description": "The nearest named place to the plant. Source column: \"Location\"."
+    },
+    {
+      "name": "local_area_taluk_county",
+      "type": "string",
+      "description": "The local administrative area. Source column: \"Local area (taluk, county)\"."
+    },
+    {
+      "name": "major_area_prefecture_district",
+      "type": "string",
+      "description": "The district or prefecture. Source column: \"Major area (prefecture, district)\"."
+    },
+    {
+      "name": "subnational_unit_province_state",
+      "type": "string",
+      "description": "The province or state. Source column: \"Subnational unit (province, state)\"."
+    },
+    {
+      "name": "subregion",
+      "type": "string",
+      "description": "GEM's subregion for the plant's country. Source column: \"Subregion\"."
+    },
+    {
+      "name": "region",
+      "type": "string",
+      "description": "GEM's region for the plant's country. Source column: \"Region\"."
+    },
+    {
+      "name": "latitude_text",
+      "type": "string",
+      "description": "GEM's original Latitude cell, kept verbatim only for the 6 row(s) this release where it is text (such as \"unknown\" or \"approximate\") instead of a usable coordinate. Source column: \"Latitude\"."
+    },
+    {
+      "name": "longitude_text",
+      "type": "string",
+      "description": "GEM's original Longitude cell, kept verbatim only for the 3 row(s) this release where it is text (such as \"unknown\" or \"approximate\") instead of a usable coordinate. Source column: \"Longitude\"."
+    },
+    {
+      "name": "location_accuracy",
+      "type": "string",
+      "description": "Whether GEM's coordinates are exact or approximate. Source column: \"Location accuracy\"."
+    },
+    {
+      "name": "permits",
+      "type": "string",
+      "description": "The permits GEM found for the unit, with their dates. Source column: \"Permits\"."
+    },
+    {
+      "name": "permit_date",
+      "type": "string",
+      "description": "The date of the permit named in permits. Source column: \"Permit Date\"."
+    },
+    {
+      "name": "permit_parsed",
+      "type": "string",
+      "description": "The permit date, split into year, month and day. Source column: \"Permit Parsed\"."
+    },
+    {
+      "name": "captive",
+      "type": "string",
+      "description": "The industry the plant's power or heat is captive to, such as aluminum or nickel. Source column: \"Captive\"."
+    },
+    {
+      "name": "captive_industry_use",
+      "type": "string",
+      "description": "Whether the plant's captive output serves industrial power, heat, or both. Source column: \"Captive industry use\"."
+    },
+    {
+      "name": "captive_residential_use",
+      "type": "string",
+      "description": "Whether the plant's captive output also serves nearby homes. Source column: \"Captive residential use\"."
+    },
+    {
+      "name": "china_capacity_payment_recipient",
+      "type": "string",
+      "description": "Not populated in this release. Source column: \"China capacity payment recipient\"."
+    },
+    {
+      "name": "chp",
+      "type": "string",
+      "description": "Whether the unit is a combined heat and power plant. Source column: \"CHP\"."
+    },
+    {
+      "name": "plant_age_years",
+      "type": "float64",
+      "description": "The unit's age in years, from its start year. 3 rows hold unrelated text (a date) instead of a number; kept in a companion column. Source column: \"Plant age (years)\"."
+    },
+    {
+      "name": "plant_age_years_text",
+      "type": "string",
+      "description": "Text kept verbatim where plant_age_years is not numeric (3 row(s) this release). Source column: \"Plant age (years)\"."
+    },
+    {
+      "name": "capacity_factor",
+      "type": "float64",
+      "description": "The capacity factor GEM assumed to estimate the unit's emissions. A few rows hold unrelated text instead of a number; kept in a companion column. Source column: \"Capacity factor\"."
+    },
+    {
+      "name": "capacity_factor_text",
+      "type": "string",
+      "description": "Text kept verbatim where capacity_factor is not numeric (4 row(s) this release). Source column: \"Capacity factor\"."
+    },
+    {
+      "name": "heat_rate_btu_per_kwh",
+      "type": "float64",
+      "description": "The heat rate GEM assumed to estimate the unit's emissions. A few rows hold unrelated text instead of a number; kept in a companion column. Source column: \"Heat rate (Btu per kWh)\"."
+    },
+    {
+      "name": "heat_rate_btu_per_kwh_text",
+      "type": "string",
+      "description": "Text kept verbatim where heat_rate_btu_per_kwh is not numeric (5 row(s) this release). Source column: \"Heat rate (Btu per kWh)\"."
+    },
+    {
+      "name": "emission_factor_kg_of_co2_per_tj",
+      "type": "float64",
+      "description": "The CO2 emission factor GEM assumed for the unit's coal type. A few rows hold unrelated text instead of a number; kept in a companion column. Source column: \"Emission factor (kg of CO2 per TJ)\"."
+    },
+    {
+      "name": "emission_factor_kg_of_co2_per_tj_text",
+      "type": "string",
+      "description": "Text kept verbatim where emission_factor_kg_of_co2_per_tj is not numeric (5 row(s) this release). Source column: \"Emission factor (kg of CO2 per TJ)\"."
+    },
+    {
+      "name": "annual_co2_million_tonnes_annum",
+      "type": "float64",
+      "description": "GEM's estimate of the unit's annual CO2 emissions. Source column: \"Annual CO2 (million tonnes / annum)\"."
+    },
+    {
+      "name": "remaining_plant_lifetime_years",
+      "type": "float64",
+      "description": "GEM's estimate of the unit's remaining years of operation. Source column: \"Remaining plant lifetime (years)\"."
+    },
+    {
+      "name": "lifetime_co2_million_tonnes",
+      "type": "float64",
+      "description": "GEM's estimate of the unit's remaining lifetime CO2 emissions. Source column: \"Lifetime CO2 (million tonnes)\"."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point geometry (WKB, OGC:CRS84, longitude/latitude order) built from GEM's own coordinates on this sheet. NULL for 6 row(s) this release where Latitude or Longitude is missing or is text instead of a number (kept verbatim in latitude_text or longitude_text where GEM wrote something); kept so the row count matches GEM's own sheet. Source columns: \"Longitude\", \"Latitude\" (both dropped from this file)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax) of geometry; for a point it repeats the coordinates. NULL where geometry is NULL. Use it to filter by bounding box."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./coal-finance.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Coal project finance rows, GeoParquet (August 2026)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 481047,
+      "file:checksum": "122036e65c2bf8513a161f78e8e710d98f477caad7ebc586318d3de66bb81af5040c",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 6745,
+      "description": "GeoParquet 1.1, one point per financier/transaction/unit row with every GEM column, snake_case names, a bbox covering column, zstd compression, Hilbert order."
+    },
+    "pmtiles": {
+      "href": "./coal-finance.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Coal project finance rows, PMTiles (August 2026)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1424809,
+      "file:checksum": "12205f5b0ff00d4d7bd2cf62523ce41a7fcf1c7aaf4d4e55608dd800aef3b2621105",
+      "pmtiles:layers": [
+        "coal-finance"
+      ],
+      "description": "Vector tiles of the same points, layer 'coal-finance', with only the attributes the styles and popups need; the GeoParquet holds all columns."
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Plant status",
+      "description": "Colour is the unit's status, darkest for operating and lightest for early-stage or dead deals; case-duplicate status spellings are merged first. Size follows capacity in MW.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 3927,
+      "file:checksum": "1220d44317428b6c708fe6cff7deb6e6cee8bbcb30795affcfb761963ed9ef73345a"
+    },
+    "style-financing-status": {
+      "href": "./styles/financing-status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Financing status",
+      "description": "Colour is whether the financing is closed, still being arranged, stopped, or unknown; case-duplicate spellings are merged first.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2949,
+      "file:checksum": "1220756a24b7aa433934fdf45cfe2f88ba4180c5824a96626f9df5e3e5697fb98520"
+    },
+    "style-finance-type": {
+      "href": "./styles/finance-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Type of finance",
+      "description": "Colour is the financing instrument: loan, equity, refinancing loan, bond, or unknown; every other instrument and the case-duplicate spellings fall back to a pale tone.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3047,
+      "file:checksum": "1220b553c0eadd6e9f9d8d4982eacbf49da23f33a58812a0013c88eff4a93574c850"
+    },
+    "style-combustion-technology": {
+      "href": "./styles/combustion-technology.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Combustion technology",
+      "description": "Colour is the boiler's combustion technology: subcritical, supercritical, ultra-supercritical, IGCC, or unknown; the handful of CCS variants and the one garbled row share one muted tone.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3386,
+      "file:checksum": "12205cb0ec6ca17dd67d9f27fd2b7428c09f4b3cd5aaa6d8bc42328d66f52a426d04"
+    },
+    "style-finance-value": {
+      "href": "./styles/finance-value.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Financier's unit share (US$)",
+      "description": "Darker, larger brown dots are rows with a bigger per-unit financing share, on quantile bands computed from this release; pale grey dots have no usable amount.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3963,
+      "file:checksum": "12204e6429866aae67c991eabb3a0900102c78d0075929ca633f0e8d978d69eb2282"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 116873,
+      "file:checksum": "12207c801e984ccabb3e6bba555184327d45bf98873d8bdbc6dcc93d43c72788a885",
+      "description": "World map of the default style: coal project finance rows coloured by plant status."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Finance and corporates trackers"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/finance-and-corporates/coal-finance/collection.json",
+      "type": "application/json",
+      "title": "Coal project finance (financier rows): Global Coal Project Finance Tracker, August 2026"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/coal-finance.png",
+      "type": "image/png",
+      "title": "Coal project finance (financier rows): Global Coal Project Finance Tracker, August 2026 icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://globalenergymonitor.org/projects/global-coal-project-finance-tracker/",
+      "type": "text/html",
+      "title": "Global Coal Project Finance Tracker, Global Energy Monitor (source page and download form)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./coal-finance.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Coal project finance rows, PMTiles (August 2026)",
+      "pmtiles:layers": [
+        "coal-finance"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/finance-and-corporates/coal-finance/collection.json",
+      "type": "text/html",
+      "title": "Coal project finance (financier rows): Global Coal Project Finance Tracker, August 2026 in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ]
+}

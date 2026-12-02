@@ -1,0 +1,103 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "finance-and-corporates",
+  "title": "Finance and corporates trackers",
+  "description": "GEM treats the money behind energy infrastructure as a lever in its own right, and publishes trackers that name the owners and the lenders. The [energy ownership](energy-ownership/README.md) collection is the join hub of this whole catalog: it maps an asset to the company that runs it and up the chain to the ultimate parent, and GEM's `E…` entity IDs appear in the owner and parent columns of nearly every other collection here. The [coal finance](coal-finance/README.md) and [gas finance](gas-finance/README.md) collections hold project-level financing deals, with lenders, underwriters, amounts and dates. Read the scope note in each finance collection before you total anything: GEM states the countries and the asset classes each finance tracker covers, and neither one covers the whole world.",
+  "updated": "2026-12-02T14:47:29Z",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/finance-and-corporates/catalog.json",
+      "type": "application/json",
+      "title": "Finance and corporates trackers"
+    },
+    {
+      "rel": "icon",
+      "href": "../_assets/icons/finance-and-corporates.png",
+      "type": "image/png",
+      "title": "Finance and corporates trackers icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Finance and corporates trackers README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Finance and corporates trackers agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://globalenergymonitor.org/finance-and-corporates",
+      "type": "text/html",
+      "title": "Finance and corporates, Global Energy Monitor (theme page)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/finance-and-corporates/catalog.json",
+      "type": "text/html",
+      "title": "Finance and corporates trackers in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "child",
+      "href": "./energy-ownership/collection.json",
+      "type": "application/json",
+      "title": "Global Energy Ownership Tracker: mapped assets and full ownership tables (November 2026)"
+    },
+    {
+      "rel": "child",
+      "href": "./coal-finance/collection.json",
+      "type": "application/json",
+      "title": "Coal project finance (financier rows): Global Coal Project Finance Tracker, August 2026"
+    },
+    {
+      "rel": "child",
+      "href": "./gas-finance/collection.json",
+      "type": "application/json",
+      "title": "Gas Finance Tracker: mapped finance rows (July 2026)"
+    }
+  ]
+}

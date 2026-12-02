@@ -1,0 +1,671 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "finance-and-corporates/gas-finance",
+  "title": "Gas Finance Tracker: mapped finance rows (July 2026)",
+  "description": "Financier-level rows from Global Energy Monitor's [Gas Finance Tracker](https://globalenergymonitor.org/projects/global-gas-finance-tracker/), July 2026 release: 775 Gas_Power_Plants rows and 320 LNG_Terminals rows, 1,095 in total, in 34 countries and areas. The tracker's own coverage is a defined list of countries and regions, not the whole world: Australia, Canada, Latin America, the Caribbean, and parts of South, East and Southeast Asia. Neither sheet has coordinates. This mirror publishes the complete table as plain Parquet (every row) and, separately, a mapped GeoParquet layer built by joining each row to a point already published in this catalog: 729 of 775 (94.1%) gas power plant rows join to power-plants, and only 77 of 320 (24.1%) LNG terminal rows join to lng-terminals, because of an ID-vintage mismatch between the two releases. **A map-based count of LNG finance deals will undercount.** Read [AGENTS.md](AGENTS.md) before counting or summing anything.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "gas finance",
+    "LNG finance",
+    "project finance",
+    "gas power plant finance",
+    "LNG terminal finance",
+    "financiers",
+    "financing",
+    "Global Energy Monitor",
+    "Gas Finance Tracker",
+    "energy finance"
+  ],
+  "providers": [
+    {
+      "name": "Global Energy Monitor",
+      "description": "Non-profit research organization that builds the Global Energy Monitor trackers, asset-level databases of energy infrastructure researched from government, company and media sources and checked by regional researchers. Producer and licensor of all data here.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://globalenergymonitor.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes the GEM tracker releases as cloud-native GeoParquet and PMTiles with documentation and map styles. Converts formats, builds point geometry from GEM's own coordinates and renames columns to snake_case; adds no records and changes no values.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-energy-monitor-catalog"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -118.7895,
+          -51.634092,
+          152.278543,
+          57.087912
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-07-01T00:00:00Z",
+          "2026-07-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T14:44:14Z",
+  "gem:release": "July 2026",
+  "gem:source_file": "Gas-Finance-Tracker-Data-July-2026.xlsx",
+  "table:primary_geometry": "geometry",
+  "table:row_count": 806,
+  "table:columns": [
+    {
+      "name": "country_area",
+      "type": "string",
+      "description": "The country in which a unit/project is located. Free text exactly as GEM enters it, not parsed. Source column: \"Country\"."
+    },
+    {
+      "name": "gem_project_id",
+      "type": "string",
+      "description": "Unique GEM-specific ID for an energy project - in this case, a gas power plant project. Exists only on the Gas_Power_Plants sheet. Null for the other asset type. Source column: \"GEM Project ID\"."
+    },
+    {
+      "name": "gem_unit_id",
+      "type": "string",
+      "description": "Specific identifier for a particular unit of a gas power plant project. Exists only on the Gas_Power_Plants sheet. Null for the other asset type. Source column: \"GEM Unit ID\"."
+    },
+    {
+      "name": "gem_terminal_id",
+      "type": "string",
+      "description": "Unique GEM-specific ID for an LNG terminal project. Exists only on the LNG_Terminals sheet. Null for the other asset type. Source column: \"GEM Terminal ID\"."
+    },
+    {
+      "name": "gem_combo_id",
+      "type": "string",
+      "description": "Combines the terminal ID with a specific identifier for a particular unit of that terminal. Exists only on the LNG_Terminals sheet. Null for the other asset type. Source column: \"GEM Combo ID\"."
+    },
+    {
+      "name": "project_name",
+      "type": "string",
+      "description": "GEM's glossary does not define this column. Free text exactly as GEM enters it, not parsed. Source column: \"Project Name\"."
+    },
+    {
+      "name": "alternate_project_names",
+      "type": "string",
+      "description": "Known alternate names for a unit/project. Free text exactly as GEM enters it, not parsed. Source column: \"Alternate Project Name(s)\"."
+    },
+    {
+      "name": "local_language_names",
+      "type": "string",
+      "description": "Known local (in-country) language names for a unit/project). Free text exactly as GEM enters it, not parsed. Source column: \"Local Language Name(s)\"."
+    },
+    {
+      "name": "unit_train_name",
+      "type": "string",
+      "description": "Identifying name or number for a phase/unit of a gas power plant (unit name) or LNG terminal (terminal ID). Free text exactly as GEM enters it, not parsed. Source column: \"Unit Name\" (Gas_Power_Plants), \"Train/Unit Name\" (LNG_Terminals)."
+    },
+    {
+      "name": "terminal_type",
+      "type": "string",
+      "description": "GEM's glossary does not define this column. Exists only on the LNG_Terminals sheet. Null for the other asset type. Source column: \"Terminal Type\"."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "description": "Announced: Gas plants only. Projects that have been publicly reported but have not yet moved actively forward by applying for permits or seeking land, material, or financing. Pre-construction: Gas plants only. Projects that are actively moving forward in seeking governmental approvals, land rights, or financing. Proposed: LNG terminals only. A company or government has proposed a project. Construction: Site preparation, equipment installation, and/or major construction are underway. Shelved/Shelved-inferred: Suspension of development has been announced, or no progress has been observed for at least two years. In the case of LNG terminals, this status is also used for projects that have not begun operations over two years after construction was completed. Idle: LNG terminals only. The project was at one time operational and now sits unused, but has not been formally mothballed. GEM's own value, unchanged, including any case or trailing-whitespace variation (see AGENTS.md for the exact duplicate categories found in this release). Source column: \"Status\"."
+    },
+    {
+      "name": "capacity_mw",
+      "type": "float64",
+      "description": "GEM's \"Capacity (MW)\" for Gas power plant rows, null for LNG terminal rows. GEM's glossary: \"Capacity is given in million tonnes per year (mtpa) for LNG terminals and megawatts (MW) for gas power plants. If only a range of possible capacities is known for a project, the average value is given.\" Stored as a number. GEM's cells carry a literal \" MW\" suffix (for example \"420.0 MW\"), stripped here. Cells that are not a number even after stripping are in `capacity_mw_text`. Source column: \"Capacity (MW)\"."
+    },
+    {
+      "name": "capacity_mw_text",
+      "type": "string",
+      "description": "The text GEM entered in \"Capacity (MW)\" where it is not a number (after stripping a \" MW\" suffix), kept unchanged. Null when the cell is numeric or empty. Companion to `capacity_mw`. Source column: \"Capacity (MW)\"."
+    },
+    {
+      "name": "capacity_mtpa",
+      "type": "float64",
+      "description": "GEM's \"Capacity (mtpa)\" for LNG terminal rows, null for Gas power plant rows. Same glossary definition as capacity_mw, in million tonnes per year. Stored as a number. Cells that are not a number are in `capacity_mtpa_text`. Source column: \"Capacity (mtpa)\"."
+    },
+    {
+      "name": "capacity_mtpa_text",
+      "type": "string",
+      "description": "The text GEM entered in \"Capacity (mtpa)\" where it is not a number, kept unchanged. Null when the cell is numeric or empty. Companion to `capacity_mtpa`. Source column: \"Capacity (mtpa)\"."
+    },
+    {
+      "name": "expected_start_year",
+      "type": "string",
+      "description": "The expected or projected start year for a unit/project. If the year is in the past, the unit/project may be delayed. Free text exactly as GEM enters it, not parsed. Source column: \"Expected Start Year\"."
+    },
+    {
+      "name": "project_cost_usd_million",
+      "type": "string",
+      "description": "The expected or projected cost for a unit/project. Free text exactly as GEM enters it, not parsed. Source column: \"Project Cost (US$ Million)\"."
+    },
+    {
+      "name": "fid_status",
+      "type": "string",
+      "description": "Indicates whether final investment decision (FID) has been reached, if a project is pre-FID with no known progress, or in the process of securing financing. GEM's own value, unchanged, including any case or trailing-whitespace variation (see AGENTS.md for the exact duplicate categories found in this release). Source column: \"FID Status\"."
+    },
+    {
+      "name": "fid_date",
+      "type": "string",
+      "description": "Year/date in which FID was reached, if applicable and available. Free text exactly as GEM enters it, not parsed. Source column: \"FID Date\"."
+    },
+    {
+      "name": "owner",
+      "type": "string",
+      "description": "The lowest-level (direct) owner for a project. Please see GEM's Ownership Tracker Methodology for more details. Free text exactly as GEM enters it, not parsed. Source column: \"Owner\"."
+    },
+    {
+      "name": "parent_company",
+      "type": "string",
+      "description": "The ultimate parent of the direct owner for a project. Please see GEM's Ownership Tracker Methodology for more details. Free text exactly as GEM enters it, not parsed. Source column: \"Parent Company\"."
+    },
+    {
+      "name": "financier",
+      "type": "string",
+      "description": "Name of the project financier. Free text exactly as GEM enters it, not parsed. Source column: \"Financier\"."
+    },
+    {
+      "name": "type_of_financier",
+      "type": "string",
+      "description": "Indicates type of financier/financial institution, such as commercial bank, development bank, ECA, utility, private equity firm, etc. GEM's own value, unchanged, including any case or trailing-whitespace variation (see AGENTS.md for the exact duplicate categories found in this release). Source column: \"Type of Financier\"."
+    },
+    {
+      "name": "public_private",
+      "type": "string",
+      "description": "Indicates whether the financier is a public or private organization. GEM's own value, unchanged, including any case or trailing-whitespace variation (see AGENTS.md for the exact duplicate categories found in this release). Source column: \"Public/Private\"."
+    },
+    {
+      "name": "financier_hq_country",
+      "type": "string",
+      "description": "Headquarters country of the financier. On Gas_Power_Plants, GEM's raw header for this column is literally \"Country\" a second time (confirmed against the source workbook). extract_raw.py's pandas read renamed the repeat \"Country.1\" to avoid a collision. Aligned here with LNG_Terminals' \"Financier HQ Country\", which sits at the same position and matches GEM's glossary entry \"Financier Country\", quoted above. GEM's own documentation does not say the two are the same column, so treat this alignment as this mirror's judgement, not GEM's. Source column: \"Country\" (second occurrence, Gas_Power_Plants), \"Financier HQ Country\" (LNG_Terminals)."
+    },
+    {
+      "name": "all_known_project_finance_usd_million",
+      "type": "string",
+      "description": "Totals all known project finance for a unit/project across all known financiers. Free text exactly as GEM enters it, not parsed. Source column: \"All Known Project Finance This Plant (US$ Million)\" (Gas_Power_Plants), \"All Known Project Finance This Terminal (US$ Million)\" (LNG_Terminals)."
+    },
+    {
+      "name": "financier_total_usd_million",
+      "type": "string",
+      "description": "Totals all known project finance for a unit/project by a specific financier. Free text exactly as GEM enters it, not parsed. Source column: \"This Financier's Total Financing Per Transaction (US$ Million)\" (Gas_Power_Plants), \"This Financier's Total Share (US$ Million)\" (LNG_Terminals)."
+    },
+    {
+      "name": "financier_unit_share_usd_million",
+      "type": "string",
+      "description": "In a multi-unit project, totals all known project finance for one specific unit/project by a specific financier (multiple transactions implied). Exists only on the Gas_Power_Plants sheet. Null for the other asset type. Source column: \"This Financier's Unit Share Per Transaction (US$ Million)\"."
+    },
+    {
+      "name": "finance_type",
+      "type": "string",
+      "description": "Indicates known project finance type for this financier/transaction, such as a loan, bond, equity, etc. GEM's own value, unchanged, including any case or trailing-whitespace variation (see AGENTS.md for the exact duplicate categories found in this release). Source column: \"Finance Type\"."
+    },
+    {
+      "name": "finance_status",
+      "type": "string",
+      "description": "Indicates financing status of the unit/project. GEM's own value, unchanged, including any case or trailing-whitespace variation (see AGENTS.md for the exact duplicate categories found in this release). Source column: \"Finance Status\"."
+    },
+    {
+      "name": "close_year",
+      "type": "string",
+      "description": "Indicates close year for units/projects that have reached FID. Free text exactly as GEM enters it, not parsed. Source column: \"Close Year\"."
+    },
+    {
+      "name": "loan_arranger_financial_advisor",
+      "type": "string",
+      "description": "Party that structures and organizes large-scale financing/advises and provides services during financing. Free text exactly as GEM enters it, not parsed. Source column: \"Loan Arranger / Financial Advisor\"."
+    },
+    {
+      "name": "epc_contractor",
+      "type": "string",
+      "description": "Engineering, Procurement, and Construction contractor hired to complete the project. Free text exactly as GEM enters it, not parsed. Source column: \"EPC Contractor\"."
+    },
+    {
+      "name": "power_purchaser",
+      "type": "string",
+      "description": "Gas plants only. Entity buying directly from a power generator. Exists only on the Gas_Power_Plants sheet. Null for the other asset type. Source column: \"Power Purchaser\"."
+    },
+    {
+      "name": "gem_wiki_link",
+      "type": "string",
+      "description": "Hyperlink to the GEM Wiki page for a particular unit/project, where more information on the unit/project can be found. Free text exactly as GEM enters it, not parsed. Source column: \"GEM Wiki Link\"."
+    },
+    {
+      "name": "asset_type",
+      "type": "string",
+      "description": "Derived. 'Gas power plant' for rows from the Gas_Power_Plants sheet, 'LNG terminal' for rows from the LNG_Terminals sheet. The two sheets are stacked in this file. Not a GEM column. Source column: none."
+    },
+    {
+      "name": "lng_geometry_match",
+      "type": "string",
+      "description": "Derived, LNG terminal rows only. 'combo_id' when the row's GEM Combo ID matched lng-terminals.unitid (unit/train level). 'terminal_id_fallback' when only the GEM Terminal ID matched lng-terminals.projectid (terminal level, used for one row with no unit-level match, where that terminal's own first train's point stands in). Null for gas power plant rows and for LNG rows with no match. Not a GEM column. Source column: \"GEM Combo ID\" and \"GEM Terminal ID\"."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Borrowed point geometry (WKB, OGC:CRS84), not GEM's own: for 'Gas power plant' rows, the `geometry` of the matching row in power-plants.parquet (join: gem_unit_id = gem_unit_phase_id). For 'LNG terminal' rows, lng-terminals.parquet (join: gem_combo_id = unitid, or gem_terminal_id = projectid as a fallback). Only rows with a match are in this file. See AGENTS.md. Source column: none."
+    },
+    {
+      "name": "status_norm",
+      "type": "string",
+      "description": "Derived, for map styling only. `status` lower-cased and trimmed of whitespace, so GEM's case and trailing-space duplicates (for example \"Financing \" and \"Financing\") collapse to one legend class. `status` itself is unchanged. Not a GEM column. Source column: `status`."
+    },
+    {
+      "name": "finance_status_norm",
+      "type": "string",
+      "description": "Derived, for map styling only. `finance_status` lower-cased and trimmed of whitespace, so GEM's case and trailing-space duplicates (for example \"Financing \" and \"Financing\") collapse to one legend class. `finance_status` itself is unchanged. Not a GEM column. Source column: `finance_status`."
+    },
+    {
+      "name": "fid_status_norm",
+      "type": "string",
+      "description": "Derived, for map styling only. `fid_status` lower-cased and trimmed of whitespace, so GEM's case and trailing-space duplicates (for example \"Financing \" and \"Financing\") collapse to one legend class. `fid_status` itself is unchanged. Not a GEM column. Source column: `fid_status`."
+    },
+    {
+      "name": "finance_type_group",
+      "type": "string",
+      "description": "Derived, for map styling only. `finance_type` lower-cased, trimmed, and bucketed: the 7 most common values on the mapped rows (`not available`, `equity`, `loan`, `fixed income`, `syndicated loan`, `standby letter of credit`, `incentivized debentures`) are kept, every other value (including GEM's free-text outliers) becomes `other`. `finance_type` itself is unchanged. Not a GEM column. Source column: `finance_type`."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax) of the borrowed point. Source column: none."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./gas-finance.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Gas and LNG finance rows that joined to mapped geometry (GeoParquet)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 73478,
+      "file:checksum": "1220cc8da9ee9297b3352c759d67b0a138caf4bdc2e1dad230119ac45611eea48521",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 806,
+      "description": "GeoParquet 1.1, 806 finance rows that joined to a point already in power-plants or lng-terminals (CRS84, WKB Point, bbox covering column, zstd, Hilbert-sorted). Use this for the map. Use `complete` for an exact count."
+    },
+    "pmtiles": {
+      "href": "./gas-finance.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Mapped gas and LNG finance rows (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 493922,
+      "file:checksum": "122069b15ef628af83dd489d303f4ce7e1ec4185f0b965f7f3d959f6acfc6c7d9d90",
+      "pmtiles:layers": [
+        "gas-finance"
+      ],
+      "description": "Vector tiles of the 806 mapped rows only, layer `gas-finance`, with a subset of attributes. The two Parquet files carry every column."
+    },
+    "style-asset-type": {
+      "href": "./styles/asset-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Gas power plant or LNG terminal",
+      "description": "Dark teal marks gas power plant finance rows that joined to power-plants. Pale teal marks LNG terminal finance rows that joined to lng-terminals.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1713,
+      "file:checksum": "12209ef1fd46413a6e572fdba17db0290dce544652b7b23e24602b5cfd69b233c69b"
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Project or terminal status",
+      "description": "GEM's development status for the underlying gas power plant or LNG terminal, case and whitespace normalised for this legend only (see status_norm in AGENTS.md).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2450,
+      "file:checksum": "122010315ef5048fdcc20223a1ba77ba33710eb537acb3b1c4c5833934d31cd69abf"
+    },
+    "style-finance-type": {
+      "href": "./styles/finance-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Finance type",
+      "description": "What kind of financing this row records (loan, equity, bond and so on), grouped from GEM's free-text Finance Type column. Rare types are grouped into 'other'. See AGENTS.md.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2380,
+      "file:checksum": "1220e7f37c66020fb830ee2c665f6022ae0179543a8e8002749461bac2373ac624f5"
+    },
+    "style-finance-status": {
+      "href": "./styles/finance-status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Finance status",
+      "description": "Whether financing for this row is closed, in progress, reached FID, or not available.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1921,
+      "file:checksum": "1220785879994e9a877f1d8058df7ca580c979f53c38711c67d88b57ca23dbd1199a"
+    },
+    "style-fid-status": {
+      "href": "./styles/fid-status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Final investment decision (FID) status",
+      "description": "Whether the project has reached final investment decision, is pre-FID, or is not available.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1953,
+      "file:checksum": "1220b37b0c4436791b888efff1e0958f5c73f1984d788910c9b305b19ce71bae34fc"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 109150,
+      "file:checksum": "12204b63b2bb286edeaf345fdd5d8a65b21c5b053c9237a7e64bac096d7524b57e69",
+      "description": "Preview image rendered from the default map style (asset type)."
+    },
+    "complete": {
+      "href": "./gas-finance-complete.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Complete finance table, every row, no geometry (Parquet)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 68914,
+      "file:checksum": "1220f97c4d455ed28ab3cda61a3bae9efd96fc6429e6b6aba91abd0c40c53493656c",
+      "table:row_count": 1095,
+      "table:columns": [
+        {
+          "name": "country_area",
+          "type": "string",
+          "description": "The country in which a unit/project is located. Free text exactly as GEM enters it, not parsed. Source column: \"Country\"."
+        },
+        {
+          "name": "gem_project_id",
+          "type": "string",
+          "description": "Unique GEM-specific ID for an energy project - in this case, a gas power plant project. Exists only on the Gas_Power_Plants sheet. Null for the other asset type. Source column: \"GEM Project ID\"."
+        },
+        {
+          "name": "gem_unit_id",
+          "type": "string",
+          "description": "Specific identifier for a particular unit of a gas power plant project. Exists only on the Gas_Power_Plants sheet. Null for the other asset type. Source column: \"GEM Unit ID\"."
+        },
+        {
+          "name": "gem_terminal_id",
+          "type": "string",
+          "description": "Unique GEM-specific ID for an LNG terminal project. Exists only on the LNG_Terminals sheet. Null for the other asset type. Source column: \"GEM Terminal ID\"."
+        },
+        {
+          "name": "gem_combo_id",
+          "type": "string",
+          "description": "Combines the terminal ID with a specific identifier for a particular unit of that terminal. Exists only on the LNG_Terminals sheet. Null for the other asset type. Source column: \"GEM Combo ID\"."
+        },
+        {
+          "name": "project_name",
+          "type": "string",
+          "description": "GEM's glossary does not define this column. Free text exactly as GEM enters it, not parsed. Source column: \"Project Name\"."
+        },
+        {
+          "name": "alternate_project_names",
+          "type": "string",
+          "description": "Known alternate names for a unit/project. Free text exactly as GEM enters it, not parsed. Source column: \"Alternate Project Name(s)\"."
+        },
+        {
+          "name": "local_language_names",
+          "type": "string",
+          "description": "Known local (in-country) language names for a unit/project). Free text exactly as GEM enters it, not parsed. Source column: \"Local Language Name(s)\"."
+        },
+        {
+          "name": "unit_train_name",
+          "type": "string",
+          "description": "Identifying name or number for a phase/unit of a gas power plant (unit name) or LNG terminal (terminal ID). Free text exactly as GEM enters it, not parsed. Source column: \"Unit Name\" (Gas_Power_Plants), \"Train/Unit Name\" (LNG_Terminals)."
+        },
+        {
+          "name": "terminal_type",
+          "type": "string",
+          "description": "GEM's glossary does not define this column. Exists only on the LNG_Terminals sheet. Null for the other asset type. Source column: \"Terminal Type\"."
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "description": "Announced: Gas plants only. Projects that have been publicly reported but have not yet moved actively forward by applying for permits or seeking land, material, or financing. Pre-construction: Gas plants only. Projects that are actively moving forward in seeking governmental approvals, land rights, or financing. Proposed: LNG terminals only. A company or government has proposed a project. Construction: Site preparation, equipment installation, and/or major construction are underway. Shelved/Shelved-inferred: Suspension of development has been announced, or no progress has been observed for at least two years. In the case of LNG terminals, this status is also used for projects that have not begun operations over two years after construction was completed. Idle: LNG terminals only. The project was at one time operational and now sits unused, but has not been formally mothballed. GEM's own value, unchanged, including any case or trailing-whitespace variation (see AGENTS.md for the exact duplicate categories found in this release). Source column: \"Status\"."
+        },
+        {
+          "name": "capacity_mw",
+          "type": "float64",
+          "description": "GEM's \"Capacity (MW)\" for Gas power plant rows, null for LNG terminal rows. GEM's glossary: \"Capacity is given in million tonnes per year (mtpa) for LNG terminals and megawatts (MW) for gas power plants. If only a range of possible capacities is known for a project, the average value is given.\" Stored as a number. GEM's cells carry a literal \" MW\" suffix (for example \"420.0 MW\"), stripped here. Cells that are not a number even after stripping are in `capacity_mw_text`. Source column: \"Capacity (MW)\"."
+        },
+        {
+          "name": "capacity_mw_text",
+          "type": "string",
+          "description": "The text GEM entered in \"Capacity (MW)\" where it is not a number (after stripping a \" MW\" suffix), kept unchanged. Null when the cell is numeric or empty. Companion to `capacity_mw`. Source column: \"Capacity (MW)\"."
+        },
+        {
+          "name": "capacity_mtpa",
+          "type": "float64",
+          "description": "GEM's \"Capacity (mtpa)\" for LNG terminal rows, null for Gas power plant rows. Same glossary definition as capacity_mw, in million tonnes per year. Stored as a number. Cells that are not a number are in `capacity_mtpa_text`. Source column: \"Capacity (mtpa)\"."
+        },
+        {
+          "name": "capacity_mtpa_text",
+          "type": "string",
+          "description": "The text GEM entered in \"Capacity (mtpa)\" where it is not a number, kept unchanged. Null when the cell is numeric or empty. Companion to `capacity_mtpa`. Source column: \"Capacity (mtpa)\"."
+        },
+        {
+          "name": "expected_start_year",
+          "type": "string",
+          "description": "The expected or projected start year for a unit/project. If the year is in the past, the unit/project may be delayed. Free text exactly as GEM enters it, not parsed. Source column: \"Expected Start Year\"."
+        },
+        {
+          "name": "project_cost_usd_million",
+          "type": "string",
+          "description": "The expected or projected cost for a unit/project. Free text exactly as GEM enters it, not parsed. Source column: \"Project Cost (US$ Million)\"."
+        },
+        {
+          "name": "fid_status",
+          "type": "string",
+          "description": "Indicates whether final investment decision (FID) has been reached, if a project is pre-FID with no known progress, or in the process of securing financing. GEM's own value, unchanged, including any case or trailing-whitespace variation (see AGENTS.md for the exact duplicate categories found in this release). Source column: \"FID Status\"."
+        },
+        {
+          "name": "fid_date",
+          "type": "string",
+          "description": "Year/date in which FID was reached, if applicable and available. Free text exactly as GEM enters it, not parsed. Source column: \"FID Date\"."
+        },
+        {
+          "name": "owner",
+          "type": "string",
+          "description": "The lowest-level (direct) owner for a project. Please see GEM's Ownership Tracker Methodology for more details. Free text exactly as GEM enters it, not parsed. Source column: \"Owner\"."
+        },
+        {
+          "name": "parent_company",
+          "type": "string",
+          "description": "The ultimate parent of the direct owner for a project. Please see GEM's Ownership Tracker Methodology for more details. Free text exactly as GEM enters it, not parsed. Source column: \"Parent Company\"."
+        },
+        {
+          "name": "financier",
+          "type": "string",
+          "description": "Name of the project financier. Free text exactly as GEM enters it, not parsed. Source column: \"Financier\"."
+        },
+        {
+          "name": "type_of_financier",
+          "type": "string",
+          "description": "Indicates type of financier/financial institution, such as commercial bank, development bank, ECA, utility, private equity firm, etc. GEM's own value, unchanged, including any case or trailing-whitespace variation (see AGENTS.md for the exact duplicate categories found in this release). Source column: \"Type of Financier\"."
+        },
+        {
+          "name": "public_private",
+          "type": "string",
+          "description": "Indicates whether the financier is a public or private organization. GEM's own value, unchanged, including any case or trailing-whitespace variation (see AGENTS.md for the exact duplicate categories found in this release). Source column: \"Public/Private\"."
+        },
+        {
+          "name": "financier_hq_country",
+          "type": "string",
+          "description": "Headquarters country of the financier. On Gas_Power_Plants, GEM's raw header for this column is literally \"Country\" a second time (confirmed against the source workbook). extract_raw.py's pandas read renamed the repeat \"Country.1\" to avoid a collision. Aligned here with LNG_Terminals' \"Financier HQ Country\", which sits at the same position and matches GEM's glossary entry \"Financier Country\", quoted above. GEM's own documentation does not say the two are the same column, so treat this alignment as this mirror's judgement, not GEM's. Source column: \"Country\" (second occurrence, Gas_Power_Plants), \"Financier HQ Country\" (LNG_Terminals)."
+        },
+        {
+          "name": "all_known_project_finance_usd_million",
+          "type": "string",
+          "description": "Totals all known project finance for a unit/project across all known financiers. Free text exactly as GEM enters it, not parsed. Source column: \"All Known Project Finance This Plant (US$ Million)\" (Gas_Power_Plants), \"All Known Project Finance This Terminal (US$ Million)\" (LNG_Terminals)."
+        },
+        {
+          "name": "financier_total_usd_million",
+          "type": "string",
+          "description": "Totals all known project finance for a unit/project by a specific financier. Free text exactly as GEM enters it, not parsed. Source column: \"This Financier's Total Financing Per Transaction (US$ Million)\" (Gas_Power_Plants), \"This Financier's Total Share (US$ Million)\" (LNG_Terminals)."
+        },
+        {
+          "name": "financier_unit_share_usd_million",
+          "type": "string",
+          "description": "In a multi-unit project, totals all known project finance for one specific unit/project by a specific financier (multiple transactions implied). Exists only on the Gas_Power_Plants sheet. Null for the other asset type. Source column: \"This Financier's Unit Share Per Transaction (US$ Million)\"."
+        },
+        {
+          "name": "finance_type",
+          "type": "string",
+          "description": "Indicates known project finance type for this financier/transaction, such as a loan, bond, equity, etc. GEM's own value, unchanged, including any case or trailing-whitespace variation (see AGENTS.md for the exact duplicate categories found in this release). Source column: \"Finance Type\"."
+        },
+        {
+          "name": "finance_status",
+          "type": "string",
+          "description": "Indicates financing status of the unit/project. GEM's own value, unchanged, including any case or trailing-whitespace variation (see AGENTS.md for the exact duplicate categories found in this release). Source column: \"Finance Status\"."
+        },
+        {
+          "name": "close_year",
+          "type": "string",
+          "description": "Indicates close year for units/projects that have reached FID. Free text exactly as GEM enters it, not parsed. Source column: \"Close Year\"."
+        },
+        {
+          "name": "loan_arranger_financial_advisor",
+          "type": "string",
+          "description": "Party that structures and organizes large-scale financing/advises and provides services during financing. Free text exactly as GEM enters it, not parsed. Source column: \"Loan Arranger / Financial Advisor\"."
+        },
+        {
+          "name": "epc_contractor",
+          "type": "string",
+          "description": "Engineering, Procurement, and Construction contractor hired to complete the project. Free text exactly as GEM enters it, not parsed. Source column: \"EPC Contractor\"."
+        },
+        {
+          "name": "power_purchaser",
+          "type": "string",
+          "description": "Gas plants only. Entity buying directly from a power generator. Exists only on the Gas_Power_Plants sheet. Null for the other asset type. Source column: \"Power Purchaser\"."
+        },
+        {
+          "name": "gem_wiki_link",
+          "type": "string",
+          "description": "Hyperlink to the GEM Wiki page for a particular unit/project, where more information on the unit/project can be found. Free text exactly as GEM enters it, not parsed. Source column: \"GEM Wiki Link\"."
+        },
+        {
+          "name": "asset_type",
+          "type": "string",
+          "description": "Derived. 'Gas power plant' for rows from the Gas_Power_Plants sheet, 'LNG terminal' for rows from the LNG_Terminals sheet. The two sheets are stacked in this file. Not a GEM column. Source column: none."
+        },
+        {
+          "name": "on_map",
+          "type": "bool",
+          "description": "Derived. True when this row's join key matched a point already published in power-plants or lng-terminals, so the row also appears in gas-finance.parquet (the mapped layer). False means the row is in this complete table only. See AGENTS.md for exact counts and why. Not a GEM column. Source column: none."
+        },
+        {
+          "name": "lng_geometry_match",
+          "type": "string",
+          "description": "Derived, LNG terminal rows only. 'combo_id' when the row's GEM Combo ID matched lng-terminals.unitid (unit/train level). 'terminal_id_fallback' when only the GEM Terminal ID matched lng-terminals.projectid (terminal level, used for one row with no unit-level match, where that terminal's own first train's point stands in). Null for gas power plant rows and for LNG rows with no match. Not a GEM column. Source column: \"GEM Combo ID\" and \"GEM Terminal ID\"."
+        }
+      ],
+      "description": "Plain Parquet, all 1,095 finance rows from both sheets, joined or not. No geometry column. `on_map` says whether the row is also in `data`."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Finance and corporates trackers"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/finance-and-corporates/gas-finance/collection.json",
+      "type": "application/json",
+      "title": "Gas Finance Tracker: mapped finance rows (July 2026)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/gas-finance.png",
+      "type": "image/png",
+      "title": "Gas Finance Tracker: mapped finance rows (July 2026) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://globalenergymonitor.org/projects/global-gas-finance-tracker/",
+      "type": "text/html",
+      "title": "Gas Finance Tracker, Global Energy Monitor (source page and download form)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./gas-finance.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Mapped gas and LNG finance rows (PMTiles)",
+      "pmtiles:layers": [
+        "gas-finance"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/finance-and-corporates/gas-finance/collection.json",
+      "type": "text/html",
+      "title": "Gas Finance Tracker: mapped finance rows (July 2026) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ]
+}

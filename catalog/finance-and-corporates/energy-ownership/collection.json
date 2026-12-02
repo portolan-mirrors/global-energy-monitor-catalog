@@ -1,0 +1,603 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "finance-and-corporates/energy-ownership",
+  "title": "Global Energy Ownership Tracker: mapped assets and full ownership tables (November 2026)",
+  "description": "The Global Energy Ownership Tracker, November 2026 release, has no coordinates of its own: it names assets by the ID scheme GEM's other trackers use, and owners by a GEM entity ID. GEM's [tracker page](https://globalenergymonitor.org/projects/global-energy-ownership-tracker/) states that an ownership stake is reported for every controlling interest, and for a non-controlling interest only once it clears a 5% ownership threshold; a smaller stake is not recorded. This collection borrows point or line geometry from the nine collections already in this catalog that cover its 11 asset types (power-plants, coal-mines, gas-pipelines, lng-terminals, cement-plants, chemical-plants, iron-steel-plants, iron-ore-mines, oil-ngl-pipelines) and rolls GEM's edge-level ownership rows up to 50,442 mapped assets (50,655 rows; Coal Plant 14,651, Oil & Gas Plant 13,940, Coal Mine 3,928, Bioenergy Plant 3,914, Cement or Concrete Plant 3,867, Natural Gas Transmission Pipeline 3,716, Oil or NGL Pipeline 1,811, Chemicals 1,320, Iron & Steel Plant 1,293, LNG Terminals 1,254, Iron Ore Mine 961), with owner count, majority owner, majority owner entity type, a state-owned share and a domestic/foreign majority-owner signal per asset. Ten of the 11 asset types join at 100%; Oil or NGL Pipeline joins at a measured rate below 100% because this tracker's snapshot is newer than the asset ID renumbering in some of its referenced pipeline projects. The complete edge-level tables (asset-ownership.parquet, entity-ownership.parquet, entities.parquet) are republished unchanged, so no ownership row is lost, including the handful of edges whose asset cannot be found in any host collection. Read [AGENTS.md](AGENTS.md) before querying: it explains what one row means, the duplicate-row quirk from coal-mines, and how to trace an owner's ultimate parent.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "ownership",
+    "corporate ownership",
+    "beneficial ownership",
+    "energy ownership",
+    "parent company",
+    "state-owned enterprise",
+    "asset ownership",
+    "Global Energy Monitor",
+    "Global Energy Ownership Tracker",
+    "energy infrastructure"
+  ],
+  "providers": [
+    {
+      "name": "Global Energy Monitor",
+      "description": "Non-profit research organization that builds the Global Energy Monitor trackers, asset-level databases of energy infrastructure researched from government, company and media sources and checked by regional researchers. Producer and licensor of all data here.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://globalenergymonitor.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes the GEM tracker releases as cloud-native GeoParquet and PMTiles with documentation and map styles. Converts formats, builds point geometry from GEM's own coordinates and renames columns to snake_case; adds no records and changes no values.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-energy-monitor-catalog"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -158.128853,
+          -54.809613,
+          179.387847,
+          73.509934
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-11-01T00:00:00Z",
+          "2026-11-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T14:41:54Z",
+  "gem:release": "November 2026",
+  "gem:source_file": "Global-Energy-Ownership-Tracker-November-2026-V1.xlsx",
+  "table:primary_geometry": "geometry",
+  "table:row_count": 50655,
+  "table:columns": [
+    {
+      "name": "asset_type",
+      "type": "string",
+      "description": "Which kind of asset this row is, from the Asset_Ownership sheet's \"Asset Type\". All 11 of the tracker's asset types join to a geo collection already in this catalog: Coal Plant, Oil & Gas Plant and Bioenergy Plant (joined to power-plants), Coal Mine (coal-mines), Natural Gas Transmission Pipeline (gas-pipelines), LNG Terminals (lng-terminals), Cement or Concrete Plant (cement-plants), Chemicals (chemical-plants), Iron & Steel Plant (iron-steel-plants), Iron Ore Mine (iron-ore-mines) and Oil or NGL Pipeline (oil-ngl-pipelines). Ten of the eleven match 100%; Oil or NGL Pipeline does not (see AGENTS.md for the measured rate and why). Source column: \"Asset Type\"."
+    },
+    {
+      "name": "asset_id",
+      "type": "string",
+      "description": "GEM's own ID for the asset, in whichever scheme its host collection publishes: \"GEM location ID\" for power plant units, \"GEM Mine ID\" for coal mines, \"ProjectID\" for pipelines and terminals, \"GEM plant ID\" for cement, chemical and iron and steel plants, \"GEM asset ID\" for iron ore mines. Shared by every unit or phase of the same plant, mine or terminal. Source column: \"Asset ID\"."
+    },
+    {
+      "name": "asset_unit_id",
+      "type": "string",
+      "description": "GEM's unit, phase or terminal-unit ID, null for Coal Mine and Natural Gas Transmission Pipeline rows, which Asset_Ownership tracks at the asset_id grain only. This is the join key to power-plants.gem_unit_phase_id and lng-terminals.unitid. Source column: \"Asset Unit ID\"."
+    },
+    {
+      "name": "asset_name",
+      "type": "string",
+      "description": "The asset's name as Asset_Ownership names it. One value per asset_type plus asset_id/asset_unit_id group; any_value() picked one copy of an identical name repeated across that asset's ownership edges. Source column: \"Asset Name\"."
+    },
+    {
+      "name": "host_collection",
+      "type": "string",
+      "description": "Derived. Which collection in this catalog supplied this row's geometry and country: power-plants, coal-mines, gas-pipelines, lng-terminals, cement-plants, chemical-plants, iron-steel-plants, iron-ore-mines or oil-ngl-pipelines. Join back to that collection on asset_unit_id (power-plants.gem_unit_phase_id, lng-terminals.unitid) or asset_id (gem_mine_id, project_id, gem_plant_id or gem_asset_id, by host) for status, capacity and every other host attribute. Not a GEM column. Source column: none."
+    },
+    {
+      "name": "country_area",
+      "type": "string",
+      "description": "Country or area, borrowed unchanged from the host collection's own country field (most hosts call it \"Country/Area\"; gas-pipelines and oil-ngl-pipelines call it \"Countries/Areas\" and can hold more than one country for a pipeline that crosses a border). Not from the ownership tracker. Source column: none (borrowed from the host collection)."
+    },
+    {
+      "name": "owner_count",
+      "type": "int64",
+      "description": "Derived. Number of Asset_Ownership rows (immediate-owner edges) for this asset: one row per distinct owner. An asset with several owners has several edges rolled into this one row; see AGENTS.md before you sum anything across assets. Not a GEM column. Source column: none."
+    },
+    {
+      "name": "majority_owner_entity_id",
+      "type": "string",
+      "description": "Derived. The GEM Entity ID of the immediate owner with the largest \"% Share of Ownership\" among this asset's edges. Ties (more than one owner at the same largest share) are broken by the lowest Entity ID, flagged in majority_owner_tied; see AGENTS.md. Not a GEM column. Source column: \"Immediate Owner Entity ID\"."
+    },
+    {
+      "name": "majority_owner_name",
+      "type": "string",
+      "description": "Derived. The majority (or tie-broken) immediate owner's name. Not a GEM column. Source column: \"Immediate Owner Entity Name\"."
+    },
+    {
+      "name": "majority_owner_entity_type",
+      "type": "string",
+      "description": "Derived. The majority owner's Entity Type, resolved through entities.parquet (All_Entities): legal entity, state, state body, arrangement, unknown entity or person. GEM's definition: \"The options follow the definitions in the Beneficial Ownership Data Standard\". Not a GEM column. Source column: \"Entity Type\" of entities.parquet."
+    },
+    {
+      "name": "majority_owner_country",
+      "type": "string",
+      "description": "Derived. The majority owner's Headquarters Country, or Registration Country where Headquarters Country is null, from entities.parquet. Compared to country_area to derive ownership_origin; the comparison is an exact string match, not a geocoded one, so a spelling difference between the two country fields can read as 'foreign' when the country is really the same. See AGENTS.md. Not a GEM column. Source column: \"Headquarters Country\", \"Registration Country\" of entities.parquet."
+    },
+    {
+      "name": "majority_owner_share_pct",
+      "type": "float64",
+      "description": "Derived. The majority owner's \"% Share of Ownership\", 0 to 100. Not a GEM column. Source column: \"% Share of Ownership\"."
+    },
+    {
+      "name": "majority_owner_tied",
+      "type": "bool",
+      "description": "Derived. True when two or more owners of this asset share the largest reported ownership share; majority_owner_entity_id then names only the one with the lowest Entity ID, not a true majority. Not a GEM column. Source column: none."
+    },
+    {
+      "name": "ownership_origin",
+      "type": "string",
+      "description": "Derived. 'domestic' when majority_owner_country equals country_area (exact text match), 'foreign' when both are known and differ, 'unknown' when either is null. A coarse cross-border signal only; see its caveat under majority_owner_country. Not a GEM column. Source column: none."
+    },
+    {
+      "name": "state_owned_share_pct",
+      "type": "float64",
+      "description": "Derived. Sum of \"% Share of Ownership\" across every owner of this asset whose Entity Type is state or state body. 0 when no owner is state or state body. Not a GEM column. Source column: \"% Share of Ownership\", \"Entity Type\" of entities.parquet."
+    },
+    {
+      "name": "state_ownership_class",
+      "type": "string",
+      "description": "Derived. 'none' when state_owned_share_pct is 0, 'full' when it is 100 or more (imputed shares can push the sum slightly over 100), 'partial' otherwise. Not a GEM column. Source column: none."
+    },
+    {
+      "name": "total_share_reported_pct",
+      "type": "float64",
+      "description": "Derived. Sum of \"% Share of Ownership\" across every owner of this asset. Often not 100: shares can be imputed, rounded or simply not add to a full accounting in GEM's source documents. Do not read a value under 100 as 'the rest is unowned'. Not a GEM column. Source column: \"% Share of Ownership\"."
+    },
+    {
+      "name": "any_imputed_share",
+      "type": "bool",
+      "description": "Derived. True when at least one of this asset's ownership edges has \"Share Imputed?\" = 'imputed value', meaning GEM estimated rather than sourced that share. Not a GEM column. Source column: \"Share Imputed?\"."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point geometry for every asset type except Natural Gas Transmission Pipeline and Oil or NGL Pipeline, whose host collections (gas-pipelines, oil-ngl-pipelines) carry line geometry instead, null where that host has no drawn route for the asset. Borrowed unchanged from host_collection's own geometry column, in OGC:CRS84. This file mixes Point and MultiLineString geometry; filter on host_collection (or whether it is in ('gas-pipelines', 'oil-ngl-pipelines')) to separate them. Source column: none (borrowed from the host collection)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax); null for the rows whose geometry is null. Source column: none."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./energy-ownership.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Mapped assets with rolled-up ownership, GeoParquet (November 2026)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 34542833,
+      "file:checksum": "1220a5e57a08d211d3256750139e991e4f6348580f437523041cdcf42cc0c421761c",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 50655,
+      "description": "GeoParquet 1.1, one row per mapped asset (50,655 rows, 50,442 distinct assets: 213 rows repeat a coal-mines asset's ownership rollup across that mine's separate project-phase points, so count assets with count(DISTINCT ...), never count(*); see AGENTS.md), 49,873 with geometry. Geometry is borrowed, unchanged, from whichever host collection the asset belongs to (`host_collection` says which); this file mixes Point and MultiLineString geometry. Ownership (owner count, majority owner, state-owned share) is rolled up here from the tracker's edge-level Asset_Ownership sheet, republished in full, unrolled, as asset-ownership.parquet."
+    },
+    "pmtiles": {
+      "href": "./energy-ownership.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Mapped assets with rolled-up ownership, PMTiles (November 2026)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 47067228,
+      "file:checksum": "12200d46b8ca34f83eff21879d4dc2145f4487a4570ed1d297ee48f0891209921649",
+      "pmtiles:layers": [
+        "energy-ownership"
+      ],
+      "description": "Vector tiles, one layer `energy-ownership`, zoom 0 to 10, holding only the 49,873 mapped assets that have geometry (782 rows of the 50,655 in the GeoParquet have none and are absent from the tiles). Carries a subset of columns for styling and popups; query the GeoParquet for the rest."
+    },
+    "style-asset-type": {
+      "href": "./styles/asset-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Asset type",
+      "description": "Which kind of energy or industrial asset: coal and gas/oil power units, bioenergy units, coal mines, gas and oil/NGL transmission pipelines (drawn as lines), LNG terminal units, cement, chemical and iron and steel plants, and iron ore mines.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 4615,
+      "file:checksum": "1220c5b0dd1da20ba9646cc551a05ed9c98c04814722b4ad622a79a7baf3fef9fa11"
+    },
+    "style-owner-entity-type": {
+      "href": "./styles/owner-entity-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Majority owner's entity type",
+      "description": "The kind of entity (legal entity, state, state body, arrangement, unknown entity or person) that holds the largest reported ownership share of each asset.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3652,
+      "file:checksum": "1220c69b2b1c8705504a58b876a9217c9774e532e4802dad5fbf877f024938c58c8c"
+    },
+    "style-state-ownership": {
+      "href": "./styles/state-ownership.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "State ownership",
+      "description": "Whether any owner of the asset is a state or state body: none, a partial state share, or fully state-owned (state_owned_share_pct 100 or more).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3124,
+      "file:checksum": "12200570b26b642d0aeb09c0b62fc2d60033df7ee2e797dded7f63581d66a134035d"
+    },
+    "style-ownership-origin": {
+      "href": "./styles/ownership-origin.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Domestic or foreign majority owner",
+      "description": "Whether the asset's majority owner's country matches the asset's own country (domestic), differs (foreign), or either is unknown. A coarse text match; see AGENTS.md.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3173,
+      "file:checksum": "1220e899ca0ad3b661e74886a50685d3c4329369be884e0306f909d81a0d44ba53f9"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 220479,
+      "file:checksum": "12205109b830a129c53f402af01549b21726e3c2b0457d7d179f3f0f394c5ffd2c36",
+      "description": "Preview image rendered from the default style, \"Asset type\"."
+    },
+    "asset-ownership": {
+      "href": "./asset-ownership.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Full Asset_Ownership sheet, every asset type, edge level (November 2026)",
+      "description": "Every asset-to-immediate-owner ownership edge GEM reports, all 11 asset types, unchanged. One row per edge, not per asset.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1013159,
+      "file:checksum": "1220c799536711c840c0809ccd2dae9dc9938d5074578483fe34a6b528c28865cdfc",
+      "table:row_count": 53984,
+      "table:columns": [
+        {
+          "name": "asset_type",
+          "type": "string",
+          "description": "Which kind of energy asset this row's owner edge belongs to; 11 values in this release. Source column: \"Asset Type\"."
+        },
+        {
+          "name": "asset_id",
+          "type": "string",
+          "description": "GEM's own ID for the asset's plant, mine, project or terminal (shared across its units). Source column: \"Asset ID\"."
+        },
+        {
+          "name": "asset_unit_id",
+          "type": "string",
+          "description": "GEM's own ID for the asset's unit or phase, where the asset type is tracked at that grain. Source column: \"Asset Unit ID\"."
+        },
+        {
+          "name": "asset_name",
+          "type": "string",
+          "description": "The asset's name, as GEM's asset-level tracker for that asset type names it. Source column: \"Asset Name\"."
+        },
+        {
+          "name": "immediate_owner_entity_id",
+          "type": "string",
+          "description": "Entity ID of the immediate owner of this asset (not walked up to an ultimate parent). Source column: \"Immediate Owner Entity ID\"."
+        },
+        {
+          "name": "immediate_owner_entity_name",
+          "type": "string",
+          "description": "Name of the immediate owner of this asset. Source column: \"Immediate Owner Entity Name\"."
+        },
+        {
+          "name": "pct_share_of_ownership",
+          "type": "float64",
+          "description": "Percent of this asset the immediate owner holds, 0 to 100. Source column: \"% Share of Ownership\"."
+        },
+        {
+          "name": "share_imputed",
+          "type": "string",
+          "description": "Whether GEM sourced this share directly ('known value, not imputed') or estimated it ('imputed value'). Source column: \"Share Imputed?\"."
+        }
+      ]
+    },
+    "entity-ownership": {
+      "href": "./entity-ownership.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Full Entity_Ownership sheet, entity-to-entity chain, edge level (November 2026)",
+      "description": "Every entity-to-entity ownership edge GEM reports (a subject entity's interested parties), the raw chain behind GEM's own parent computation.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1145364,
+      "file:checksum": "1220ccfa6c61ff038dd576bbaca26a361b3563cd72d2060aac5ceef9eda2cec551dd",
+      "table:row_count": 29322,
+      "table:columns": [
+        {
+          "name": "subject_entity_id",
+          "type": "string",
+          "description": "Entity ID of the entity owned by the interested party. Source column: \"Subject Entity ID\"."
+        },
+        {
+          "name": "subject_entity_name",
+          "type": "string",
+          "description": "Name of the entity owned by the interested party. Source column: \"Subject Entity Name\"."
+        },
+        {
+          "name": "interested_party_id",
+          "type": "string",
+          "description": "Entity ID of the entity holding an ownership share of the subject entity. Source column: \"Interested Party ID\"."
+        },
+        {
+          "name": "interested_party_name",
+          "type": "string",
+          "description": "Name of the entity holding an ownership share of the subject entity. Source column: \"Interested Party Name\"."
+        },
+        {
+          "name": "pct_share_of_ownership",
+          "type": "float64",
+          "description": "Percent of ownership the interested party holds in the subject entity, 0 to 100. GEM's note: \"If the percent value is missing it's because it couldn't be identified.\". Source column: \"% Share of Ownership\"."
+        },
+        {
+          "name": "data_source_url",
+          "type": "string",
+          "description": "Weblink to the data source documenting this ownership relationship. Source column: \"Data Source URL\"."
+        },
+        {
+          "name": "share_imputed",
+          "type": "string",
+          "description": "Whether GEM sourced this share directly ('known value, not imputed') or estimated it ('imputed value'). Source column: \"Share Imputed?\"."
+        }
+      ]
+    },
+    "entities": {
+      "href": "./entities.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Full All_Entities sheet, entity master (November 2026)",
+      "description": "Every entity GEM's ownership team tracks: name, entity type, country, registry identifiers and GEM's own computed ultimate parent.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 2012168,
+      "file:checksum": "1220757ac211124486796a5a0bf36be27ded1b1465e0c14d8bdbbd31ecc57eb73086",
+      "table:row_count": 30261,
+      "table:columns": [
+        {
+          "name": "entity_id",
+          "type": "string",
+          "description": "Unique identifier assigned by the Global Energy Monitor ownership team. Source column: \"Entity ID\"."
+        },
+        {
+          "name": "full_name",
+          "type": "string",
+          "description": "GEM's About sheet does not define this column; it is an external-registry identifier column. Source column: \"Full Name\"."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "GEM's About sheet does not define this column; it is an external-registry identifier column. Source column: \"Name\"."
+        },
+        {
+          "name": "name_local",
+          "type": "string",
+          "description": "Local names also used to refer to the entity that are not the name in the Name column, typically the non-English version of the entity name. Source column: \"Name Local\"."
+        },
+        {
+          "name": "name_other",
+          "type": "string",
+          "description": "Any other names known to be used, or formerly used, for the entity. Source column: \"Name Other\"."
+        },
+        {
+          "name": "abbreviation",
+          "type": "string",
+          "description": "Any entity name abbreviations known for the entity. Source column: \"Abbreviation\"."
+        },
+        {
+          "name": "entity_type",
+          "type": "string",
+          "description": "The options follow the definitions in the Beneficial Ownership Data Standard, with the most common types being legal entity, state, state body or arrangement. Source column: \"Entity Type\"."
+        },
+        {
+          "name": "legal_entity_type",
+          "type": "string",
+          "description": "GEM's About sheet does not define this column; it is an external-registry identifier column. Source column: \"Legal Entity Type\"."
+        },
+        {
+          "name": "publiclylisted",
+          "type": "float64",
+          "description": "True (1) when the company is publicly listed on a stock exchange. Source column: \"PubliclyListed\"."
+        },
+        {
+          "name": "home_page",
+          "type": "string",
+          "description": "Link to the entity's webpage. Source column: \"Home Page\"."
+        },
+        {
+          "name": "registration_country",
+          "type": "string",
+          "description": "Country of legal registration. If registration is at a subnational level, as in the United States, the subdivision is in Registration Subdivision. Source column: \"Registration Country\"."
+        },
+        {
+          "name": "registration_subdivision",
+          "type": "string",
+          "description": "Subnational registration division, where registration is not national. Source column: \"Registration Subdivision\"."
+        },
+        {
+          "name": "headquarters_country",
+          "type": "string",
+          "description": "Country of the entity's headquarters, by country and, where available, subdivision. Source column: \"Headquarters Country\"."
+        },
+        {
+          "name": "headquarters_subdivision",
+          "type": "string",
+          "description": "Subnational headquarters division, where available. Source column: \"Headquarters Subdivision\"."
+        },
+        {
+          "name": "gem_parents",
+          "type": "string",
+          "description": "GEM's own computed ultimate parent name(s) for this entity, following the rule GEM states: the lowest-level publicly listed company if any; else the highest-level state-owned enterprise if any; else the highest-level privately owned company. `; `-separated when there is more than one parent branch, each with a `[share%]` suffix. See AGENTS.md for the full quoted rule and a tested recipe. Source column: \"Gem parents\"."
+        },
+        {
+          "name": "gem_parents_ids",
+          "type": "string",
+          "description": "Entity IDs matching Gem parents, in the same order and format. Source column: \"Gem parents IDs\"."
+        },
+        {
+          "name": "brazil_national_registry_of_legal_entities_federal_revenue_service",
+          "type": "string",
+          "description": "Brazilian corporate registry number. An identifier for this entity in an external registry, populated mostly for legal entities. GEM's About sheet: \"This indicates an ID for an entity and are most commonly available only for legal entities.\". Source column: \"Brazil - National Registry of Legal Entities (Federal Revenue Service)\"."
+        },
+        {
+          "name": "global_legal_entity_identifier_index",
+          "type": "string",
+          "description": "Global Legal Entity Identifier Index (GLEIF). An identifier for this entity in an external registry, populated mostly for legal entities. GEM's About sheet: \"This indicates an ID for an entity and are most commonly available only for legal entities.\". Source column: \"Global Legal Entity Identifier Index\"."
+        },
+        {
+          "name": "india_corporate_identification_number_ministry_of_corporate_affairs",
+          "type": "string",
+          "description": "Indian corporate registry number. An identifier for this entity in an external registry, populated mostly for legal entities. GEM's About sheet: \"This indicates an ID for an entity and are most commonly available only for legal entities.\". Source column: \"India - Corporate Identification Number (Ministry of Corporate Affairs)\"."
+        },
+        {
+          "name": "permid_refinitiv_permanent_identifier",
+          "type": "string",
+          "description": "Refinitiv PermID. An identifier for this entity in an external registry, populated mostly for legal entities. GEM's About sheet: \"This indicates an ID for an entity and are most commonly available only for legal entities.\". Source column: \"PermID: Refinitiv Permanent Identifier\"."
+        },
+        {
+          "name": "russia_uniform_state_register_of_legal_entities_of_russian_federation",
+          "type": "float64",
+          "description": "Russian tax ID. An identifier for this entity in an external registry, populated mostly for legal entities. GEM's About sheet: \"This indicates an ID for an entity and are most commonly available only for legal entities.\". Source column: \"Russia - Uniform State Register of Legal Entities of Russian Federation\"."
+        },
+        {
+          "name": "sandp_capital_iq",
+          "type": "string",
+          "description": "Identifier for the entity as used by S&P Capital IQ. An identifier for this entity in an external registry, populated mostly for legal entities. GEM's About sheet: \"This indicates an ID for an entity and are most commonly available only for legal entities.\". Source column: \"S&P Capital IQ\"."
+        },
+        {
+          "name": "uk_companies_house",
+          "type": "string",
+          "description": "British corporate registry number. An identifier for this entity in an external registry, populated mostly for legal entities. GEM's About sheet: \"This indicates an ID for an entity and are most commonly available only for legal entities.\". Source column: \"UK Companies House\"."
+        },
+        {
+          "name": "us_sec_central_index_key",
+          "type": "string",
+          "description": "US Securities and Exchange Commission Central Index Key. An identifier for this entity in an external registry, populated mostly for legal entities. GEM's About sheet: \"This indicates an ID for an entity and are most commonly available only for legal entities.\". Source column: \"US SEC Central Index Key\"."
+        },
+        {
+          "name": "us_eia",
+          "type": "string",
+          "description": "IDs assigned by the US Energy Information Administration, as published in Form EIA-860, for entities that own power-generating projects. An identifier for this entity in an external registry, populated mostly for legal entities. GEM's About sheet: \"This indicates an ID for an entity and are most commonly available only for legal entities.\". Source column: \"US-EIA\"."
+        },
+        {
+          "name": "joint_venture",
+          "type": "bool",
+          "description": "True when the company is a joint venture. Source column: \"Joint Venture\"."
+        },
+        {
+          "name": "entity_status",
+          "type": "string",
+          "description": "Whether an entity is no longer active: dissolved, inactive, or amalgamated into another entity. Source column: \"Entity Status\"."
+        },
+        {
+          "name": "merged_into",
+          "type": "string",
+          "description": "The Entity ID of the entity this one was amalgamated into, where Entity Status says so. Source column: \"Merged Into\"."
+        },
+        {
+          "name": "entity_status_data_source_url",
+          "type": "string",
+          "description": "Link to the source documenting the entity's dissolution or amalgamation. Source column: \"Entity Status Data Source URL\"."
+        }
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Finance and corporates trackers"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/finance-and-corporates/energy-ownership/collection.json",
+      "type": "application/json",
+      "title": "Global Energy Ownership Tracker: mapped assets and full ownership tables (November 2026)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/energy-ownership.png",
+      "type": "image/png",
+      "title": "Global Energy Ownership Tracker: mapped assets and full ownership tables (November 2026) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://globalenergymonitor.org/projects/global-energy-ownership-tracker/",
+      "type": "text/html",
+      "title": "Global Energy Ownership Tracker, Global Energy Monitor (source page and download form)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./energy-ownership.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Mapped assets with rolled-up ownership, PMTiles (November 2026)",
+      "pmtiles:layers": [
+        "energy-ownership"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/finance-and-corporates/energy-ownership/collection.json",
+      "type": "text/html",
+      "title": "Global Energy Ownership Tracker: mapped assets and full ownership tables (November 2026) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "version": 8,
+  "name": "LNG carriers by carrying capacity (cbm)",
+  "metadata": {
+    "portolan:collection": "lng-carriers"
+  },
+  "sources": {
+    "lng-carriers": {
+      "type": "vector",
+      "url": "pmtiles://../lng-carriers.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "no-capacity",
+      "type": "circle",
+      "source": "lng-carriers",
+      "source-layer": "lng-carriers",
+      "paint": {
+        "circle-color": "#bdbdc6",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          2.0,
+          5,
+          4.0,
+          9,
+          6.0,
+          12,
+          8.0
+        ],
+        "circle-opacity": 0.6,
+        "circle-stroke-color": "#032026",
+        "circle-stroke-width": 0.4,
+        "circle-stroke-opacity": 0.5
+      },
+      "filter": [
+        "!",
+        [
+          "has",
+          "capacity"
+        ]
+      ]
+    },
+    {
+      "id": "vessels",
+      "type": "circle",
+      "source": "lng-carriers",
+      "source-layer": "lng-carriers",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "capacity"
+          ],
+          "#e3f3f1",
+          100000,
+          "#a9d9d3",
+          150000,
+          "#6fc0b5",
+          175000,
+          "#2aa198",
+          200000,
+          "#1a6e6e",
+          250000,
+          "#0f4c5c"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity"
+              ],
+              150000
+            ],
+            30000,
+            1.5,
+            271000,
+            3.0
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity"
+              ],
+              150000
+            ],
+            30000,
+            3.0,
+            271000,
+            6.0
+          ],
+          9,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity"
+              ],
+              150000
+            ],
+            30000,
+            5.0,
+            271000,
+            10.0
+          ]
+        ],
+        "circle-opacity": 0.88,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "capacity"
+          ],
+          "rgba(20,20,20,0.6)",
+          100000,
+          "rgba(20,20,20,0.6)",
+          150000,
+          "rgba(20,20,20,0.6)",
+          175000,
+          "rgba(20,20,20,0.6)",
+          200000,
+          "rgba(255,255,255,0.85)",
+          250000,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "filter": [
+        "has",
+        "capacity"
+      ]
+    }
+  ]
+}

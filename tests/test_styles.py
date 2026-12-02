@@ -66,7 +66,7 @@ def main() -> int:
         duckdb = None
     con = duckdb.connect() if duckdb else None
 
-    for coll_path in sorted(CATALOG.glob("*/collection.json")):
+    for coll_path in sorted(CATALOG.rglob("collection.json")):
         coll = json.loads(coll_path.read_text())
         cid = coll["id"]
         layers = coll["assets"].get("pmtiles", {}).get("pmtiles:layers", [])

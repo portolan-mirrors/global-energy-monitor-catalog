@@ -1,0 +1,180 @@
+{
+  "version": 8,
+  "name": "Geothermal units by technology",
+  "metadata": {
+    "portolan:collection": "geothermal"
+  },
+  "sources": {
+    "geothermal": {
+      "type": "vector",
+      "url": "pmtiles://../geothermal.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "units",
+      "type": "circle",
+      "source": "geothermal",
+      "source-layer": "geothermal",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "technology"
+          ],
+          "dry steam",
+          "#2d1b4e",
+          "flash steam - single",
+          "#5433a1",
+          "flash steam - double",
+          "#7456c9",
+          "flash steam - triple",
+          "#9b85dd",
+          "flash steam - unknown",
+          "#463a6e",
+          "binary cycle",
+          "#3f6fc9",
+          "enhanced geothermal systems (EGS)",
+          "#8a4fae",
+          "advanced geothermal systems (AGS)",
+          "#b06fc9",
+          "geopressured geothermal system (GGS)",
+          "#6b3f94",
+          "unknown type",
+          "#a8a2b5",
+          "#d9d4e3"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "unit_capacity_mw"
+              ],
+              2
+            ],
+            0,
+            1.5,
+            30,
+            2.5,
+            300,
+            4
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "unit_capacity_mw"
+              ],
+              2
+            ],
+            0,
+            3,
+            30,
+            5,
+            300,
+            9
+          ],
+          10,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "unit_capacity_mw"
+              ],
+              2
+            ],
+            0,
+            5,
+            30,
+            9,
+            300,
+            16
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "technology"
+          ],
+          "dry steam",
+          "rgba(255,255,255,0.85)",
+          "flash steam - single",
+          "rgba(255,255,255,0.85)",
+          "flash steam - double",
+          "rgba(255,255,255,0.85)",
+          "flash steam - triple",
+          "rgba(20,20,20,0.6)",
+          "flash steam - unknown",
+          "rgba(255,255,255,0.85)",
+          "binary cycle",
+          "rgba(255,255,255,0.85)",
+          "enhanced geothermal systems (EGS)",
+          "rgba(255,255,255,0.85)",
+          "advanced geothermal systems (AGS)",
+          "rgba(20,20,20,0.6)",
+          "geopressured geothermal system (GGS)",
+          "rgba(255,255,255,0.85)",
+          "unknown type",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "unit_capacity_mw"
+          ],
+          0
+        ]
+      }
+    }
+  ]
+}

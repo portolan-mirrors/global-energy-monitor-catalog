@@ -1,0 +1,156 @@
+{
+  "version": 8,
+  "name": "Coal terminals by product type",
+  "metadata": {
+    "portolan:collection": "coal-terminals"
+  },
+  "sources": {
+    "coal-terminals": {
+      "type": "vector",
+      "url": "pmtiles://../coal-terminals.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "terminals",
+      "type": "circle",
+      "source": "coal-terminals",
+      "source-layer": "coal-terminals",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "product_type"
+          ],
+          "Coal",
+          "#151b1f",
+          "All Cargo",
+          "#6b7a85",
+          "Dry Bulk",
+          "#a9b4bd",
+          "#d9d4c9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mt"
+              ],
+              3
+            ],
+            0,
+            1.5,
+            10,
+            2.5,
+            60,
+            4
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mt"
+              ],
+              3
+            ],
+            0,
+            3,
+            10,
+            5,
+            60,
+            9
+          ],
+          9,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mt"
+              ],
+              3
+            ],
+            0,
+            5,
+            10,
+            9,
+            60,
+            16
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "product_type"
+          ],
+          "Coal",
+          "rgba(255,255,255,0.85)",
+          "All Cargo",
+          "rgba(20,20,20,0.6)",
+          "Dry Bulk",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "-",
+          0,
+          [
+            "coalesce",
+            [
+              "get",
+              "capacity_mt"
+            ],
+            3
+          ]
+        ]
+      }
+    }
+  ]
+}

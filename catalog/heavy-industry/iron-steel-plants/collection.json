@@ -1,0 +1,696 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "heavy-industry/iron-steel-plants",
+  "title": "Iron and steel plants: Global Iron and Steel Tracker, September 2026",
+  "description": "1,293 iron and steel plants from the [Global Iron and Steel Tracker](https://globalenergymonitor.org/projects/global-iron-steel-tracker/) of [Global Energy Monitor](https://globalenergymonitor.org/), September 2026 release, in 91 countries and areas. Each row is one plant with a rolled-up status (operating 935, announced 107, retired 93, construction 57, operating pre-retirement 35, cancelled 34, mothballed 31, mothballed pre-retirement 1), a simplified production route, operating steel and iron capacity, owners and parents with their GEM entity IDs, and unit counts and summed capacity by production equipment type (blast furnace, direct reduced iron, basic oxygen furnace, electric arc furnace, induction furnace, open hearth furnace), at GEM's own coordinates. This database only includes plants with crude iron/steelmaking capacity of five hundred thousand tonnes per annum (0.5 mtpa) and greater. GEM tracks both the coal-based route (blast furnace-basic oxygen furnace, open hearth furnace) and the electricity-based route (electric arc furnace, using scrap, pig iron or direct reduced iron); primary_route is the simplified column to group by when comparing the two. A companion non-geo data asset, iron-steel-plants-units, carries the full unit-level detail behind those counts. Read [AGENTS.md](AGENTS.md) before querying, especially the layer decision and the status rollup.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "iron and steel",
+    "steel plant",
+    "ironworks",
+    "blast furnace",
+    "basic oxygen furnace",
+    "electric arc furnace",
+    "direct reduced iron",
+    "DRI",
+    "induction furnace",
+    "heavy industry",
+    "steel decarbonization",
+    "energy infrastructure",
+    "Global Energy Monitor",
+    "Global Iron and Steel Tracker",
+    "GIST"
+  ],
+  "providers": [
+    {
+      "name": "Global Energy Monitor",
+      "description": "Non-profit research organization that builds the Global Energy Monitor trackers, asset-level databases of energy infrastructure researched from government, company and media sources and checked by regional researchers. Producer and licensor of all data here.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://globalenergymonitor.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes the GEM tracker releases as cloud-native GeoParquet and PMTiles with documentation and map styles. Converts formats, builds point geometry from GEM's own coordinates and renames columns to snake_case; adds no records and changes no values.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-energy-monitor-catalog"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -123.163599,
+          -37.831379,
+          174.728098,
+          67.189096
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-09-01T00:00:00Z",
+          "2026-09-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T14:38:24Z",
+  "gem:release": "September 2026",
+  "gem:source_file": "Plant-level data - Global Iron and Steel Tracker - September 2026 (V1).xlsx",
+  "table:primary_geometry": "geometry",
+  "table:row_count": 1293,
+  "table:columns": [
+    {
+      "name": "gem_plant_id",
+      "type": "string",
+      "description": "A unique GEM identifier is assigned to each plant. Uses format P10000012XXXX where P stands for \"plant\", and XXXX increases with every new plant added to the GIST. Source column: \"GEM plant ID\"."
+    },
+    {
+      "name": "plant_name_english",
+      "type": "string",
+      "description": "Common plant name for iron/steel plant in English language. Source column: \"Plant name (English)\"."
+    },
+    {
+      "name": "plant_name_other_language",
+      "type": "string",
+      "description": "Common plant name for iron/steel plant in other language. Language indicated in parentheses following plant name. Source column: \"Plant name (other language)\"."
+    },
+    {
+      "name": "other_plant_names_english",
+      "type": "string",
+      "description": "Other plant names for iron/steel plant in English language. Source column: \"Other plant names (English)\"."
+    },
+    {
+      "name": "other_plant_names_other_language",
+      "type": "string",
+      "description": "Other plant names for iron/steel plant in other language. Language indicated in parentheses following plant name. Source column: \"Other plant names (other language)\"."
+    },
+    {
+      "name": "owner",
+      "type": "string",
+      "description": "Immediate owner/operator of iron/steel plant. Source column: \"Owner\"."
+    },
+    {
+      "name": "owner_other_language",
+      "type": "string",
+      "description": "Name of immediate owner/operator of iron/steel plant in other language. Source column: \"Owner (other language)\"."
+    },
+    {
+      "name": "owner_gem_entity_id",
+      "type": "string",
+      "description": "Global Energy Monitor's entity ID for the owner/operator of the iron/steel plant. Entity IDs are separated by semicolons, with the ownership percentage in square brackets where GEM gives one. Join key to the Global Energy Ownership Tracker 'Entity ID'. Source column: \"Owner GEM entity ID\"."
+    },
+    {
+      "name": "owner_permid",
+      "type": "string",
+      "description": "PermID of the immediate owner/operator of the iron/steel plant. Source column: \"Owner PermID\"."
+    },
+    {
+      "name": "soe_status",
+      "type": "string",
+      "description": "Identifies an iron/steel plant as a \"full\" or \"partial\" state-owned enterprise (SOE)/government linked company (GLC). Null means GEM does not classify the plant as a state-owned enterprise or government-linked company, not that GEM confirmed private ownership. Source column: \"SOE status\"."
+    },
+    {
+      "name": "parent_english",
+      "type": "string",
+      "description": "Parent companies and respective ownership shares. Source column: \"Parent (English)\"."
+    },
+    {
+      "name": "parent_gem_entity_id",
+      "type": "string",
+      "description": "Global Energy Monitor's entity ID for the parent companies and respective ownership shares. Entity IDs are separated by semicolons, with the ownership percentage in square brackets where GEM gives one. Join key to the Global Energy Ownership Tracker 'Entity ID'. Source column: \"Parent GEM entity ID\"."
+    },
+    {
+      "name": "parent_permid",
+      "type": "string",
+      "description": "PermIDs of Parent companies and respective ownership shares. Source column: \"Parent PermID\"."
+    },
+    {
+      "name": "location_address",
+      "type": "string",
+      "description": "Physical address of iron/steel plant. Source column: \"Location address\"."
+    },
+    {
+      "name": "location_address_other_language",
+      "type": "string",
+      "description": "Physical address of iron/steel plant in local language. Source column: \"Location address (other language)\"."
+    },
+    {
+      "name": "municipality",
+      "type": "string",
+      "description": "Municipality (city, village, town). Source column: \"Municipality\"."
+    },
+    {
+      "name": "subnational_unit",
+      "type": "string",
+      "description": "Subnational unit (province, state). Source column: \"Subnational unit\"."
+    },
+    {
+      "name": "country_area",
+      "type": "string",
+      "description": "Country or territory. Source column: \"Country/area\"."
+    },
+    {
+      "name": "region",
+      "type": "string",
+      "description": "WEO region. Source column: \"Region\"."
+    },
+    {
+      "name": "coordinate_accuracy",
+      "type": "string",
+      "description": "Coordinate accuracy defined as \"exact\" = location confirmed via satellite imagery, \"approximate\" = location estimated or undefined. Source column: \"Coordinate accuracy\"."
+    },
+    {
+      "name": "gem_wiki_page",
+      "type": "string",
+      "description": "Link to GEM wiki page. A URL on GEM.wiki. Source column: \"GEM wiki page\"."
+    },
+    {
+      "name": "plant_age",
+      "type": "float64",
+      "description": "Age of plant in years. Mixed numeric (years, including fractional years) and text; 'unknown' is kept in plant_age_text. Source column: \"Plant age\"."
+    },
+    {
+      "name": "plant_age_text",
+      "type": "string",
+      "description": "Text kept verbatim where plant_age is not numeric. Source column: \"Plant age\"."
+    },
+    {
+      "name": "announced_date",
+      "type": "string",
+      "description": "Date of announcement/proposal of iron/steel plant in the format YYYY-MM-DD. Source column: \"Announced date\"."
+    },
+    {
+      "name": "construction_date",
+      "type": "string",
+      "description": "Date that construction on the iron/steel plant began in the format YYYY-MM-DD. Source column: \"Construction date\"."
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "description": "Date that the plant began producing iron/steel in the format YYYY-MM-DD. Source column: \"Start date\"."
+    },
+    {
+      "name": "pre_retirement_announcement_date",
+      "type": "string",
+      "description": "Date the company announced its plans to retire the plant in the format YYYY-MM-DD. Source column: \"Pre-retirement announcement date\"."
+    },
+    {
+      "name": "idled_date",
+      "type": "string",
+      "description": "Date that iron/steel plant stops iron or steel production, but has not been disassembled or permanently closed, in the format YYYY-MM-DD. Source column: \"Idled date\"."
+    },
+    {
+      "name": "retired_date",
+      "type": "string",
+      "description": "Date that iron/steel plant was permanently closed, either after being disassembled or after a period of inactivity (after 5 years of “mothballed”), in the format YYYY-MM-DD. Source column: \"Retired date\"."
+    },
+    {
+      "name": "ferronickel_capacity_ttpa",
+      "type": "float64",
+      "description": "Plant-level capacity for ferronickel (ttpa). Mixed numeric and text. A cell reading '>0' or '>NNNN' means GEM confirmed the capacity exceeds that floor without a precise figure; kept verbatim in the _text companion. 'unknown' means GEM could not determine a figure. Source column: \"Ferronickel capacity (ttpa)\"."
+    },
+    {
+      "name": "ferronickel_capacity_ttpa_text",
+      "type": "string",
+      "description": "Text kept verbatim where ferronickel_capacity_ttpa is not numeric. Source column: \"Ferronickel capacity (ttpa)\"."
+    },
+    {
+      "name": "sinter_plant_capacity_ttpa",
+      "type": "float64",
+      "description": "Plant-level capacity for sinter (ttpa). Mixed numeric and text; see ferronickel_capacity_ttpa for what '>0'/'>NNNN'/'unknown' mean. Source column: \"Sinter plant capacity (ttpa)\"."
+    },
+    {
+      "name": "sinter_plant_capacity_ttpa_text",
+      "type": "string",
+      "description": "Text kept verbatim where sinter_plant_capacity_ttpa is not numeric. Source column: \"Sinter plant capacity (ttpa)\"."
+    },
+    {
+      "name": "coking_plant_capacity_ttpa",
+      "type": "float64",
+      "description": "Plant level capacity for coke (ttpa). Mixed numeric and text; see ferronickel_capacity_ttpa for what '>0'/'>NNNN'/'unknown' mean. Source column: \"Coking plant capacity (ttpa)\"."
+    },
+    {
+      "name": "coking_plant_capacity_ttpa_text",
+      "type": "string",
+      "description": "Text kept verbatim where coking_plant_capacity_ttpa is not numeric. Source column: \"Coking plant capacity (ttpa)\"."
+    },
+    {
+      "name": "pelletizing_plant_capacity_ttpa",
+      "type": "float64",
+      "description": "Plant level capacity for pellets (ttpa). Mixed numeric and text; see ferronickel_capacity_ttpa for what '>0'/'>NNNN'/'unknown' mean. Source column: \"Pelletizing plant capacity (ttpa)\"."
+    },
+    {
+      "name": "pelletizing_plant_capacity_ttpa_text",
+      "type": "string",
+      "description": "Text kept verbatim where pelletizing_plant_capacity_ttpa is not numeric. Source column: \"Pelletizing plant capacity (ttpa)\"."
+    },
+    {
+      "name": "category_steel_product",
+      "type": "string",
+      "description": "Categorizes steel products as \"crude\", \"semi-finished\", or \"finished rolled\" steel products. Comma-separated list; a plant can carry more than one category. Source column: \"Category steel product\"."
+    },
+    {
+      "name": "steel_products",
+      "type": "string",
+      "description": "Lists steel products produced at plant. Not comprehensive. Free-text list of products. GEM states this list is not comprehensive. Source column: \"Steel products\"."
+    },
+    {
+      "name": "steel_sector_end_users",
+      "type": "string",
+      "description": "Steel sector end user market. Categories are \"automotive\", \"building and infrastructure\", \"energy\", \"steel packaging\", \"transport\", \"tools and machinery\". Source column: \"Steel sector end users\"."
+    },
+    {
+      "name": "workforce_size",
+      "type": "float64",
+      "description": "Number of workers at the plant. Mixed numeric and text; 'unknown' is kept in workforce_size_text. Source column: \"Workforce size\"."
+    },
+    {
+      "name": "workforce_size_text",
+      "type": "string",
+      "description": "Text kept verbatim where workforce_size is not numeric. Source column: \"Workforce size\"."
+    },
+    {
+      "name": "iso_14001",
+      "type": "string",
+      "description": "Certification year for current ISO 14001 environmental management certification. Plants known to be certified but with unknown year of certification enter \"yes\". Plants with previous certification that appears expired enter \"expired\". Mixed content: a certification year, or the text 'yes' (certified, year unknown), 'no' (not known to be certified) or 'expired'. Source column: \"ISO 14001\"."
+    },
+    {
+      "name": "iso_50001",
+      "type": "string",
+      "description": "Certification year for current ISO 50001 environmental management certification. Plants known to be certified but with unknown year of certification enter \"yes\". Plants with previous certification that appears expired enter \"expired\". Mixed content: a certification year, or the text 'yes' (certified, year unknown), 'no' (not known to be certified) or 'expired'. Source column: \"ISO 50001\"."
+    },
+    {
+      "name": "responsiblesteel_certification",
+      "type": "string",
+      "description": "Certification month and year for current ResponsibleSteel certification. Mixed content: a certification month and year, or the text 'yes', 'no' or 'expired'. Source column: \"ResponsibleSteel certification\"."
+    },
+    {
+      "name": "main_production_equipment",
+      "type": "string",
+      "description": "Lists the main iron and steel production equipment operating at the plant from the following list: BF, DRI, BOF, EAF, IF, other/unspecified steel, other/unspecified iron. See the derived primary_route column for a 7-class simplification of this free-text field, used for map styling. Source column: \"Main production equipment\"."
+    },
+    {
+      "name": "power_source",
+      "type": "string",
+      "description": "Information about plant power system/source or utility that plant provides power to, if known. Source column: \"Power source\"."
+    },
+    {
+      "name": "iron_ore_source",
+      "type": "string",
+      "description": "Mine and/or company providing iron ore for iron/steel production, if known. Source column: \"Iron ore source\"."
+    },
+    {
+      "name": "met_coal_source",
+      "type": "string",
+      "description": "Mine and/or company providing metallurgical coal for iron/steel production, if known. Source column: \"Met coal source\"."
+    },
+    {
+      "name": "primary_route",
+      "type": "string",
+      "description": "Derived. GEM's main_production_equipment simplified to one of 7 classes by this priority: any BOF present -> 'BOF (incl. integrated BF-BOF)'; else EAF and DRI present -> 'DRI-EAF'; else EAF present -> 'EAF'; else DRI present -> 'DRI (iron only)'; else IF present -> 'IF'; else BF present -> 'BF (iron only)'; else 'other/unspecified'. For map styling; main_production_equipment keeps GEM's full free-text combination. Source column: \"Main production equipment\"."
+    },
+    {
+      "name": "plant_status",
+      "type": "string",
+      "description": "Derived. One status per plant, rolled up from every status line for the plant on GEM's 'Plant capacities and status' tab (1,848 lines for 1,293 plants; a plant with capacity at more than one status, e.g. one retired furnace and one operating furnace, has more than one line). The line with the most-active status wins, by this priority: operating, operating pre-retirement, construction, announced, mothballed, mothballed pre-retirement, retired, cancelled. GEM tracks status at the unit level only; this is the mirror's own rollup, not a GEM column. Source: 'Plant capacities and status' tab, column 'Status'."
+    },
+    {
+      "name": "operating_crude_steel_capacity_ttpa",
+      "type": "float64",
+      "description": "Derived. Sum of 'Nominal crude steel capacity (ttpa)' across the plant's status lines whose Status is 'operating' or 'operating pre-retirement', from GEM's 'Plant capacities and status' tab. Null where the plant has no operating steelmaking line (for example an iron-only BF or DRI plant, or a plant that is entirely announced, cancelled or retired). Source: 'Plant capacities and status' tab, columns 'Nominal crude steel capacity (ttpa)', 'Status'."
+    },
+    {
+      "name": "operating_iron_capacity_ttpa",
+      "type": "float64",
+      "description": "Derived. Sum of 'Nominal iron capacity (ttpa)' across the plant's status lines whose Status is 'operating' or 'operating pre-retirement', from GEM's 'Plant capacities and status' tab. Null where the plant has no operating ironmaking line. Source: 'Plant capacities and status' tab, columns 'Nominal iron capacity (ttpa)', 'Status'."
+    },
+    {
+      "name": "n_blast_furnace_units",
+      "type": "int32",
+      "description": "Derived. Count of blast furnace units at this plant (0 if none), from GEM's unit-level Iron unit data - Global Iron and Steel Tracker - September 2026 (V1).xlsx workbook, joined on GEM plant ID. Not a GEM column on this sheet."
+    },
+    {
+      "name": "blast_furnace_capacity_ttpa",
+      "type": "float64",
+      "description": "Derived. Summed 'Current capacity (ttpa)' of this plant's blast furnace units, from GEM's unit-level Iron unit data - Global Iron and Steel Tracker - September 2026 (V1).xlsx workbook. Null where the plant has none of this unit type. See the iron-steel-plants-units companion data asset for the row behind each unit. Not a GEM column on this sheet."
+    },
+    {
+      "name": "n_dri_furnace_units",
+      "type": "int32",
+      "description": "Derived. Count of direct reduced iron furnace units at this plant (0 if none), from GEM's unit-level Iron unit data - Global Iron and Steel Tracker - September 2026 (V1).xlsx workbook, joined on GEM plant ID. Not a GEM column on this sheet."
+    },
+    {
+      "name": "dri_furnace_capacity_ttpa",
+      "type": "float64",
+      "description": "Derived. Summed 'Current capacity (ttpa)' of this plant's direct reduced iron furnace units, from GEM's unit-level Iron unit data - Global Iron and Steel Tracker - September 2026 (V1).xlsx workbook. Null where the plant has none of this unit type. See the iron-steel-plants-units companion data asset for the row behind each unit. Not a GEM column on this sheet."
+    },
+    {
+      "name": "n_bof_units",
+      "type": "int32",
+      "description": "Derived. Count of basic oxygen furnace units at this plant (0 if none), from GEM's unit-level Steel unit data - Global Iron and Steel Tracker - September 2026 (V1).xlsx workbook, joined on GEM plant ID. Not a GEM column on this sheet."
+    },
+    {
+      "name": "bof_capacity_ttpa",
+      "type": "float64",
+      "description": "Derived. Summed 'Current capacity (ttpa)' of this plant's basic oxygen furnace units, from GEM's unit-level Steel unit data - Global Iron and Steel Tracker - September 2026 (V1).xlsx workbook. Null where the plant has none of this unit type. See the iron-steel-plants-units companion data asset for the row behind each unit. Not a GEM column on this sheet."
+    },
+    {
+      "name": "n_eaf_units",
+      "type": "int32",
+      "description": "Derived. Count of electric arc furnace units at this plant (0 if none), from GEM's unit-level Steel unit data - Global Iron and Steel Tracker - September 2026 (V1).xlsx workbook, joined on GEM plant ID. Not a GEM column on this sheet."
+    },
+    {
+      "name": "eaf_capacity_ttpa",
+      "type": "float64",
+      "description": "Derived. Summed 'Current capacity (ttpa)' of this plant's electric arc furnace units, from GEM's unit-level Steel unit data - Global Iron and Steel Tracker - September 2026 (V1).xlsx workbook. Null where the plant has none of this unit type. See the iron-steel-plants-units companion data asset for the row behind each unit. Not a GEM column on this sheet."
+    },
+    {
+      "name": "n_if_furnace_units",
+      "type": "int32",
+      "description": "Derived. Count of induction furnace units at this plant (0 if none), from GEM's unit-level Steel unit data - Global Iron and Steel Tracker - September 2026 (V1).xlsx workbook, joined on GEM plant ID. Not a GEM column on this sheet."
+    },
+    {
+      "name": "if_furnace_capacity_ttpa",
+      "type": "float64",
+      "description": "Derived. Summed 'Current capacity (ttpa)' of this plant's induction furnace units, from GEM's unit-level Steel unit data - Global Iron and Steel Tracker - September 2026 (V1).xlsx workbook. Null where the plant has none of this unit type. See the iron-steel-plants-units companion data asset for the row behind each unit. Not a GEM column on this sheet."
+    },
+    {
+      "name": "n_ohf_units",
+      "type": "int32",
+      "description": "Derived. Count of open hearth furnace units at this plant (0 if none), from GEM's unit-level Steel unit data - Global Iron and Steel Tracker - September 2026 (V1).xlsx workbook, joined on GEM plant ID. Not a GEM column on this sheet."
+    },
+    {
+      "name": "ohf_capacity_ttpa",
+      "type": "float64",
+      "description": "Derived. Summed 'Current capacity (ttpa)' of this plant's open hearth furnace units, from GEM's unit-level Steel unit data - Global Iron and Steel Tracker - September 2026 (V1).xlsx workbook. Null where the plant has none of this unit type. See the iron-steel-plants-units companion data asset for the row behind each unit. Not a GEM column on this sheet."
+    },
+    {
+      "name": "latitude",
+      "type": "float64",
+      "description": "Derived. Latitude parsed from GEM's \"Coordinates\" string (\"lat, lon\"). Source column: \"Coordinates\"."
+    },
+    {
+      "name": "longitude",
+      "type": "float64",
+      "description": "Derived. Longitude parsed from GEM's \"Coordinates\" string (\"lat, lon\"). Source column: \"Coordinates\"."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point geometry (WKB, OGC:CRS84, longitude/latitude order) built from GEM's own coordinates. Source column: \"Coordinates\"."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax) of geometry; for a point it repeats the coordinates. Use it to filter by bounding box."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./iron-steel-plants.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Iron and steel plants, GeoParquet (September 2026)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 325938,
+      "file:checksum": "122027e752f050ae837f60f4390f21fd0a53d2b72d0872203c024e3494a99d645142",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 1293,
+      "description": "GeoParquet 1.1, one point per iron/steel plant with every GEM Plant_data column plus the derived status, route, capacity and unit-count columns, snake_case names, a bbox covering column, zstd compression, Hilbert order."
+    },
+    "pmtiles": {
+      "href": "./iron-steel-plants.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Iron and steel plants, PMTiles (September 2026)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1063533,
+      "file:checksum": "12201029c47e5da36c0cd384cdf95ebe51058979ab21f2c90c116f42c5d985d1d24d",
+      "pmtiles:layers": [
+        "iron-steel-plants"
+      ],
+      "description": "Vector tiles of the same points, layer 'iron-steel-plants', with only the attributes the styles and popups need; the GeoParquet holds all columns."
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Plant status",
+      "description": "Colour is the plant's rolled-up status: operating plants are darkest indigo, shading paler toward announced, mothballed, retired and cancelled.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2773,
+      "file:checksum": "12207654648376b60a9058ac60cf29f34a5506fe530d15228ed82090f4150a3ffee2"
+    },
+    "style-production-route": {
+      "href": "./styles/production-route.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Main production route",
+      "description": "Colour is primary_route, a 7-class simplification of GEM's main production equipment: BOF/integrated BF-BOF, EAF, DRI-EAF, DRI-only, BF-only, IF, and other/unspecified.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2179,
+      "file:checksum": "12205344b419b9d513b38d47488dd1041da588e72a891528ea2bbcb401ae27e0259c"
+    },
+    "style-capacity": {
+      "href": "./styles/capacity.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Operating crude steel capacity (ttpa)",
+      "description": "Darker, larger dots are plants with more operating crude steelmaking capacity; pale grey dots have no operating steelmaking capacity (iron-only plants, or plants that are entirely announced, cancelled or retired).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2820,
+      "file:checksum": "122087e7e5796654198e1637ef94bdf7feffe978afd245172c4ec42cf4754064833a"
+    },
+    "style-soe-status": {
+      "href": "./styles/soe-status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "State ownership",
+      "description": "Dark dots are full state-owned enterprises or government-linked companies, mid-tone dots are partial, pale dots are plants GEM does not classify as state-owned.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1607,
+      "file:checksum": "1220f630a92883fcdb13e8836d97c700ddd7db222558d64bb72ce1c88e9de64684d6"
+    },
+    "style-coordinate-accuracy": {
+      "href": "./styles/coordinate-accuracy.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Coordinate accuracy",
+      "description": "GEM's own accuracy flag: exact locations (confirmed by satellite imagery) versus approximate or undefined locations.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1638,
+      "file:checksum": "122004bc8ceef49cae9334dd99f6c7cd85366870c1a9ab35fd86bc601ac6e1679d63"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 121986,
+      "file:checksum": "122093f9ec775c510fe5f6572144b7b821c87c4edd2830784eecea91433bb723813f",
+      "description": "World map of the default style: iron and steel plants coloured by rolled-up status."
+    },
+    "units": {
+      "href": "./iron-steel-plants-units.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Iron and steel plant production units, GeoParquet-free table (September 2026)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 67793,
+      "file:checksum": "12202e6a0a20cbc874c0c491d2b25c21000e631b907c098326f7c72eb29b1ef1a6f9",
+      "table:row_count": 5862,
+      "table:columns": [
+        {
+          "name": "equipment_type",
+          "type": "string",
+          "description": "Derived. Which GEM unit-level sheet this row came from: blast furnace, direct reduced iron furnace, basic oxygen furnace, electric arc furnace, induction furnace or open hearth furnace. Not a GEM column."
+        },
+        {
+          "name": "gem_plant_id",
+          "type": "string",
+          "description": "GEM's plant identifier, format P10000012XXXX. Join key to gem_plant_id on the iron-steel-plants layer."
+        },
+        {
+          "name": "gem_unit_id",
+          "type": "string",
+          "description": "GEM's identifier for this production unit, format U10000014XXXX. Unique per row of this table."
+        },
+        {
+          "name": "unit_name",
+          "type": "string",
+          "description": "GEM's name for the unit, often a letter or number. 'unknown' means GEM assigned the number itself, not the plant operator."
+        },
+        {
+          "name": "country_area",
+          "type": "string",
+          "description": "Country or territory of the unit."
+        },
+        {
+          "name": "unit_status",
+          "type": "string",
+          "description": "Operating status of this unit: announced, construction, operating, operating pre-retirement, mothballed, mothballed pre-retirement, cancelled or retired. The plant layer's plant_status rolls these up to one status per plant."
+        },
+        {
+          "name": "announced_date",
+          "type": "string",
+          "description": "Date of announcement or proposal, format YYYY-MM-DD."
+        },
+        {
+          "name": "construction_date",
+          "type": "string",
+          "description": "Date construction began, format YYYY-MM-DD."
+        },
+        {
+          "name": "start_date",
+          "type": "string",
+          "description": "Date the unit started production, format YYYY-MM-DD."
+        },
+        {
+          "name": "pre_retirement_announcement_date",
+          "type": "string",
+          "description": "Date the company announced plans to retire the unit, format YYYY-MM-DD."
+        },
+        {
+          "name": "idled_date",
+          "type": "string",
+          "description": "Date the unit stopped production without being disassembled or permanently closed, format YYYY-MM-DD."
+        },
+        {
+          "name": "retired_date",
+          "type": "string",
+          "description": "Date the unit was permanently closed, format YYYY-MM-DD."
+        },
+        {
+          "name": "furnace_manufacturer",
+          "type": "string",
+          "description": "The company that manufactured the unit, if known."
+        },
+        {
+          "name": "furnace_model",
+          "type": "string",
+          "description": "The specific model of the unit, if known."
+        },
+        {
+          "name": "capacity_ttpa",
+          "type": "float64",
+          "description": "Production capacity of the unit in thousands of metric tonnes per annum (ttpa), as GEM's \"Current capacity (ttpa)\" column, cast to a number. Source column: \"Current capacity (ttpa)\"."
+        },
+        {
+          "name": "capacity_ttpa_text",
+          "type": "string",
+          "description": "Text kept verbatim where \"Current capacity (ttpa)\" is not a number (for example \">0\"), null otherwise. Source column: \"Current capacity (ttpa)\"."
+        }
+      ],
+      "description": "Non-spatial GeoParquet-free Parquet table, 5,862 rows, one per production unit across GEM's six unit-level sheets (blast furnace, direct reduced iron, basic oxygen furnace, electric arc furnace, induction furnace, open hearth furnace), harmonised to common columns. Joins to the data asset on gem_plant_id."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Heavy industry trackers"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/heavy-industry/iron-steel-plants/collection.json",
+      "type": "application/json",
+      "title": "Iron and steel plants: Global Iron and Steel Tracker, September 2026"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/iron-steel-plants.png",
+      "type": "image/png",
+      "title": "Iron and steel plants: Global Iron and Steel Tracker, September 2026 icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://globalenergymonitor.org/projects/global-iron-steel-tracker/",
+      "type": "text/html",
+      "title": "Global Iron and Steel Tracker, Global Energy Monitor (source page and download form)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./iron-steel-plants.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Iron and steel plants, PMTiles (September 2026)",
+      "pmtiles:layers": [
+        "iron-steel-plants"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/heavy-industry/iron-steel-plants/collection.json",
+      "type": "text/html",
+      "title": "Iron and steel plants: Global Iron and Steel Tracker, September 2026 in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ]
+}

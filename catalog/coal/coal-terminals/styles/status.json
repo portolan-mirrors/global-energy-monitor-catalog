@@ -1,0 +1,182 @@
+{
+  "version": 8,
+  "name": "Coal terminals by development status",
+  "metadata": {
+    "portolan:collection": "coal-terminals"
+  },
+  "sources": {
+    "coal-terminals": {
+      "type": "vector",
+      "url": "pmtiles://../coal-terminals.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "terminals",
+      "type": "circle",
+      "source": "coal-terminals",
+      "source-layer": "coal-terminals",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "Operating",
+          "#e6ab02",
+          "Construction",
+          "#3b474f",
+          "Proposed",
+          "#a9b4bd",
+          "Shelved",
+          "#6b7a85",
+          "Cancelled",
+          "#e3e7ea",
+          "Retired",
+          "#151b1f",
+          "Mothballed",
+          "#283137",
+          "#d9d4c9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mt"
+              ],
+              3
+            ],
+            0,
+            1.5,
+            10,
+            2.5,
+            60,
+            4
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mt"
+              ],
+              3
+            ],
+            0,
+            3,
+            10,
+            5,
+            60,
+            9
+          ],
+          9,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mt"
+              ],
+              3
+            ],
+            0,
+            5,
+            10,
+            9,
+            60,
+            16
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "Operating",
+          "rgba(20,20,20,0.6)",
+          "Construction",
+          "rgba(255,255,255,0.85)",
+          "Proposed",
+          "rgba(20,20,20,0.6)",
+          "Shelved",
+          "rgba(20,20,20,0.6)",
+          "Cancelled",
+          "rgba(20,20,20,0.6)",
+          "Retired",
+          "rgba(255,255,255,0.85)",
+          "Mothballed",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "Operating",
+          7,
+          "Construction",
+          6,
+          "Proposed",
+          5,
+          "Shelved",
+          4,
+          "Cancelled",
+          3,
+          "Retired",
+          2,
+          "Mothballed",
+          1,
+          0
+        ]
+      }
+    }
+  ]
+}

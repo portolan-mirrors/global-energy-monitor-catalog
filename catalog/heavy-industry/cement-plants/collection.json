@@ -1,0 +1,526 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "heavy-industry/cement-plants",
+  "title": "Cement and concrete plants: Global Cement and Concrete Tracker, July 2026",
+  "description": "3,884 cement and concrete plants from the [Global Cement and Concrete Tracker](https://globalenergymonitor.org/projects/global-cement-concrete-tracker/) of [Global Energy Monitor](https://globalenergymonitor.org/), July 2026 release, in 171 countries and areas. Each row is one plant with GEM's operating status (operating 3,448, retired 157, mothballed 94, announced 81, construction 60, unknown 22, cancelled 15, operating pre-retirement 7), plant type (integrated, grinding or clinker only), cement capacity, the colour of cement produced, clinker production method, a carbon capture (CCS/CCUS) flag, owners and parents with their GEM entity IDs, parsed from GEM's own coordinates. GEM's tracker covers integrated, grinding and clinker-only plants worldwide, operating, proposed, under construction, retired or mothballed; clinker production method is the column to group by when comparing the dominant dry process to the older, more energy-intensive wet process. Read [AGENTS.md](AGENTS.md) before querying, especially the notes on the \"unknown\" and null capacity values. Licensed CC BY 4.0; cite Global Energy Monitor.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "cement",
+    "concrete",
+    "cement plant",
+    "clinker",
+    "kiln",
+    "carbon capture",
+    "CCS",
+    "CCUS",
+    "heavy industry",
+    "cement production",
+    "energy infrastructure",
+    "Global Energy Monitor",
+    "Global Cement and Concrete Tracker"
+  ],
+  "providers": [
+    {
+      "name": "Global Energy Monitor",
+      "description": "Non-profit research organization that builds the Global Energy Monitor trackers, asset-level databases of energy infrastructure researched from government, company and media sources and checked by regional researchers. Producer and licensor of all data here.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://globalenergymonitor.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes the GEM tracker releases as cloud-native GeoParquet and PMTiles with documentation and map styles. Converts formats, builds point geometry from GEM's own coordinates and renames columns to snake_case; adds no records and changes no values.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-energy-monitor-catalog"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -123.023188,
+          -53.092404,
+          178.409998,
+          69.320995
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-07-01T00:00:00Z",
+          "2026-07-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T14:39:41Z",
+  "gem:release": "July 2026",
+  "gem:source_file": "Plant-level data - Global Cement and Concrete Tracker - July 2026 - Standard Copy V1.xlsx",
+  "table:primary_geometry": "geometry",
+  "table:row_count": 3884,
+  "table:columns": [
+    {
+      "name": "gem_plant_id",
+      "type": "string",
+      "description": "A unique GEM identifier is assigned to each plant. Uses format P10000012XXXX where P stands for \"plant\", and XXXX increases with every new plant added to the Global Cement and Concrete Tracker. Join key to the Global Energy Ownership Tracker's Asset_Ownership sheet, Asset Type 'Cement or Concrete Plant'. Source column: \"GEM plant ID\"."
+    },
+    {
+      "name": "plant_name_english",
+      "type": "string",
+      "description": "\"Company + Location + Cement Plant\" (ex. \"XYZ London Cement Plant\" for a cement plant located in London and owned by company XYZ). Source column: \"Plant name (English)\"."
+    },
+    {
+      "name": "plant_name_other_language",
+      "type": "string",
+      "description": "The plant's name in other language. Language indicated in parentheses following plant name. Source column: \"Plant name (other language)\"."
+    },
+    {
+      "name": "other_plant_names_english",
+      "type": "string",
+      "description": "Alternate names used for plants that do not conform to our standard naming convention. For example, if the owning company refers to the plants using an ambiguous term not associated with the location of the plant. Source column: \"Other plant names (English)\"."
+    },
+    {
+      "name": "other_plant_names_other_language",
+      "type": "string",
+      "description": "Alternate names used for plants that do not conform to our standard naming convention, in other language. Source column: \"Other plant names (other language)\"."
+    },
+    {
+      "name": "owner_english",
+      "type": "string",
+      "description": "Immediate owner/operator of plants in English, followed by the ownership percentage in brackets (if known). Followed by the ownership percentage in square brackets where GEM gives one. Source column: \"Owner (English)\"."
+    },
+    {
+      "name": "owner_other_language",
+      "type": "string",
+      "description": "Immediate owner/operator of the cement plant in other language. Language indicated in parentheses following owner name. Source column: \"Owner (other language)\"."
+    },
+    {
+      "name": "owner_gem_entity_id",
+      "type": "string",
+      "description": "Global Energy Monitor's entity ID for owner/operator of the cement plant and respective ownership shares. Join key to the Global Energy Ownership Tracker's \"Entity ID\". Followed by the ownership percentage in square brackets where GEM gives one. Source column: \"Owner GEM entity ID\"."
+    },
+    {
+      "name": "parent",
+      "type": "string",
+      "description": "Parent companies and respective ownership shares. Followed by the ownership percentage in square brackets where GEM gives one. Source column: \"Parent\"."
+    },
+    {
+      "name": "parent_gem_entity_id",
+      "type": "string",
+      "description": "Global Energy Monitor's entity ID for the parent companies and respective ownership shares. Join key to the Global Energy Ownership Tracker's \"Entity ID\". Followed by the ownership percentage in square brackets where GEM gives one. Source column: \"Parent GEM entity ID\"."
+    },
+    {
+      "name": "municipality",
+      "type": "string",
+      "description": "Municipality (city, village, town). Source column: \"Municipality\"."
+    },
+    {
+      "name": "subnational_unit",
+      "type": "string",
+      "description": "Subnational unit (province, state). Source column: \"Subnational unit\"."
+    },
+    {
+      "name": "country_area",
+      "type": "string",
+      "description": "Country or territory. Source column: \"Country/area\"."
+    },
+    {
+      "name": "region",
+      "type": "string",
+      "description": "World Economic Outlook (WEO) region. Source column: \"Region\"."
+    },
+    {
+      "name": "coordinate_accuracy",
+      "type": "string",
+      "description": "Coordinate accuracy defined as \"exact\" = location confirmed via satellite imagery, \"approximate\" = location estimated or undefined. Source column: \"Coordinate accuracy\"."
+    },
+    {
+      "name": "gem_wiki_page",
+      "type": "string",
+      "description": "Link to GEM wiki page. Source column: \"GEM wiki page\"."
+    },
+    {
+      "name": "sfi_id",
+      "type": "string",
+      "description": "Tracker ID from Spatial Finance Initiative's Global Database of Cement Production Assets (if applicable), found at https://cgfi.ac.uk/spatial-finance-initiative/geoasset-project/cement/ Source column: \"SFI ID\"."
+    },
+    {
+      "name": "leadit_project_id",
+      "type": "string",
+      "description": "Tracker ID from LeadIT Project's Green Cement Technology Tracker (if applicable), found at https://www.industrytransition.org/trackers/green-cement-technology-tracker/ Source column: \"LeadIT project ID\"."
+    },
+    {
+      "name": "cement_capacity_million_metric_tonnes_per_annum",
+      "type": "float64",
+      "description": "Total nameplate cement production capacity (million tonne per annum). Nameplate capacity represents the maximum theoretical annual output under full operation; if only daily capacity is available, multiply by 365 to calculate the annualized figure. Use \"N/A\" for clinker only plants. Use \"unknown\" when the capacity figures cannot be confirmed. Normalised to null where GEM writes \"unknown\" (not confirmed) or leaves the cell blank, GEM's \"N/A\" for clinker-only plants. The literal text \"unknown\" is kept in cement_capacity_million_metric_tonnes_per_annum_text. Source column: \"Cement capacity (million metric tonnes per annum)\"."
+    },
+    {
+      "name": "cement_capacity_million_metric_tonnes_per_annum_text",
+      "type": "string",
+      "description": "Text kept verbatim where cement_capacity_million_metric_tonnes_per_annum is not numeric (447 rows this release). Source column: \"Cement capacity (million metric tonnes per annum)\"."
+    },
+    {
+      "name": "clinker_capacity_million_metric_tonnes_per_annum",
+      "type": "float64",
+      "description": "Total nameplate clinker production capacity (million tonne per annum). Nameplate capacity represents the maximum theoretical annual output under full operation; if only daily capacity is available, multiply by 365 to calculate the annualized figure. Use \"N/A\" for grinding plants. Use \"unknown\" when the capacity figures cannot be confirmed. Normalised to null where GEM writes \"unknown\" (not confirmed) or leaves the cell blank, GEM's \"N/A\" for grinding plants. The literal text \"unknown\" is kept in clinker_capacity_million_metric_tonnes_per_annum_text. Source column: \"Clinker capacity (million metric tonnes per annum)\"."
+    },
+    {
+      "name": "clinker_capacity_million_metric_tonnes_per_annum_text",
+      "type": "string",
+      "description": "Text kept verbatim where clinker_capacity_million_metric_tonnes_per_annum is not numeric (887 rows this release). Source column: \"Clinker capacity (million metric tonnes per annum)\"."
+    },
+    {
+      "name": "2024_2025_cement_production_million_metric_tonnes",
+      "type": "float64",
+      "description": "The actual plant level cement production (million tonne) for the plant in calendar year 2024, or fiscal year 2025, as reported by the company. Use \"N/A\" when the plant was not in operating status during 2024–2025 (e.g. announced, under construction, cancelled, or retired), or when the corresponding \"Cement capacity\" field is N/A (i.e. clinker only plants). \"0\" is used for mothballed plants that have a cement capacity. \"Unknown\" is used when the plant was operational during 2024–2025 but production figures cannot be confirmed. Normalised to null where GEM writes \"unknown\" (not confirmed) or leaves the cell blank, GEM's \"N/A\" for a plant not operating in 2024-2025 or with no cement capacity. The literal text \"unknown\" is kept in the companion _text column. Source column: \"2024-2025 Cement production (million metric tonnes)\"."
+    },
+    {
+      "name": "2024_2025_cement_production_million_metric_tonnes_text",
+      "type": "string",
+      "description": "Text kept verbatim where 2024_2025_cement_production_million_metric_tonnes is not numeric (3406 rows this release). Source column: \"2024-2025 Cement production (million metric tonnes)\"."
+    },
+    {
+      "name": "majority_cement_type",
+      "type": "string",
+      "description": "Majority cement type produced. Categories are \"ordinary portland cement (OPC)\", \"blended cement\", \"blast furnace cement\", \"unknown\", and \"N/A\". Use \"N/A\" for clinker only plants. Use \"unknown\" for all other cases where the majority cement type cannot be confirmed, including plants with unknown plant type, or plants that are no longer in operation (e.g. retired, mothballed) but whose cement type was not recorded prior to closure. Null means GEM's \"N/A\" for clinker-only plants. The literal text \"unknown\" is a separate, populated value. Source column: \"Majority cement type\"."
+    },
+    {
+      "name": "clinker_alternative_type",
+      "type": "string",
+      "description": "The type(s) of supplementary cementitious material (SCM) used to substitute clinker, identified for plants that produce cement (based on the \"Majority cement type\" field). Categories are \"fly ash\", \"blast furnace slag\", \"limestone\", \"pozzolans\", \"calcined clay\", \"other\", \"N/A\", and \"unknown\". Use \"N/A\" for clinker only plants. Use \"unknown\" when the specific SCM type cannot be confirmed. Source column: \"Clinker alternative type\"."
+    },
+    {
+      "name": "clinker_substitution_rate",
+      "type": "string",
+      "description": "The proportion of clinker substituted in the cement produced at the plant, categorized according to EN standard conventions. Categories are \"A\", \"B\", \"C\", \">50%\", \"unknown\", and \"N/A\". \n0–5% = substitution of 5% or less, corresponding to ordinary Portland cement (CEM I); A = 6–20% substitution; B = 21–35% substitution; C = 36–50% substitution; >50% = substitution exceeding the C threshold. \"N/A\" is used for clinker only plants.\"Unknown\" is used when the substitution rate cannot be confirmed. Source column: \"Clinker substitution rate\"."
+    },
+    {
+      "name": "cement_color",
+      "type": "string",
+      "description": "Cement color produced. Categories are \"grey\", \"white\", \"both\", \"unknown\", and \"N/A\". Typical construction cement is grey. White cement is used commonly for architectural projects and production results in higher emissions. Some plants produce both white and grey cement. Null means GEM's \"N/A\" for clinker-only plants, which do not produce cement. The literal text \"unknown\" is a separate, populated value: GEM could not confirm the colour. Source column: \"Cement color\"."
+    },
+    {
+      "name": "operating_status",
+      "type": "string",
+      "description": "Current operating status of the plant. Categories are \"announced\", \"construction\", \"operating\", \"operating pre-retirement\", \"mothballed\", \"cancelled\", \"retired\", and \"unknown\". Source column: \"Operating status\"."
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "description": "Date that the plant began producing cement in the format YYYY-MM-DD. Kept verbatim as text. Formats mix in this release: a bare year, year-month, year-month-day, a full timestamp, a few rows with day and month swapped, and the literal \"unknown\". See start_year for a derived, comparable year. Source column: \"Start date\"."
+    },
+    {
+      "name": "plant_age",
+      "type": "int32",
+      "description": "Age of plant in years. Normalised to null where GEM writes \"unknown\"; the literal text is kept in plant_age_text. Source column: \"Plant age\"."
+    },
+    {
+      "name": "plant_age_text",
+      "type": "string",
+      "description": "Text kept verbatim where plant_age is not numeric (907 rows this release). Source column: \"Plant age\"."
+    },
+    {
+      "name": "plant_type",
+      "type": "string",
+      "description": "The type of cement plant. Categories are \"integrated\", \"grinding\", \"clinker only\", and \"unknown\". Source column: \"Plant type\"."
+    },
+    {
+      "name": "clinker_production_method",
+      "type": "string",
+      "description": "The production process used to produce the clinker. Categories include \"wet\", \"dry\", \"semidry\", \"mixed\", \"unknown\", and \"N/A\". Mixed production includes plants that have multiple different production lines, such as wet and dry. Null means GEM's \"N/A\" for grinding plants, which have no kiln. The literal text \"unknown\" is a separate, populated value. Source column: \"Clinker production method\"."
+    },
+    {
+      "name": "number_of_existing_kilns",
+      "type": "int32",
+      "description": "The number of kilns that have been physically constructed at the plant for clinker production, regardless of current operating status (includes operating, operating pre-retirement, mothballed, or retired). Excludes kilns that have been demolished or used solely for non-clinker purposes. \"N/A\" is used when the plant's operating status is \"announced\", \"construction\", or \"cancelled\", or when the plant is a grinding plant with no kiln. If the plant type is integrated or clinker only, and the operating status is operating, operating pre-retirement, or retired, but the exact number could not be confirmed, use \"1\" for number of existing kilns, with accuracy marked as \"at least\". Normalised to null where GEM writes \"unknown\"; the literal text is kept in number_of_existing_kilns_text. Accuracy is in number_of_existing_kilns_accuracy. Source column: \"Number of existing kilns\"."
+    },
+    {
+      "name": "number_of_existing_kilns_text",
+      "type": "string",
+      "description": "Text kept verbatim where number_of_existing_kilns is not numeric (71 rows this release). Source column: \"Number of existing kilns\"."
+    },
+    {
+      "name": "number_of_existing_kilns_accuracy",
+      "type": "string",
+      "description": "The accuracy of the reported number of existing kilns. Categories are \"exact\", \"approximate\", \"at least\", \"N/A\", and \"unknown\". \"N/A\" and \"unknown\" are used when the corresponding \"Number of existing kilns\" field is N/A or unknown, respectively. \"Exact\" is used when the number is confirmed by a reliable source. \"Approximate\" is used when an exact count is not available but a reasonable estimate can be made (e.g. based on satellite imagery). \"At least\" is used when a minimum number of kilns can be confirmed, but there may be additional kilns beyond what is documented. Source column: \"Number of existing kilns accuracy\"."
+    },
+    {
+      "name": "number_of_developing_kilns",
+      "type": "int32",
+      "description": "The number of kilns at the plant that are in the pipeline but have not yet completed construction. \"N/A\" is used when the plant's operating status is \"cancelled\" or \"retired\". If the plant type is integrated or clinker only, and the operating status is announced, or construction, but the exact number could not be confirmed, use \"1\" for number of developing kilns, with accuracy marked as \"at least\". Normalised to null where GEM writes \"unknown\"; the literal text is kept in number_of_developing_kilns_text. Accuracy is in number_of_developing_kilns_accuracy. Source column: \"Number of developing kilns\"."
+    },
+    {
+      "name": "number_of_developing_kilns_text",
+      "type": "string",
+      "description": "Text kept verbatim where number_of_developing_kilns is not numeric (3548 rows this release). Source column: \"Number of developing kilns\"."
+    },
+    {
+      "name": "number_of_developing_kilns_accuracy",
+      "type": "string",
+      "description": "The accuracy of the reported number of developing kilns. Categories are \"exact\", \"approximate\", \"at least\", \"N/A\", and \"unknown\". \"N/A\" and \"unknown\" are used when the corresponding \"Number of developing kilns\" field is N/A or unknown, respectively. \"Exact\" is used when the number is confirmed by a reliable source. \"Approximate\" is used when an exact count is not available but a reasonable estimate can be made. \"At least\" is used when a minimum number of kilns can be confirmed, but there may be additional kilns beyond what is documented. Source column: \"Number of developing kilns accuracy\"."
+    },
+    {
+      "name": "kiln_technology_preheater",
+      "type": "string",
+      "description": "Indication of whether the plant's existing or developing kiln has a preheater. Categories are \"yes\", \"no\", \"unknown\", and \"N/A\". \"N/A\" is used for plants that have a \"retired\" or \"cancelled\" status. Note that preheaters are standard in most modern dry-process kilns; absence of explicit reporting is generally treated as \"unknown\" rather than \"no\", unless there is specific evidence (e.g. an older wet-process kiln) indicating the plant lacks one. Source column: \"Kiln technology - preheater\"."
+    },
+    {
+      "name": "kiln_technology_precalciner",
+      "type": "string",
+      "description": "Indication of whether the plant's existing or developing kiln has a precalciner. Categories are \"yes\", \"no\", \"unknown\", and \"N/A\". \"N/A\" is used for plants that have a \"retired\" or \"cancelled\" status. Note that precalciners are common in modern dry-process kilns with high production capacity; absence of explicit reporting is generally treated as \"unknown\" rather than \"no\", unless there is specific evidence indicating the plant lacks one. Source column: \"Kiln technology - precalciner\"."
+    },
+    {
+      "name": "kiln_technology_waste_heat_recovery",
+      "type": "string",
+      "description": "Indication of whether the plant's existing or developing kiln has a waste heat recovery (WHR) system. Categories are \"yes\", \"no\", \"unknown\", and \"N/A\". \"N/A\" is used for plants that have a \"retired\" or \"cancelled\" status. Note that WHR systems are common in modern, larger-scale dry-process kilns but less universal than preheaters or precalciners; absence of explicit reporting is generally treated as \"unknown\" rather than \"no\", unless there is specific evidence indicating the plant lacks one. Source column: \"Kiln technology - waste heat recovery\"."
+    },
+    {
+      "name": "ccs_ccus",
+      "type": "string",
+      "description": "Indication of whether the plant uses a carbon capture, utilization and/or storage (CCS/CCUS) technology. Categories are \"yes\", \"no\", and \"N/A\". \"N/A\" is used for grinding plants (no kiln present). Note that CCS/CCUS projects are relatively rare and tend to be well-publicized when present, so the absence of any reported information defaults to \"no\". Null means \"N/A\": GEM uses N/A only for grinding plants, which have no kiln to attach carbon capture to. \"no\" is also GEM's default when it has found no report of a project, per GEM's own note that CCS/CCUS projects are well-publicised when present. Source column: \"CCS/CCUS\"."
+    },
+    {
+      "name": "alternative_fuel_for_kiln",
+      "type": "string",
+      "description": "Indication of whether the plant utilizes alternative fuel, meaning fuel other than conventional fossil fuels such as coal, petcoke, and natural gas, specifically for heating the clinker production kiln. Categories are \"yes\", \"no\", \"unknown\", and \"N/A\". This field excludes alternative fuel used for other on-site processes, such as clay calcination, which is a separate production line not covered by this field. \"N/A\" is used when the plant is a grinding plant. \"Unknown\" is used when the plant has at least 1 kiln but its alternative fuel could not be confirmed at the site. Source column: \"Alternative fuel for kiln\"."
+    },
+    {
+      "name": "alternative_fuel_type_for_kiln",
+      "type": "string",
+      "description": "The specific type(s) of alternative fuel used to heat the clinker production kiln. Categories are: \"refuse derived fuel (RDF)\", \"tire derived fuel (TDF)\", \"industrial waste\", \"biofuel\", \"sewage sludge\", \"hydrogen\", \"electricity\", and \"other\". \"N/A\" is used when the plant is a grinding plant. \"Unknown\" is used when the plant has at least 1 kiln but its alternative fuel or fuel type could not be confirmed at the site. Source column: \"Alternative fuel type (for kiln)\"."
+    },
+    {
+      "name": "clay_calcination",
+      "type": "string",
+      "description": "Indication of whether the plant utilizes clay calcination. Calcined clay is a supplementary cementitious material (SCM) used to partially replace clinker in cement production, reducing emissions and energy use. Categories are \"yes\", \"no\", and \"unknown\". Clay calcination operates as an independent production line and is not dependent on the presence of a kiln; grinding plants may still have a clay calcination line and are not automatically marked \"N/A\" for this field. \"Unknown\" is used when clay calcination could not be confirmed at the site, but there was indication of potential usage. This release carries one row of \"Yes\" alongside many rows of \"yes\"; both are kept verbatim, since this mirror changes no values. Source column: \"Clay calcination\"."
+    },
+    {
+      "name": "latitude",
+      "type": "float64",
+      "description": "Derived. Decimal degrees, parsed from GEM's single \"Coordinates\" column (format \"lat, lon\"), which is dropped from this file once parsed. Source column: \"Coordinates\"."
+    },
+    {
+      "name": "longitude",
+      "type": "float64",
+      "description": "Derived. Decimal degrees, parsed from GEM's single \"Coordinates\" column (format \"lat, lon\"), which is dropped from this file once parsed. Source column: \"Coordinates\"."
+    },
+    {
+      "name": "start_year",
+      "type": "int32",
+      "description": "Derived. The first four digits of Start date, cast to an integer, so rows with a bare year, a year-month, a full date or a malformed day/month order all give a comparable year. Null where Start date is \"unknown\". Source column: \"Start date\"."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point geometry (WKB, OGC:CRS84, longitude/latitude order) built from the parsed latitude/longitude. Source column: \"Coordinates\" (dropped from this file)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax) of geometry; for a point it repeats the coordinates. Use it to filter by bounding box."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./cement-plants.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Cement and concrete plants, GeoParquet (July 2026)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 562253,
+      "file:checksum": "12208df5d2bfe348609532df11e30a971280ac87a27fd6a85e0bd358d1cccf69b091",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 3884,
+      "description": "GeoParquet 1.1, one point per cement plant with every GEM column, snake_case names, a bbox covering column, zstd compression, Hilbert order."
+    },
+    "pmtiles": {
+      "href": "./cement-plants.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Cement and concrete plants, PMTiles (July 2026)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1799730,
+      "file:checksum": "122058b446ea8a5a19a7704796d057e6164c7a481a43459556b35452d53c5b73ddb9",
+      "pmtiles:layers": [
+        "cement-plants"
+      ],
+      "description": "Vector tiles of the same points, layer 'cement-plants', with only the attributes the styles and popups need; the GeoParquet holds all columns."
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Operating status",
+      "description": "Teal marks operating plants; grey shades rank the rest from active (construction, announced) to inactive (mothballed, cancelled, retired); pale grey is unknown. Size follows cement capacity.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 3785,
+      "file:checksum": "1220a75e3715fcea3011250930ff6d610ec10ecc5e8cd82d7717e35547011efce98c"
+    },
+    "style-plant-type": {
+      "href": "./styles/plant-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Plant type",
+      "description": "Teal marks integrated plants (clinker and cement on one site); dark grey is grinding only (clinker shipped in), mid grey is clinker only, light grey is unknown.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3070,
+      "file:checksum": "1220875275381e3a876fd700ef1fba9f5316fdb2ef87e8a9ce670608eecae7846002"
+    },
+    "style-cement-color": {
+      "href": "./styles/cement-color.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Cement colour",
+      "description": "Coloured by the cement the plant actually produces: mid grey for ordinary grey cement, near-white for white cement, teal for plants making both, and dark grey where GEM could not confirm.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3993,
+      "file:checksum": "1220cfb007d803ade38af384c90c2ddc710cc1d1250cb006180ac0b590043d6a2325"
+    },
+    "style-capacity": {
+      "href": "./styles/capacity.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Cement capacity (million tonnes per year)",
+      "description": "Lightest grey is the smallest plants, darkening with capacity, and teal marks the largest (8+ million tonnes per year); separate pale dots mark plants with no capacity reported.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 4193,
+      "file:checksum": "12201873a3fc9ef4257201338ae343eaacd46413b445286d8da85abfe6a0114cb444"
+    },
+    "style-ccs": {
+      "href": "./styles/ccs.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Carbon capture (CCS/CCUS)",
+      "description": "Teal marks plants with a carbon capture, utilization or storage project; light grey is the rest. Grinding plants, which have no kiln to attach CCS to, are not shown.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3026,
+      "file:checksum": "1220cb38decdcae402b51a6c4abdbc466aa353650e8d62ac6d687ad7c433c75144e0"
+    },
+    "style-clinker-method": {
+      "href": "./styles/clinker-method.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Clinker production method",
+      "description": "Dark grey is the dry process used almost everywhere now; teal marks the older, more energy-intensive wet process; mid and light grey are semidry and mixed lines; pale grey is unknown. Grinding plants have no kiln and are not shown.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3435,
+      "file:checksum": "12206d2259a0c9144090cdafd8d650a0da09c2b6ef5979198a5a98982269d1adbc55"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 148854,
+      "file:checksum": "1220c530276b082cbfcbcafc960ea5fbdfebb8629531f73cb3d519818ae24ee8b3e9",
+      "description": "World map of the default style: cement plants coloured by operating status."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Heavy industry trackers"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/heavy-industry/cement-plants/collection.json",
+      "type": "application/json",
+      "title": "Cement and concrete plants: Global Cement and Concrete Tracker, July 2026"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/cement-plants.png",
+      "type": "image/png",
+      "title": "Cement and concrete plants: Global Cement and Concrete Tracker, July 2026 icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://globalenergymonitor.org/projects/global-cement-concrete-tracker/",
+      "type": "text/html",
+      "title": "Global Cement and Concrete Tracker, Global Energy Monitor (source page and download form)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./cement-plants.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Cement and concrete plants, PMTiles (July 2026)",
+      "pmtiles:layers": [
+        "cement-plants"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/heavy-industry/cement-plants/collection.json",
+      "type": "text/html",
+      "title": "Cement and concrete plants: Global Cement and Concrete Tracker, July 2026 in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ]
+}

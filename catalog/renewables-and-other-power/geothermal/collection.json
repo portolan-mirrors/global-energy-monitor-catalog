@@ -1,0 +1,417 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "renewables-and-other-power/geothermal",
+  "title": "Geothermal power units: Global Geothermal Power Tracker, March 2026",
+  "description": "835 geothermal power units from the [Global Geothermal Power Tracker](https://globalenergymonitor.org/projects/global-geothermal-power-tracker/) of [Global Energy Monitor](https://globalenergymonitor.org/), March 2026 release, in 56 countries and areas, at 484 plant locations. Each row is one unit with GEM's status (operating 505, pre-construction 120, announced 82, construction 53, cancelled - inferred 4 y 25, cancelled 17, shelved - inferred 2 y 13, retired 11, shelved 6, mothballed 3), capacity in MW, geothermal technology, start and retirement years, owners and operators, at GEM's own coordinates. GEM's own About sheet states its inclusion rule for this release: \"All countries/areas have been researched for this update. All geothermal power producing plants with more than a 1 MW capacity are included. \"Data Center PPA\" was added as a new field.\" GEM also publishes these same units, alongside every other generating technology, in its Global Integrated Power Tracker. Read [AGENTS.md](AGENTS.md) before querying, especially the notes on status and start year.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "geothermal",
+    "geothermal power",
+    "geothermal energy",
+    "binary cycle",
+    "flash steam",
+    "dry steam",
+    "enhanced geothermal systems",
+    "renewable energy",
+    "energy infrastructure",
+    "Global Energy Monitor",
+    "Global Geothermal Power Tracker"
+  ],
+  "providers": [
+    {
+      "name": "Global Energy Monitor",
+      "description": "Non-profit research organization that builds the Global Energy Monitor trackers, asset-level databases of energy infrastructure researched from government, company and media sources and checked by regional researchers. Producer and licensor of all data here.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://globalenergymonitor.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes the GEM tracker releases as cloud-native GeoParquet and PMTiles with documentation and map styles. Converts formats, builds point geometry from GEM's own coordinates and renames columns to snake_case; adds no records and changes no values.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-energy-monitor-catalog"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -166.934,
+          -38.6672,
+          176.7278,
+          65.89057
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-03-01T00:00:00Z",
+          "2026-03-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T14:44:00Z",
+  "gem:release": "March 2026",
+  "gem:source_file": "Geothermal-Power-Tracker-March-2026-Final.xlsx",
+  "table:primary_geometry": "geometry",
+  "table:row_count": 835,
+  "table:columns": [
+    {
+      "name": "date_last_researched",
+      "type": "date",
+      "description": "Date that this project was last researched by the researcher. Units: mm/dd/yyyy. Source column: \"Date Last Researched\"."
+    },
+    {
+      "name": "country_area",
+      "type": "string",
+      "description": "Country/area the project is located in (Unabbreviated). Source column: \"Country/Area\"."
+    },
+    {
+      "name": "project_name",
+      "type": "string",
+      "description": "Commonly used name. Source column: \"Project Name\"."
+    },
+    {
+      "name": "unit_name",
+      "type": "string",
+      "description": "Common name of the project unit. Source column: \"Unit Name\"."
+    },
+    {
+      "name": "project_name_in_local_language_script",
+      "type": "string",
+      "description": "Commonly used name in the locally used script. Source column: \"Project Name in Local Language / Script\"."
+    },
+    {
+      "name": "other_name_s",
+      "type": "string",
+      "description": "Alternative names, including the name in local script. Source column: \"Other Name(s)\"."
+    },
+    {
+      "name": "unit_capacity_mw",
+      "type": "float64",
+      "description": "Nameplate capacity, or best available data, of the unit in megawatts rounded to whole number. Units: Megawatts (MW). Source column: \"Unit Capacity (MW)\"."
+    },
+    {
+      "name": "technology",
+      "type": "string",
+      "description": "Values, with GEM's own notes: binary cycle (Projects that transfer the heat from geothermal fluid to another liquid. The heat causes the second liquid to turn to steam, which is used to drive a turbine.); flash steam - single (Projects where the high-pressure geothermal fluid is converted to steam only once.); flash steam - double (Projects where the remaining water after the first flash is still warm enough to flash again and used to run a second, low-pressure steam turbine.); dry steam (Projects that use steam directly from a geothermal reservoir to turn a turbine.); flash steam - unknown (Projects where the high-pressure geothermal fluid is converted to steam but the number of flashes is unknown.); enhanced geothermal systems (EGS) (Projects that creates machine-made geothermal reservoirs in regions where there is naturally hot rock but insufficient permeability of fluid for a traditional geothermal power plant.); advanced geothermal systems (AGS) (Projects that use deep, large, artificial closed-loop circuits in which a working fluid is circulated and heated by sub-surface rocks through conductive heat transfer.); geopressured geothermal system (GGS) (Pojects that repurpose fracking technology to extract thermal energy from miles below the Earth’s surface.); flash steam - triple (Such systems use three flashes to generate three different steam pressures: high, intermediate, and low. The steam flows are then used to rotate two or more turbines.); unknown type (The type of geothermal power is not specified.). Source column: \"Technology\"."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "description": "Values, with GEM's own notes: shelved - inferred 2 y (The project is inferred to be shelved because, or no progress has been observed for at least two years.); shelved (Suspension of the project operation has been announced.); cancelled - inferred 4 y (The project is inferred to be cancelled because, or no progress has been observed for at least four years); operating (Commercial operation date achieved.); cancelled (A cancellation announcement has been made.); pre-construction (Projects that are actively moving forward in seeking governmental approvals, land rights, or financing.); retired (Dismantled.); construction (Equipment installation has begun (not just clearing/roads).); mothballed (Disused but not dismantled.); announced (Projects that been publicly reported but have not yet moved actively forward by applying for permits or seeking land, material, or financing. Examples: (1) projects are the potential “Unit 2” at a location where “Unit 1” is currently under development, (2) Projects that are described in long-range company or governmental planning documents.). Source column: \"Status\"."
+    },
+    {
+      "name": "start_year",
+      "type": "int32",
+      "description": "Year the project is or is expected to be commissioned. Units: yyyy. Stored as integer (a year). Source column: \"Start Year\"."
+    },
+    {
+      "name": "retired_year",
+      "type": "int32",
+      "description": "Year the plant is or is expected to be taken offline. Units: yyyy. Stored as integer (a year). Source column: \"Retired Year\"."
+    },
+    {
+      "name": "operator",
+      "type": "string",
+      "description": "The company that operates the project. Source column: \"Operator\"."
+    },
+    {
+      "name": "operator_name_in_local_language_script",
+      "type": "string",
+      "description": "Company name that operates the project in the locally used script. Source column: \"Operator Name in Local Language / Script\"."
+    },
+    {
+      "name": "operator_gem_entity_id",
+      "type": "string",
+      "description": "GEM's About sheet does not define this column. Not defined in this release's About sheet. Join key to the Global Energy Ownership Tracker 'Entity ID'. A cell can hold several IDs separated by ';', with the ownership percentage in square brackets where GEM gives one. Source column: \"Operator GEM Entity ID\"."
+    },
+    {
+      "name": "owner",
+      "type": "string",
+      "description": "The company that directly owns the plant. When owned by a special purpose vehicle, the next level of ownership is provided. Source column: \"Owner\"."
+    },
+    {
+      "name": "owner_name_in_local_language_script",
+      "type": "string",
+      "description": "Company name that directly owns the project in the locally used script. Source column: \"Owner Name in Local Language / Script\"."
+    },
+    {
+      "name": "owner_gem_entity_id",
+      "type": "string",
+      "description": "GEM's About sheet does not define this column. Not defined in this release's About sheet. Join key to the Global Energy Ownership Tracker 'Entity ID'. A cell can hold several IDs separated by ';', with the ownership percentage in square brackets where GEM gives one. Source column: \"Owner GEM Entity ID\"."
+    },
+    {
+      "name": "parent_gem_entity_id",
+      "type": "string",
+      "description": "GEM's About sheet does not define this column. Not defined in this release's About sheet. Join key to the Global Energy Ownership Tracker 'Entity ID'. Every row is null in this release; the source column is typed as a number by the workbook even though it holds no values. Source column: \"Parent GEM Entity ID\"."
+    },
+    {
+      "name": "green_hydrogen_producing",
+      "type": "string",
+      "description": "Is green hydrogen produced by the project. Units: not found, yes, no. Source column: \"Green Hydrogen Producing\"."
+    },
+    {
+      "name": "data_center_ppa",
+      "type": "string",
+      "description": "Is the unit connected to a data center through a PPA. Units: not found, yes, no. Source column: \"Data Center PPA\"."
+    },
+    {
+      "name": "location_accuracy",
+      "type": "string",
+      "description": "Location is approximate based on using nearest city or other information in data sources, or location is exact when explicitly provided in data source. Units: approximate, exact. Source column: \"Location Accuracy\"."
+    },
+    {
+      "name": "city",
+      "type": "string",
+      "description": "City, town, village, or township (China) where the project is located. Source column: \"City\"."
+    },
+    {
+      "name": "local_area_taluk_county",
+      "type": "string",
+      "description": "County, taluk, or district (China) where the project is located. Source column: \"Local area (taluk, county)\"."
+    },
+    {
+      "name": "major_area_prefecture_district",
+      "type": "string",
+      "description": "Prefecture, district, or municipality (China) where the project is located. Source column: \"Major area (prefecture, district)\"."
+    },
+    {
+      "name": "state_province",
+      "type": "string",
+      "description": "Subnational unit where the project is located. Source column: \"State/Province\"."
+    },
+    {
+      "name": "subregion",
+      "type": "string",
+      "description": "Subregion location of the project based on United Nations definition. Source column: \"Subregion\"."
+    },
+    {
+      "name": "region",
+      "type": "string",
+      "description": "Region location of the project based on United Nations definition. Source column: \"Region\"."
+    },
+    {
+      "name": "gem_location_id",
+      "type": "string",
+      "description": "GEM generated ID unique for each project. Units: L1+11 digit number. Join key to the Global Energy Ownership Tracker's asset-level sheets and to other GEM trackers that share a location. Source column: \"GEM location ID\"."
+    },
+    {
+      "name": "gem_unit_id",
+      "type": "string",
+      "description": "GEM generated ID unique for each unit. Units: G1+11 digit number. Unique per row of this collection. Source column: \"GEM unit ID\"."
+    },
+    {
+      "name": "other_ids_location",
+      "type": "string",
+      "description": "Location identifier from external datasets. Source column: \"Other IDs (location)\"."
+    },
+    {
+      "name": "other_ids_unit_phase",
+      "type": "string",
+      "description": "Unit identifier from external datasets. Source column: \"Other IDs (unit/phase)\"."
+    },
+    {
+      "name": "wiki_url",
+      "type": "string",
+      "description": "URL of existing GEM.wiki page. Source column: \"Wiki URL\"."
+    },
+    {
+      "name": "start_era",
+      "type": "string",
+      "description": "Derived. start_year grouped into: before 1990, 1990-1999, 2000-2009, 2010-2019, 2020-2026, 2027 or later, and 'no start year' where start_year is null. Mixes commissioned and planned start dates; check status. Source column: \"Start Year\"."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point geometry (WKB, OGC:CRS84, longitude/latitude order) built from GEM's own coordinates. Source columns: \"Longitude\", \"Latitude\" (both dropped from this file)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax) of geometry; for a point it repeats the coordinates. Use it to filter by bounding box."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./geothermal.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Geothermal power units, GeoParquet (March 2026)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 70561,
+      "file:checksum": "12203391500eef94404a440a27998180e4e310a9e1754735062b70bcda95fdd02aae",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 835,
+      "description": "GeoParquet 1.1, one point per geothermal power unit with every GEM column, snake_case names, a bbox covering column, zstd compression, Hilbert order."
+    },
+    "pmtiles": {
+      "href": "./geothermal.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Geothermal power units, PMTiles (March 2026)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 686002,
+      "file:checksum": "12204743f65cdd5cc69503dc092c316cbc7e854ac1968d2cc713508e582d07366d8e",
+      "pmtiles:layers": [
+        "geothermal"
+      ],
+      "description": "Vector tiles of the same points, layer 'geothermal', with only the attributes the styles and popups need; the GeoParquet holds all columns."
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Development status",
+      "description": "Colour is GEM's status for each unit: operating, construction, pre-construction, announced, shelved, cancelled, retired or mothballed; faded colours mark the inferred shelved and cancelled classes. Size follows unit capacity in MW.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 3984,
+      "file:checksum": "12205df9fdb8d6585fa570a021a84fc1aec1712c039e517b7a49f28f1868e92889d4"
+    },
+    "style-technology": {
+      "href": "./styles/technology.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Geothermal technology",
+      "description": "Colour is GEM's geothermal technology: dry steam, three flash steam variants, binary cycle, the enhanced/advanced/geopressured systems, or unknown type where GEM does not specify one.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3795,
+      "file:checksum": "1220691e6f3df56b175980e0670afadf8e056f8a76fc9b3b2de1d3d3a48a17e8d451"
+    },
+    "style-capacity": {
+      "href": "./styles/capacity.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Unit capacity (MW)",
+      "description": "Darker, larger violet dots are bigger units on GEM's Unit Capacity (MW) scale.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2874,
+      "file:checksum": "12200eade291778133ca55a155fb2bbaefba3843e037984b8143f7cca9334cb444a5"
+    },
+    "style-start-era": {
+      "href": "./styles/start-era.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Commissioning era",
+      "description": "Dark-to-light colour runs from units commissioned before 1990 to those planned for 2027 or later, using GEM's actual or planned start year; grey dots have no start year (common for cancelled or shelved units).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3255,
+      "file:checksum": "1220b9950770f86ede27123b1eb9f88010289ddaa43bd2673970eedd0f0b38ba41ec"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 98899,
+      "file:checksum": "1220ef386a2ff749cf5e9200312c254e5028fb1138e31c1da2af92277bd164d156f2",
+      "description": "World map of the default style: geothermal power units coloured by development status."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Renewables and other power trackers"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/geothermal/collection.json",
+      "type": "application/json",
+      "title": "Geothermal power units: Global Geothermal Power Tracker, March 2026"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/geothermal.png",
+      "type": "image/png",
+      "title": "Geothermal power units: Global Geothermal Power Tracker, March 2026 icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://globalenergymonitor.org/projects/global-geothermal-power-tracker/",
+      "type": "text/html",
+      "title": "Global Geothermal Power Tracker, Global Energy Monitor (source page and download form)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./geothermal.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Geothermal power units, PMTiles (March 2026)",
+      "pmtiles:layers": [
+        "geothermal"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/geothermal/collection.json",
+      "type": "text/html",
+      "title": "Geothermal power units: Global Geothermal Power Tracker, March 2026 in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ]
+}

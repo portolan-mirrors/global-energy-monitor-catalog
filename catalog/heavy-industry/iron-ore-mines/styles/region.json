@@ -1,0 +1,103 @@
+{
+  "version": 8,
+  "name": "Iron ore mines by region",
+  "metadata": {
+    "portolan:collection": "iron-ore-mines"
+  },
+  "sources": {
+    "iron-ore-mines": {
+      "type": "vector",
+      "url": "pmtiles://../iron-ore-mines.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "mines",
+      "type": "circle",
+      "source": "iron-ore-mines",
+      "source-layer": "iron-ore-mines",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "region"
+          ],
+          "Africa",
+          "#1b998b",
+          "Asia Pacific",
+          "#5c4742",
+          "Central & South America",
+          "#048ba8",
+          "Eurasia",
+          "#a4036f",
+          "Europe",
+          "#2e4057",
+          "Middle East",
+          "#f18805",
+          "North America",
+          "#6a4c93",
+          "#ece8f2"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          2.0,
+          5,
+          3.5,
+          9,
+          6.0,
+          14,
+          9.0
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "region"
+          ],
+          "Africa",
+          "rgba(20,20,20,0.6)",
+          "Asia Pacific",
+          "rgba(255,255,255,0.85)",
+          "Central & South America",
+          "rgba(20,20,20,0.6)",
+          "Eurasia",
+          "rgba(255,255,255,0.85)",
+          "Europe",
+          "rgba(255,255,255,0.85)",
+          "Middle East",
+          "rgba(20,20,20,0.6)",
+          "North America",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

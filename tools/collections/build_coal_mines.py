@@ -28,6 +28,8 @@ import duckdb
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
+from gemcommon import coll_path  # noqa: E402
+from gemcommon import catalog_dir, coll_url, publish_dir  # noqa: E402
 from gemcommon import (ownership_dir,   # noqa: E402
     CATALOG, LICENSE_URL, PUBLIC_BASE, PUBLISH, RAW, SOURCES, checksum,
     browser_url, citation, pmtiles_layers, snake, tracker, write_collection, write_readme,
@@ -36,9 +38,9 @@ from gemcommon import (ownership_dir,   # noqa: E402
 CID = "coal-mines"
 BIN = Path(sys.executable).parent
 T = tracker(CID)
-OUT = PUBLISH / CID
+OUT = publish_dir(CID)
 TMP = ROOT / "staging" / "tmp" / CID
-COLL = CATALOG / CID
+COLL = catalog_dir(CID)
 DATA = OUT / "coal-mines.parquet"
 BDATA = OUT / "coal-mine-boundaries.parquet"
 TILES = OUT / "coal-mines.pmtiles"
@@ -1066,7 +1068,7 @@ def run_recipes(con) -> list[tuple[str, int]]:
 # 8. Prose: collection description, AGENTS.md, README
 # ---------------------------------------------------------------------------
 def pub(name: str) -> str:
-    return f"{PUBLIC_BASE}/{CID}/{name}"
+    return f"{coll_url(CID)}/{name}"
 
 
 def top(d: dict, n=None) -> str:
@@ -1080,10 +1082,14 @@ def collection_description(x: dict, bb: BoundBuild) -> str:
         f"[{T['tracker_name']}]({T['tracker_page']}), {T['release']} release, as a GeoParquet table of "
         f"{fmt(x['n'])} point rows ({fmt(x['nc'])} on GEM's Non-closed mines sheet and {fmt(x['cl'])} on its "
         f"Closed mines sheet) plus {fmt(bb.n_rows)} mine boundary and methane source features for "
-        f"{fmt(bb.n_mines)} mines. Each row is a mine or a mine project phase, with status, capacity and "
+        f"{fmt(bb.n_mines)} mines. GEM's tracker catalogues coal mines worldwide across operating, "
+        f"inactive and proposed statuses at every production capacity, plus mines abandoned or "
+        f"permanently closed since 2015; it states no minimum capacity cutoff for mines, unlike GEM's "
+        f"Global Coal Plant Tracker, which only tracks units of 30 megawatts or more. Each row is a "
+        f"mine or a mine project phase, with status, capacity and "
         f"production, mine type, coal type and grade, owners, location accuracy and GEM's methane estimates. "
         f"Tiles carry a `coal-mines` layer and a `coal-mine-boundaries` layer; the styles in the "
-        f"[data browser]({browser_url(CID + '/collection.json')}) colour the points by status, capacity, mine type, coal rank, "
+        f"[data browser]({browser_url(coll_path(CID) + '/collection.json')}) colour the points by status, capacity, mine type, coal rank, "
         f"estimated methane emissions and opening year. Join keys, quirks and tested SQL are in "
         f"[AGENTS.md](AGENTS.md). Licensed [CC BY 4.0]({LICENSE_URL}); cite as: {citation(CID)}"
     )
@@ -1183,6 +1189,15 @@ The second file, `coal-mine-boundaries.parquet`, holds {fmt(bb.n_rows)} features
   The `has_associated_plume_data` flag is GEM's own (CC BY 4.0), but the plume observations it points to
   are not: GEM's methane tracker states its "Plumes" tab is CC BY-NC-SA 4.0 and also subject to Carbon
   Mapper's terms of use. This catalog does not mirror that tab.
+- This catalog's [`coal-terminals`](../coal-terminals/README.md) and
+  [`methane-emitters`](../methane-emitters/README.md) collections are separate GEM trackers with their own
+  ID schemes; they do not share `gem_mine_id` directly, except where noted above for the Methane Emitters
+  Tracker's coal-mine sheet. Coal-fired power plants are not a separate collection in this catalog: GEM's
+  Global Coal Plant Tracker is mirrored as the coal rows of
+  [`power-plants`](../../energy-transition/power-plants/README.md). Project financing for coal mines and
+  plants is in [`coal-finance`](../../finance-and-corporates/coal-finance/README.md); mine and plant owners
+  are in [`energy-ownership`](../../finance-and-corporates/energy-ownership/README.md); coal used for
+  steelmaking is in [`iron-steel-plants`](../../heavy-industry/iron-steel-plants/README.md).
 
 ## Licensing: read before redistributing
 
@@ -1259,12 +1274,34 @@ def build_readme(x: dict, mb: MainBuild, bb: BoundBuild) -> str:
 as cloud-native files. {fmt(x['n'])} mine and project-phase rows in {fmt(x['countries'])} countries and areas
 ({top(x['by_status'], 3)}), and {fmt(bb.n_rows)} boundary and methane-source features for {fmt(bb.n_mines)} mines.
 
+GEM's [{T['tracker_name']}]({T['tracker_page']}) catalogues coal mines worldwide, with an emphasis on
+operating, inactive and proposed mines across every production capacity level; mines abandoned or
+permanently closed since 2015 are tracked on a separate sheet, mirrored here as the `sheet` and
+`mine_status` columns. GEM states no minimum capacity cutoff for mines, unlike its Global Coal Plant
+Tracker, which only tracks units of 30 megawatts or more. GEM updates the tracker map and underlying
+data once a year, in the second quarter of the calendar year.
+
 - `{DATA.name}`: GeoParquet 1.1 with GEM's columns under snake_case names.
 - `{BDATA.name}`: boundaries, methane sources and other mine features, joined to the mines by `gem_mine_id`.
 - `{TILES.name}`: vector tiles with layers `coal-mines` and `coal-mine-boundaries`.
 
+This catalog also mirrors the [coal terminals](../coal-terminals/README.md) that move this coal and the
+[methane emitters](../methane-emitters/README.md) tracker's separate coal-mine methane estimates. GEM's
+Global Coal Plant Tracker, where this coal is burned, is not a separate collection here: those units are
+already the coal rows of [power plants](../../energy-transition/power-plants/README.md), from GEM's
+Integrated Power release.
+
 Licensed CC BY 4.0. Attribution: {ATTRIBUTION}. Cite as: {citation(CID)}
 For join keys, quirks and tested SQL, read [AGENTS.md](AGENTS.md).
+
+## More from GEM
+
+- [{T['tracker_name']}]({T['tracker_page']}) — the tracker this collection mirrors.
+- [Coal theme](https://globalenergymonitor.org/coal) — GEM's overview of coal mining, power, terminals and methane.
+- GEM's interactive tracker map and dashboard, linked from the tracker page above (no separate stable URL).
+- Summary tables: [Coal Production by Country/Area](https://docs.google.com/spreadsheets/d/16LpUIA4PpV-2a7qOHpOy9-BBSxgJ9KVOrin2ggp6B1U/edit?usp=sharing), [Coal Mine Methane Gas (CH4) Emissions by Country/Area](https://docs.google.com/spreadsheets/d/1h9k084ryShyHgDm-4jxdWOHFB0AXagKWvrm0FuYf1qA/edit?usp=sharing).
+- [GEM.Wiki](https://www.gem.wiki)
+- Related GEM trackers: [Global Coal Plant Tracker](https://globalenergymonitor.org/projects/global-coal-plant-tracker), mirrored in this catalog as the coal rows of [power plants](../../energy-transition/power-plants/README.md); [Global Methane Emitters Tracker](https://globalenergymonitor.org/projects/global-methane-emitters-tracker), mirrored here as [methane emitters](../methane-emitters/README.md); [Global Coal Terminals Tracker](https://globalenergymonitor.org/projects/global-coal-terminals-tracker), mirrored here as [coal terminals](../coal-terminals/README.md).
 """
 
 
@@ -1348,6 +1385,12 @@ def main() -> None:
             pmtiles_path=TILES, pmtiles_title="Coal mines and boundaries (PMTiles vector tiles)",
             styles=styles,
             extra_assets=extra_assets,
+            extra_links=[
+                {"rel": "related", "href": "https://globalenergymonitor.org/coal",
+                 "type": "text/html", "title": "Coal theme, Global Energy Monitor"},
+                {"rel": "related", "href": "https://www.gem.wiki",
+                 "type": "text/html", "title": "GEM.Wiki"},
+            ],
         )
 
     # thumbnail.py reads the collection and its default style, so write the collection once without

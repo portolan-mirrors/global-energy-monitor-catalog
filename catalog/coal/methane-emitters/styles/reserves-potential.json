@@ -1,0 +1,193 @@
+{
+  "version": 8,
+  "name": "Oil and gas reserves: potential methane if fully extracted",
+  "metadata": {
+    "description": "Mines, terminals, extraction areas and pipelines are hidden here. Each coloured point is an oil or gas reserve, by GEM's estimate of the methane that would reach atmosphere across the life of the reserve if it is extracted with current emissions factors; this is not an annual rate and is not comparable to the emissions style."
+  },
+  "sources": {
+    "gmet": {
+      "type": "vector",
+      "url": "pmtiles://../methane-emitters.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "points-reserve-nodata",
+      "type": "circle",
+      "source": "gmet",
+      "source-layer": "methane-emitters",
+      "paint": {
+        "circle-color": "#9a938a",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.6,
+          3,
+          1.0,
+          6,
+          1.4,
+          10,
+          2.4,
+          14,
+          3.5999999999999996
+        ],
+        "circle-opacity": 0.12,
+        "circle-stroke-color": "#1c1033",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.2,
+          8,
+          0.5,
+          14,
+          0.9
+        ],
+        "circle-stroke-opacity": 0.55
+      },
+      "filter": [
+        "!=",
+        [
+          "typeof",
+          [
+            "get",
+            "reserves_methane_potential_tonnes"
+          ]
+        ],
+        "number"
+      ]
+    },
+    {
+      "id": "points-reserve",
+      "type": "circle",
+      "source": "gmet",
+      "source-layer": "methane-emitters",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "reserves_methane_potential_tonnes"
+          ],
+          "#0d0887",
+          1000,
+          "#6a00a8",
+          10000,
+          "#b12a90",
+          100000,
+          "#e16462",
+          1000000,
+          "#fca636",
+          5000000,
+          "#f0f921"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.4,
+          3,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "get",
+              "reserves_methane_potential_tonnes"
+            ],
+            0,
+            1.8,
+            5000000,
+            5.5
+          ],
+          10,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "get",
+              "reserves_methane_potential_tonnes"
+            ],
+            0,
+            5,
+            5000000,
+            17
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "reserves_methane_potential_tonnes"
+          ],
+          "rgba(255,255,255,0.85)",
+          1000,
+          "rgba(255,255,255,0.85)",
+          10000,
+          "rgba(255,255,255,0.85)",
+          100000,
+          "rgba(20,20,20,0.6)",
+          1000000,
+          "rgba(20,20,20,0.6)",
+          5000000,
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "reserves_methane_potential_tonnes"
+        ]
+      },
+      "filter": [
+        "==",
+        [
+          "typeof",
+          [
+            "get",
+            "reserves_methane_potential_tonnes"
+          ]
+        ],
+        "number"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "version": 8,
+  "name": "LNG carriers: vessels built per shipyard",
+  "metadata": {
+    "portolan:collection": "lng-carriers"
+  },
+  "sources": {
+    "lng-carriers": {
+      "type": "vector",
+      "url": "pmtiles://../lng-carriers.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "no-yard-count",
+      "type": "circle",
+      "source": "lng-carriers",
+      "source-layer": "lng-carriers",
+      "paint": {
+        "circle-color": "#bdbdc6",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          2.0,
+          5,
+          4.0,
+          9,
+          6.0,
+          12,
+          8.0
+        ],
+        "circle-opacity": 0.6,
+        "circle-stroke-color": "#032026",
+        "circle-stroke-width": 0.4,
+        "circle-stroke-opacity": 0.5
+      },
+      "filter": [
+        "!",
+        [
+          "has",
+          "yard_vessel_count"
+        ]
+      ]
+    },
+    {
+      "id": "vessels",
+      "type": "circle",
+      "source": "lng-carriers",
+      "source-layer": "lng-carriers",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "yard_vessel_count"
+          ],
+          "#fdf3d9",
+          5,
+          "#f1d08a",
+          20,
+          "#d4a017",
+          50,
+          "#b58900",
+          100,
+          "#6b4a1f",
+          200,
+          "#073642"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "yard_vessel_count"
+              ],
+              1
+            ],
+            1,
+            1.2,
+            280,
+            4.0
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "yard_vessel_count"
+              ],
+              1
+            ],
+            1,
+            2.5,
+            280,
+            8.0
+          ],
+          9,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "yard_vessel_count"
+              ],
+              1
+            ],
+            1,
+            4.0,
+            280,
+            13.0
+          ]
+        ],
+        "circle-opacity": 0.88,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "yard_vessel_count"
+          ],
+          "rgba(20,20,20,0.6)",
+          5,
+          "rgba(20,20,20,0.6)",
+          20,
+          "rgba(20,20,20,0.6)",
+          50,
+          "rgba(20,20,20,0.6)",
+          100,
+          "rgba(255,255,255,0.85)",
+          200,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "filter": [
+        "has",
+        "yard_vessel_count"
+      ]
+    }
+  ]
+}

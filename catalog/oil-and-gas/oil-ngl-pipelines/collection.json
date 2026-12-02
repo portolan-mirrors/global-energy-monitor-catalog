@@ -1,0 +1,533 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "oil-and-gas/oil-ngl-pipelines",
+  "title": "Global Oil Infrastructure Tracker: oil and NGL pipelines (June 2026)",
+  "description": "Oil and NGL pipelines, mirrored from [Global Energy Monitor's](https://globalenergymonitor.org/projects/global-oil-infrastructure-tracker/) Global Oil Infrastructure Tracker, June 2026 release. GEM's tracker catalogs midstream oil and natural gas liquids transmission pipeline infrastructure, with asset-level data and routes for operating and in-development projects worldwide, in a tracker separate from the gas pipelines, LNG terminals and LNG carriers GEM groups into its Global Gas Infrastructure Tracker. Each row is one pipeline project or segment (1,926 rows); 1,555 have a drawn route and 371 do not, because GEM tracks projects whose route is unavailable. Columns carry status, fuel (oil or NGL), capacity (reported unit and BOE/d), length, diameter, owners and parents, start and end places, and GEM's route accuracy. Use `project_id` to join to GEM's ownership data. Route precision varies from traced alignments to straight lines between endpoints. Open it in the [data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-ngl-pipelines/collection.json). Read [AGENTS.md](AGENTS.md) before querying: it lists the quirks and tested DuckDB queries. This mirror holds the **June 2026** release of the pipeline data. GEM updates this tracker periodically; check the [tracker page](https://globalenergymonitor.org/projects/global-oil-infrastructure-tracker/) for a newer release. The repository's weekly release check opens an issue when one appears.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "oil",
+    "NGL",
+    "natural gas liquids",
+    "pipelines",
+    "crude oil",
+    "midstream",
+    "GOIT",
+    "Global Oil Infrastructure Tracker",
+    "status",
+    "operating",
+    "proposed",
+    "construction",
+    "shelved",
+    "cancelled",
+    "mothballed",
+    "retired",
+    "idle",
+    "route accuracy",
+    "capacity",
+    "barrels of oil equivalent",
+    "Global Energy Monitor"
+  ],
+  "providers": [
+    {
+      "name": "Global Energy Monitor",
+      "description": "Non-profit research organization that builds the Global Energy Monitor trackers, asset-level databases of energy infrastructure researched from government, company and media sources and checked by regional researchers. Producer and licensor of all data here.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://globalenergymonitor.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes the GEM tracker releases as cloud-native GeoParquet and PMTiles with documentation and map styles. Converts formats, builds point geometry from GEM's own coordinates and renames columns to snake_case; adds no records and changes no values.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-energy-monitor-catalog"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -152.05157,
+          -52.215654,
+          174.361454,
+          73.509934
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-06-01T00:00:00Z",
+          "2026-06-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T14:47:29Z",
+  "gem:release": "June 2026",
+  "gem:source_file": "GEM-GOIT-Oil-NGL-Pipelines-2026-06-corrected.zip",
+  "table:primary_geometry": "geometry",
+  "table:row_count": 1926,
+  "table:columns": [
+    {
+      "name": "project_id",
+      "type": "string",
+      "description": "A unique ID for each project (all the phases, segments, expansions, etc. belonging to the same overall pipeline do not necessarily share a ProjectID, but they should share the same PipelineName) Source column: \"ProjectID\"."
+    },
+    {
+      "name": "fuel",
+      "type": "string",
+      "description": "Oil, Gas, NGL, or other fuel types Source column: \"Fuel\"."
+    },
+    {
+      "name": "start_state_province",
+      "type": "string",
+      "description": "State or province pipeline starts in Source column: \"StartState/Province\"."
+    },
+    {
+      "name": "start_prefecture_district",
+      "type": "string",
+      "description": "Prefecture or district the pipeline starts in Source column: \"StartPrefecture/District\"."
+    },
+    {
+      "name": "end_state_province",
+      "type": "string",
+      "description": "State or province the pipeline ends in Source column: \"EndState/Province\"."
+    },
+    {
+      "name": "countries_or_areas",
+      "type": "string",
+      "description": "Countries that the pipeline passes through, in order from beginning to end (where possible); note Hong Kong and Macao are recognized as sovereign states here Separated by commas, in order from the pipeline's start to its end. Source column: \"CountriesOrAreas\"."
+    },
+    {
+      "name": "wiki",
+      "type": "string",
+      "description": "Link to project's GEM.wiki page Link to the project's GEM.wiki page. Source column: \"Wiki\"."
+    },
+    {
+      "name": "pipeline_name",
+      "type": "string",
+      "description": "Name of the pipeline (or pipeline system, when it has multiple pieces, phases, segments, or expansions) Source column: \"PipelineName\"."
+    },
+    {
+      "name": "segment_name",
+      "type": "string",
+      "description": "Name of the pipeline segment (which can be a segment of a bigger pipeline system/network, or an expansion project) Source column: \"SegmentName\"."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "description": "Operating, Proposed, Retired, Construction, Shelved, Cancelled, Idle, or Mothballed If there have been no development updates in the two years following the project's proposal, then the status is assumed to be \"Shelved\". If there have been no development updates in the 4 years following the project's proposal or longer, the status is assumed to be \"Cancelled\". If Shelved, Cancelled, or Retired, these are associated with ShelvedYear, CancelledYear, and StopYear Lower case in the data. Source column: \"Status\"."
+    },
+    {
+      "name": "owner",
+      "type": "string",
+      "description": "Auto-filled: direct owner name(s), percent ownership if available; here \"owner\" means lowest level of ownership that we're able to find in our research. Source column: \"Owner\"."
+    },
+    {
+      "name": "parent",
+      "type": "string",
+      "description": "Parent company name(s) and percent ownership where available, based on owner list. Data from the GEM Ownership Tracker. Source column: \"Parent\"."
+    },
+    {
+      "name": "owner_entity_ids",
+      "type": "string",
+      "description": "Specific owner entity ID from the GEM Ownership Tracker. Separated by semicolons; a few rows hold text such as unknown or a government ministry name instead of an ID. Source column: \"OwnerEntityIDs\"."
+    },
+    {
+      "name": "proposal_year",
+      "type": "int32",
+      "description": "Year the project was first proposed Source column: \"ProposalYear\"."
+    },
+    {
+      "name": "construction_year",
+      "type": "int32",
+      "description": "Year construction began, or (if Status=\"Proposed\") expected to begin Source column: \"ConstructionYear\"."
+    },
+    {
+      "name": "diameter",
+      "type": "string",
+      "description": "Pipeline's diameter (without units); when multiple values are reported, they are separated by a comma Text, because it can hold several values separated by a comma; use diameter_max_mm for a single number. Source column: \"Diameter\"."
+    },
+    {
+      "name": "diameter_units",
+      "type": "string",
+      "description": "Pipeline's diameter units Source column: \"DiameterUnits\"."
+    },
+    {
+      "name": "start_year1",
+      "type": "int32",
+      "description": "First year operations initiated, or expected to initiate Source column: \"StartYear1\"."
+    },
+    {
+      "name": "start_year2",
+      "type": "int32",
+      "description": "Year operations re-initiated, or are expected to re-initiate Source column: \"StartYear2\"."
+    },
+    {
+      "name": "start_year3",
+      "type": "int32",
+      "description": "Year operations re-initiated, or are expected to re-initiate Source column: \"StartYear3\"."
+    },
+    {
+      "name": "cancelled_year",
+      "type": "int32",
+      "description": "If Status=Cancelled, the year this became true Source column: \"CancelledYear\"."
+    },
+    {
+      "name": "delay_type",
+      "type": "string",
+      "description": "Either Presumed or Confirmed. Presumed is when there's no concrete evidence or announcement of the delay; Confirmed is when there has been reporting or a statement by the pipeline owners Source column: \"DelayType\"."
+    },
+    {
+      "name": "stop_year",
+      "type": "int32",
+      "description": "Year operations ended (if Status=\"Mothballed\", Status=\"Idle\", or Status=\"Retired\") or the year the project was cancelled (if Status=\"Cancelled\"). If Status=\"Cancelled\" due to 4-year rule* (as opposed to a formal cancellation), then StopYear=\"presumed\" GEM's dictionary says this can hold the text presumed instead of a year for some 4-year-rule cancellations; this release has none. Source column: \"StopYear\"."
+    },
+    {
+      "name": "shelved_year",
+      "type": "int32",
+      "description": "If Status=Shelved, the year this became true Source column: \"ShelvedYear\"."
+    },
+    {
+      "name": "capacity",
+      "type": "float64",
+      "description": "Maximum potential capacity Number as reported, in the unit given by capacity_units; GEM's thousands-separator commas are stripped before casting. Source column: \"Capacity\"."
+    },
+    {
+      "name": "capacity_units",
+      "type": "string",
+      "description": "Units that \"Capacity\" is reported in (e.g., bpd, mtpa, Mb/d, bph, Tn/d, m3/day, m3/month, m3/year, thousand m3/year) Units are mixed (for example bpd, mtpa, Mb/d, bph, Tn/d); compare capacity_boed, not capacity. Source column: \"CapacityUnits\"."
+    },
+    {
+      "name": "capacity_boed",
+      "type": "float64",
+      "description": "Capacity converted to barrels of oil equivalent (BOE) per day GEM writes -- where no conversion is possible; stored here as NULL. Source column: \"CapacityBOEd\"."
+    },
+    {
+      "name": "length_known",
+      "type": "float64",
+      "description": "Publicly available length (without units) Source column: \"LengthKnown\"."
+    },
+    {
+      "name": "length_known_units",
+      "type": "string",
+      "description": "Publicly available length units (mi or km) Source column: \"LengthKnownUnits\"."
+    },
+    {
+      "name": "length_known_km",
+      "type": "float64",
+      "description": "Publicly available length, converted to km GEM writes -- where no published length is known; stored here as NULL. Source column: \"LengthKnownKm\"."
+    },
+    {
+      "name": "length_estimate_km",
+      "type": "float64",
+      "description": "Estimated length in km, calculated from route coordinates GEM writes -- where there is no route to measure; stored here as NULL. Source column: \"LengthEstimateKm\"."
+    },
+    {
+      "name": "length_merged_km",
+      "type": "float64",
+      "description": "Merge between LengthKnownKm and LengthEstimateKm (LengthKnownKm is prioritized when available; otherwise LengthEstimateKm is used) GEM writes -- where neither length exists; stored here as NULL. Source column: \"LengthMergedKm\"."
+    },
+    {
+      "name": "fuel_source",
+      "type": "string",
+      "description": "Name of oil or gas field, or pipeline, the fuel is sourced from Source column: \"FuelSource\"."
+    },
+    {
+      "name": "start_location",
+      "type": "string",
+      "description": "Town, city, or village the pipeline starts in Source column: \"StartLocation\"."
+    },
+    {
+      "name": "start_country_or_area",
+      "type": "string",
+      "description": "Country the pipeline starts in Source column: \"StartCountryOrArea\"."
+    },
+    {
+      "name": "start_sub_region",
+      "type": "string",
+      "description": "Pipeline's start subregion. Regions and subregions are as defined by the United Nations Statistics Division, in their M49 specification. Source column: \"StartSubRegion\"."
+    },
+    {
+      "name": "start_region",
+      "type": "string",
+      "description": "Pipeline's start region. Regions and subregions are as defined by the United Nations Statistics Division, in their M49 specification. Source column: \"StartRegion\"."
+    },
+    {
+      "name": "end_location",
+      "type": "string",
+      "description": "Town, city, or village the pipeline ends in Source column: \"EndLocation\"."
+    },
+    {
+      "name": "end_prefecture_district",
+      "type": "string",
+      "description": "Prefecture or district the pipeline ends in Source column: \"EndPrefecture/District\"."
+    },
+    {
+      "name": "end_country_or_area",
+      "type": "string",
+      "description": "Country the pipeline ends in Source column: \"EndCountryOrArea\"."
+    },
+    {
+      "name": "cost_usd",
+      "type": "float64",
+      "description": "Cost of construction converted to USD GEM writes -- where no cost is known; stored here as NULL. Source column: \"CostUSD\"."
+    },
+    {
+      "name": "end_region",
+      "type": "string",
+      "description": "Pipeline's end region. Regions and subregions are as defined by the United Nations Statistics Division, in their M49 specification. Source column: \"EndRegion\"."
+    },
+    {
+      "name": "cost_euro",
+      "type": "float64",
+      "description": "Cost of construction converted to Euro GEM writes -- where no cost is known; stored here as NULL. Source column: \"CostEuro\"."
+    },
+    {
+      "name": "other_language_primary_pipeline_name",
+      "type": "string",
+      "description": "Primary name in other relevant search language. Source column: \"OtherLanguagePrimaryPipelineName\"."
+    },
+    {
+      "name": "end_sub_region",
+      "type": "string",
+      "description": "Pipeline's end subregion. Regions and subregions are as defined by the United Nations Statistics Division, in their M49 specification. Source column: \"EndSubRegion\"."
+    },
+    {
+      "name": "route_type",
+      "type": "string",
+      "description": "Identifies the type of route; choose from: Mapped route (at any accuracy); Not mapped (but could be — route or endpoints are known); Capacity expansion only; Bidirectionality upgrade only; Unavailable (cannot find route). Source column: \"RouteType\"."
+    },
+    {
+      "name": "route_accuracy",
+      "type": "string",
+      "description": "low: basic point A to point B connection medium: route is not a straight line, but hasn't been traced high: route has been digitally traced in GIS software or the shapefile has been obtained from a reliable source very high (within meters): route has been traced to within meters of the actual alignment no route: we don't have a route for it, either because it's unavailabe/unknown or is a capacity/directionality expansion Lower case in the data. Source column: \"RouteAccuracy\"."
+    },
+    {
+      "name": "cost",
+      "type": "float64",
+      "description": "Cost of the project (either estimated or actual) Number as reported, in the currency given by cost_units; GEM's thousands-separator commas are stripped before casting. Source column: \"Cost\"."
+    },
+    {
+      "name": "cost_units",
+      "type": "string",
+      "description": "Cost units/currency 3-letter code name (USD, EUR, etc.) Source column: \"CostUnits\"."
+    },
+    {
+      "name": "last_updated",
+      "type": "date",
+      "description": "Date this was last checked/updated (filled in by Researcher) Source column: \"LastUpdated\"."
+    },
+    {
+      "name": "diameter_max_mm",
+      "type": "float64",
+      "description": "Derived. The largest number found in diameter, converted to millimetres (inches times 25.4) when diameter_units is in or mm; NULL otherwise, including when units are blank. Source column: \"Diameter\" with \"DiameterUnits\"."
+    },
+    {
+      "name": "crosses_border",
+      "type": "bool",
+      "description": "Derived. True when countries_or_areas lists more than one country or area (it contains a comma), false when it lists one. GEM does not publish this flag. Source column: \"CountriesOrAreas\"."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Pipeline route as a MultiLineString in CRS84 (longitude, latitude). NULL where GEM supplies no route. Source: the geometry of the GEM GeoPackage; not a column of the workbook."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Bounding box covering column (xmin, ymin, xmax, ymax) of geometry, for spatial filtering. Derived. NULL where geometry is NULL."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./oil-ngl-pipelines.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Oil and NGL pipelines (GeoParquet)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 18615772,
+      "file:checksum": "1220188af2c4ed62d419d079e339d017bce70de88d88ba29996af91a1cbb588082f7",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 1926,
+      "description": "GeoParquet 1.1 table of all 1,926 pipeline rows (CRS84, WKB MultiLineString, bbox covering column, zstd, Hilbert-sorted). Rows without a drawn route have NULL geometry. Use this for analysis."
+    },
+    "pmtiles": {
+      "href": "./oil-ngl-pipelines.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Oil and NGL pipelines (PMTiles vector tiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 7582550,
+      "file:checksum": "1220ac8dfa40e0881d3ed0f00161d55ef99aefba47973cbe63d222637e54fb97e593",
+      "pmtiles:layers": [
+        "oil-ngl-pipelines"
+      ],
+      "description": "Vector tiles of the 1,555 rows that have a route, layer `oil-ngl-pipelines`, for map display. Carries a subset of columns; query the GeoParquet for the rest."
+    },
+    "style-pipeline-status": {
+      "href": "./styles/pipeline-status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Pipeline status",
+      "description": "Colour is project status: pale tan cancelled, light peach idle, tan shelved, orange proposed, burnt orange operating, dark orange-brown construction, maroon mothballed, near-black maroon retired; projects under development are drawn on top.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 4516,
+      "file:checksum": "1220566675b374b30b756aa7a32d74791ec0a20110a8cfd64e67e51a56313bcd3b2e"
+    },
+    "style-fuel": {
+      "href": "./styles/fuel.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Fuel: oil or NGL",
+      "description": "Colour is the fuel GEM assigns the pipeline: dark maroon-brown for oil, light peach for natural gas liquids (NGL).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3719,
+      "file:checksum": "12208f5b0c98867973d21c31af5de4f47f2b4ef4f1581d67b0d3c4e68009ab42fce4"
+    },
+    "style-capacity": {
+      "href": "./styles/capacity.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Capacity (barrels of oil equivalent per day)",
+      "description": "Colour is capacity in BOE/d: pale tan under 50,000, then 50,000 to 150,000, 150,000 to 350,000, 350,000 to 750,000, and dark orange-brown 750,000 or more; grey means GEM gives no BOE/d figure.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 4714,
+      "file:checksum": "122053d7359459577654d4c073bb39767792a9b543fc18e9beba3c349ece93555002"
+    },
+    "style-diameter": {
+      "href": "./styles/diameter.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Pipe diameter (millimetres)",
+      "description": "Colour is the largest diameter GEM lists, in mm: pale tan under 400, then 400 to 600, 600 to 900, 900 to 1200, and dark orange-brown 1200 or more; grey means no usable diameter.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 4242,
+      "file:checksum": "1220dc165c797762f09e1a77f9b4a306ee0b8f227313ac7f2164a280bebe64f71cb1"
+    },
+    "style-route-accuracy": {
+      "href": "./styles/route-accuracy.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "How well is the route known?",
+      "description": "Colour is GEM's route accuracy: maroon and dark orange-brown are traced in GIS or from a reliable source, orange is not a straight line but untraced, and pale tan is a basic point-to-point connection.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3451,
+      "file:checksum": "122086e9d18aeca7830bacd9f3796289b4891ec3e56107be9e6d4671be1edf6ee91a"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 140329,
+      "file:checksum": "12209f51096df4b5cdc108d17752d5583c46e34bec3ee1a2b8dddf1a3a29679897a2",
+      "description": "Preview image rendered from the default map style."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Oil and gas trackers"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-ngl-pipelines/collection.json",
+      "type": "application/json",
+      "title": "Global Oil Infrastructure Tracker: oil and NGL pipelines (June 2026)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/oil-ngl-pipelines.png",
+      "type": "image/png",
+      "title": "Global Oil Infrastructure Tracker: oil and NGL pipelines (June 2026) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://globalenergymonitor.org/projects/global-oil-infrastructure-tracker/",
+      "type": "text/html",
+      "title": "Global Oil Infrastructure Tracker, Global Energy Monitor (source page and download form)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./oil-ngl-pipelines.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Oil and NGL pipelines (PMTiles vector tiles)",
+      "pmtiles:layers": [
+        "oil-ngl-pipelines"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-ngl-pipelines/collection.json",
+      "type": "text/html",
+      "title": "Global Oil Infrastructure Tracker: oil and NGL pipelines (June 2026) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ]
+}

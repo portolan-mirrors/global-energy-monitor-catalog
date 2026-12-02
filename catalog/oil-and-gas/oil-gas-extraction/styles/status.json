@@ -1,0 +1,139 @@
+{
+  "version": 8,
+  "name": "Field status",
+  "metadata": {
+    "description": "GEM's status for each field, from operating back through discovered and forward to abandoned, decommissioning and cancelled; fields with no stated status fall back to a neutral khaki."
+  },
+  "sources": {
+    "fields": {
+      "type": "vector",
+      "url": "pmtiles://../oil-gas-extraction.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "fields-status",
+      "type": "circle",
+      "source": "fields",
+      "source-layer": "oil-gas-extraction",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "operating",
+          "#7a3b0b",
+          "in-development",
+          "#b5651d",
+          "discovered",
+          "#d9a441",
+          "exploration",
+          "#e8c66b",
+          "underground gas storage",
+          "#8c6a2f",
+          "mothballed",
+          "#a98f5c",
+          "abandoned",
+          "#8f7a63",
+          "decommissioning",
+          "#5c4a33",
+          "cancelled",
+          "#8c3a1f",
+          "#d8cbb0"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.96,
+          3,
+          1.6,
+          6,
+          3.0,
+          10,
+          6.0
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "operating",
+          "rgba(255,255,255,0.85)",
+          "in-development",
+          "rgba(20,20,20,0.6)",
+          "discovered",
+          "rgba(20,20,20,0.6)",
+          "exploration",
+          "rgba(20,20,20,0.6)",
+          "underground gas storage",
+          "rgba(255,255,255,0.85)",
+          "mothballed",
+          "rgba(20,20,20,0.6)",
+          "abandoned",
+          "rgba(20,20,20,0.6)",
+          "decommissioning",
+          "rgba(255,255,255,0.85)",
+          "cancelled",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "operating",
+          0,
+          "in-development",
+          1,
+          "discovered",
+          2,
+          "exploration",
+          3,
+          "underground gas storage",
+          4,
+          "mothballed",
+          5,
+          "abandoned",
+          6,
+          "decommissioning",
+          7,
+          "cancelled",
+          8,
+          0
+        ]
+      }
+    }
+  ]
+}

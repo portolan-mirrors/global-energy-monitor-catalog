@@ -1,0 +1,142 @@
+{
+  "version": 8,
+  "name": "Iron and steel plants by operating crude steel capacity",
+  "metadata": {
+    "portolan:collection": "iron-steel-plants"
+  },
+  "sources": {
+    "iron-steel-plants": {
+      "type": "vector",
+      "url": "pmtiles://../iron-steel-plants.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "no-capacity",
+      "type": "circle",
+      "source": "iron-steel-plants",
+      "source-layer": "iron-steel-plants",
+      "paint": {
+        "circle-color": "#c2d1de",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.96,
+          3,
+          1.6,
+          6,
+          2.4,
+          10,
+          4.0,
+          14,
+          6.0
+        ],
+        "circle-opacity": 0.55,
+        "circle-stroke-color": "#0a1a2b",
+        "circle-stroke-width": 0.4,
+        "circle-stroke-opacity": 0.5
+      },
+      "filter": [
+        "!",
+        [
+          "has",
+          "operating_crude_steel_capacity_ttpa"
+        ]
+      ]
+    },
+    {
+      "id": "plants",
+      "type": "circle",
+      "source": "iron-steel-plants",
+      "source-layer": "iron-steel-plants",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "operating_crude_steel_capacity_ttpa"
+          ],
+          "#dfe6ed",
+          500,
+          "#9fb3c8",
+          1500,
+          "#5c7999",
+          3000,
+          "#334e68",
+          6000,
+          "#102a43"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.32,
+          3,
+          2.2,
+          6,
+          4.0,
+          10,
+          8.0,
+          14,
+          12.0
+        ],
+        "circle-opacity": 0.88,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "operating_crude_steel_capacity_ttpa"
+          ],
+          "rgba(20,20,20,0.6)",
+          500,
+          "rgba(20,20,20,0.6)",
+          1500,
+          "rgba(20,20,20,0.6)",
+          3000,
+          "rgba(255,255,255,0.85)",
+          6000,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "operating_crude_steel_capacity_ttpa"
+        ]
+      },
+      "filter": [
+        "has",
+        "operating_crude_steel_capacity_ttpa"
+      ]
+    }
+  ]
+}

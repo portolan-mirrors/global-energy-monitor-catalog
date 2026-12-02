@@ -1,0 +1,160 @@
+{
+  "version": 8,
+  "name": "Coal project finance by type of finance",
+  "metadata": {
+    "portolan:collection": "coal-finance"
+  },
+  "sources": {
+    "coal-finance": {
+      "type": "vector",
+      "url": "pmtiles://../coal-finance.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "rows",
+      "type": "circle",
+      "source": "coal-finance",
+      "source-layer": "coal-finance",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "type_of_finance_norm"
+          ],
+          "Loan",
+          "#543005",
+          "Equity",
+          "#8c510a",
+          "Refinancing loan",
+          "#b7410e",
+          "Bond",
+          "#bf812d",
+          "Unknown",
+          "#c9ad84",
+          "#e8e2d6"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            1.0,
+            50,
+            1.6,
+            1000,
+            2.6
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            2.0,
+            50,
+            3.2,
+            1000,
+            5.5
+          ],
+          10,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            3.5,
+            50,
+            6,
+            1000,
+            10
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "type_of_finance_norm"
+          ],
+          "Loan",
+          "rgba(255,255,255,0.85)",
+          "Equity",
+          "rgba(255,255,255,0.85)",
+          "Refinancing loan",
+          "rgba(255,255,255,0.85)",
+          "Bond",
+          "rgba(20,20,20,0.6)",
+          "Unknown",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          0
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "version": 8,
+  "name": "Pipeline status",
+  "sources": {
+    "pipelines": {
+      "type": "vector",
+      "url": "pmtiles://../oil-ngl-pipelines.pmtiles",
+      "attribution": "\u00a9 Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "pipelines-casing",
+      "type": "line",
+      "source": "pipelines",
+      "source-layer": "oil-ngl-pipelines",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "cancelled",
+          "#fee0b6",
+          "idle",
+          "#fdbe85",
+          "shelved",
+          "#f1a340",
+          "proposed",
+          "#e8923a",
+          "operating",
+          "#d2691e",
+          "construction",
+          "#a63603",
+          "mothballed",
+          "#6b1d00",
+          "retired",
+          "#3d0f00",
+          "#9c8a7b"
+        ],
+        "line-opacity": 0.28,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          0.9,
+          5,
+          1.8,
+          8,
+          3.2,
+          12,
+          5.5
+        ]
+      }
+    },
+    {
+      "id": "pipelines",
+      "type": "line",
+      "source": "pipelines",
+      "source-layer": "oil-ngl-pipelines",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "line-sort-key": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "operating",
+          0,
+          "retired",
+          0,
+          "cancelled",
+          0,
+          "mothballed",
+          1,
+          "idle",
+          1,
+          "shelved",
+          2,
+          "proposed",
+          3,
+          "construction",
+          4,
+          0
+        ]
+      },
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "status"
+          ],
+          "cancelled",
+          "#fee0b6",
+          "idle",
+          "#fdbe85",
+          "shelved",
+          "#f1a340",
+          "proposed",
+          "#e8923a",
+          "operating",
+          "#d2691e",
+          "construction",
+          "#a63603",
+          "mothballed",
+          "#6b1d00",
+          "retired",
+          "#3d0f00",
+          "#9c8a7b"
+        ],
+        "line-opacity": 0.9,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "*",
+            0.35,
+            [
+              "step",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "capacity_boed"
+                ],
+                0
+              ],
+              1.0,
+              50000,
+              1.25,
+              150000,
+              1.6,
+              350000,
+              2.0,
+              750000,
+              2.5
+            ]
+          ],
+          5,
+          [
+            "*",
+            0.9,
+            [
+              "step",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "capacity_boed"
+                ],
+                0
+              ],
+              1.0,
+              50000,
+              1.25,
+              150000,
+              1.6,
+              350000,
+              2.0,
+              750000,
+              2.5
+            ]
+          ],
+          8,
+          [
+            "*",
+            1.7,
+            [
+              "step",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "capacity_boed"
+                ],
+                0
+              ],
+              1.0,
+              50000,
+              1.25,
+              150000,
+              1.6,
+              350000,
+              2.0,
+              750000,
+              2.5
+            ]
+          ],
+          12,
+          [
+            "*",
+            3.2,
+            [
+              "step",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "capacity_boed"
+                ],
+                0
+              ],
+              1.0,
+              50000,
+              1.25,
+              150000,
+              1.6,
+              350000,
+              2.0,
+              750000,
+              2.5
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

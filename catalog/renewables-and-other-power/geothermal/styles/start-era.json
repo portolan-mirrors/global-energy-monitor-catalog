@@ -1,0 +1,168 @@
+{
+  "version": 8,
+  "name": "Geothermal units by commissioning era",
+  "metadata": {
+    "portolan:collection": "geothermal"
+  },
+  "sources": {
+    "geothermal": {
+      "type": "vector",
+      "url": "pmtiles://../geothermal.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "units",
+      "type": "circle",
+      "source": "geothermal",
+      "source-layer": "geothermal",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "start_era"
+          ],
+          "before 1990",
+          "#351566",
+          "1990-1999",
+          "#5b2e9b",
+          "2000-2009",
+          "#8557c2",
+          "2010-2019",
+          "#ae8bdf",
+          "2020-2026",
+          "#d5c0f3",
+          "2027 or later",
+          "#f7f0ff",
+          "no start year",
+          "#b0a8bd",
+          "#d9d4e3"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "unit_capacity_mw"
+              ],
+              2
+            ],
+            0,
+            1.5,
+            30,
+            2.5,
+            300,
+            4
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "unit_capacity_mw"
+              ],
+              2
+            ],
+            0,
+            3,
+            30,
+            5,
+            300,
+            9
+          ],
+          10,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "unit_capacity_mw"
+              ],
+              2
+            ],
+            0,
+            5,
+            30,
+            9,
+            300,
+            16
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "start_era"
+          ],
+          "before 1990",
+          "rgba(255,255,255,0.85)",
+          "1990-1999",
+          "rgba(255,255,255,0.85)",
+          "2000-2009",
+          "rgba(255,255,255,0.85)",
+          "2010-2019",
+          "rgba(20,20,20,0.6)",
+          "2020-2026",
+          "rgba(20,20,20,0.6)",
+          "2027 or later",
+          "rgba(20,20,20,0.6)",
+          "no start year",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "unit_capacity_mw"
+          ],
+          0
+        ]
+      }
+    }
+  ]
+}

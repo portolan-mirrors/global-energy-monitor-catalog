@@ -1,0 +1,111 @@
+{
+  "version": 8,
+  "name": "LNG carriers by vessel type, at their build shipyard",
+  "metadata": {
+    "portolan:collection": "lng-carriers"
+  },
+  "sources": {
+    "lng-carriers": {
+      "type": "vector",
+      "url": "pmtiles://../lng-carriers.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "vessels",
+      "type": "circle",
+      "source": "lng-carriers",
+      "source-layer": "lng-carriers",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "vessel_type"
+          ],
+          "conventional",
+          "#073642",
+          "FSRU",
+          "#268bd2",
+          "q-flex",
+          "#2aa198",
+          "icebreaker",
+          "#b58900",
+          "q-max",
+          "#cb4b16",
+          "FSU",
+          "#0f4c5c",
+          "Supporting",
+          "#8a6d1f",
+          "mid-scale",
+          "#1a6e6e",
+          "small-scale",
+          "#d4a017",
+          "#c6c2b6"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          2.0,
+          5,
+          4.0,
+          9,
+          6.0,
+          12,
+          8.0
+        ],
+        "circle-opacity": 0.82,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "vessel_type"
+          ],
+          "conventional",
+          "rgba(255,255,255,0.85)",
+          "FSRU",
+          "rgba(20,20,20,0.6)",
+          "q-flex",
+          "rgba(20,20,20,0.6)",
+          "icebreaker",
+          "rgba(20,20,20,0.6)",
+          "q-max",
+          "rgba(255,255,255,0.85)",
+          "FSU",
+          "rgba(255,255,255,0.85)",
+          "Supporting",
+          "rgba(255,255,255,0.85)",
+          "mid-scale",
+          "rgba(255,255,255,0.85)",
+          "small-scale",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

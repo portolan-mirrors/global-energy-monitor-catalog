@@ -1,0 +1,152 @@
+{
+  "version": 8,
+  "name": "Chemical plants by plant type",
+  "metadata": {
+    "portolan:collection": "chemical-plants"
+  },
+  "sources": {
+    "chemical-plants": {
+      "type": "vector",
+      "url": "pmtiles://../chemical-plants.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "plants",
+      "type": "circle",
+      "source": "chemical-plants",
+      "source-layer": "chemical-plants",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "plant_type"
+          ],
+          "chemicals only",
+          "#1ae4b6",
+          "integrated refinery and chemicals",
+          "#fabc2a",
+          "refinery only",
+          "#a52b19",
+          "#ece8f2"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "total_capacity_ttpa"
+              ],
+              300
+            ],
+            0,
+            1.2,
+            1500,
+            2.0,
+            10000,
+            3.2
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "total_capacity_ttpa"
+              ],
+              300
+            ],
+            0,
+            2.2,
+            1500,
+            3.8,
+            10000,
+            6.5
+          ],
+          10,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "total_capacity_ttpa"
+              ],
+              300
+            ],
+            0,
+            3.8,
+            1500,
+            6.5,
+            10000,
+            11
+          ]
+        ],
+        "circle-opacity": 0.82,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "plant_type"
+          ],
+          "chemicals only",
+          "rgba(20,20,20,0.6)",
+          "integrated refinery and chemicals",
+          "rgba(20,20,20,0.6)",
+          "refinery only",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "total_capacity_ttpa"
+          ],
+          0
+        ]
+      }
+    }
+  ]
+}

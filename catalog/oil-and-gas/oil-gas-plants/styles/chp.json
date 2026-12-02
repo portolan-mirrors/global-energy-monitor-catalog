@@ -1,0 +1,152 @@
+{
+  "version": 8,
+  "name": "Oil and gas plants by combined heat and power (CHP)",
+  "metadata": {
+    "portolan:collection": "oil-gas-plants"
+  },
+  "sources": {
+    "oil-gas-plants": {
+      "type": "vector",
+      "url": "pmtiles://../oil-gas-plants.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "units",
+      "type": "circle",
+      "source": "oil-gas-plants",
+      "source-layer": "oil-gas-plants",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "chp"
+          ],
+          "yes",
+          "#8a5a00",
+          "no",
+          "#dcb96a",
+          "not found",
+          "#c9c2b6",
+          "#e8ddc2"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            20,
+            1.0,
+            400,
+            1.6,
+            2000,
+            2.6
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            20,
+            2.0,
+            400,
+            3.2,
+            2000,
+            5.5
+          ],
+          10,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            20,
+            3.5,
+            400,
+            6,
+            2000,
+            10
+          ]
+        ],
+        "circle-opacity": 0.82,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "chp"
+          ],
+          "yes",
+          "rgba(255,255,255,0.85)",
+          "no",
+          "rgba(20,20,20,0.6)",
+          "not found",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          0
+        ]
+      }
+    }
+  ]
+}

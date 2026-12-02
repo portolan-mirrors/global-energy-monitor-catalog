@@ -1,0 +1,132 @@
+{
+  "version": 8,
+  "name": "Iron ore mines by design capacity (ttpa)",
+  "metadata": {
+    "portolan:collection": "iron-ore-mines"
+  },
+  "sources": {
+    "iron-ore-mines": {
+      "type": "vector",
+      "url": "pmtiles://../iron-ore-mines.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "no-capacity",
+      "type": "circle",
+      "source": "iron-ore-mines",
+      "source-layer": "iron-ore-mines",
+      "paint": {
+        "circle-color": "#b0b0b0",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          1.3,
+          5,
+          2.2,
+          9,
+          3.6,
+          14,
+          5.0
+        ],
+        "circle-opacity": 0.6,
+        "circle-stroke-color": "#2a0a3a",
+        "circle-stroke-width": 0.3,
+        "circle-stroke-opacity": 0.5
+      },
+      "filter": [
+        "!",
+        [
+          "has",
+          "design_capacity_ttpa"
+        ]
+      ]
+    },
+    {
+      "id": "mines",
+      "type": "circle",
+      "source": "iron-ore-mines",
+      "source-layer": "iron-ore-mines",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "design_capacity_ttpa"
+          ],
+          "#fbe3d6",
+          500,
+          "#eda987",
+          1500,
+          "#cf5c36",
+          3000,
+          "#8f2f17",
+          9000,
+          "#4d1408"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          2.0,
+          5,
+          3.5,
+          9,
+          6.0,
+          14,
+          9.0
+        ],
+        "circle-opacity": 0.88,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "design_capacity_ttpa"
+          ],
+          "rgba(20,20,20,0.6)",
+          500,
+          "rgba(20,20,20,0.6)",
+          1500,
+          "rgba(20,20,20,0.6)",
+          3000,
+          "rgba(255,255,255,0.85)",
+          9000,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "filter": [
+        "has",
+        "design_capacity_ttpa"
+      ]
+    }
+  ]
+}

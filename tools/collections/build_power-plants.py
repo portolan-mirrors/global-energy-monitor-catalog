@@ -29,8 +29,9 @@ import duckdb
 import pyarrow.parquet as pq
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from gemcommon import catalog_dir, coll_url, publish_dir  # noqa: E402
 from gemcommon import (ownership_dir, CATALOG, GEM_LICENSE_PAGE, LICENSE_URL, PUBLIC_BASE,  # noqa: E402
-                       PUBLISH, RAW, ROOT, citation, snake, tracker,
+                       PUBLISH, RAW, ROOT, citation, snake, theme, tracker,
                        write_collection, write_readme)
 
 CID = "power-plants"
@@ -39,12 +40,12 @@ RAWDIR = RAW / Path(TRK["file"]).stem.replace(" ", "_")
 SRC = RAWDIR / "Power_facilities.parquet"
 ABOUT = RAWDIR / "About.parquet"
 TMP = ROOT / "staging" / "tmp" / CID
-OUT = PUBLISH / CID
-CDIR = CATALOG / CID
+OUT = publish_dir(CID)
+CDIR = catalog_dir(CID)
 PARQUET = OUT / "power-plants.parquet"
 PMTILES = OUT / "power-plants.pmtiles"
 BIN = Path(sys.executable).parent
-URL = f"{PUBLIC_BASE}/{CID}/power-plants.parquet"
+URL = f"{coll_url(CID)}/power-plants.parquet"
 YEAR_COLS = ("Start year", "Retired year", "Unit conversion year")
 TYPES = ["coal", "oil/gas", "utility-scale solar", "wind", "hydropower", "nuclear",
          "bioenergy", "geothermal"]
@@ -492,6 +493,13 @@ def collection_description(m: dict) -> str:
         f"status, nameplate capacity in MW, start year, technology, owners, parents and the GEM "
         f"location and unit IDs that join to GEM's other trackers and the Global Energy Ownership "
         f"Tracker. One point per row, in WGS84.\n\n"
+        f"GEM's Global Integrated Power Tracker merges its single-fuel power trackers (coal, oil "
+        f"and gas, utility-scale solar, wind, hydropower, nuclear, bioenergy and geothermal) into "
+        f"one release on the same columns across fuels. GEM states no single capacity-inclusion "
+        f"threshold for this combined release; each single-fuel tracker states its own threshold "
+        f"on its own tracker page, and a row here carries whichever threshold applied to it there. "
+        f"GEM's Global Coal Plant Tracker is not mirrored as its own collection in this catalog: "
+        f"every coal unit it covers is already a row in this table.\n\n"
         f"License: CC BY 4.0 from GEM, with a caveat GEM states itself: solar rows with a "
         f"TransitionZero ID were partly sourced under CC BY-NC 4.0, and rows with a wiki-solar "
         f"ID from a proprietary dataset. They are flagged per row (`transitionzero_sourced`, "
@@ -534,7 +542,7 @@ by more than one row, so points overlap.
 ## Files
 
 - GeoParquet 1.1: `{URL}` (Hilbert-sorted, zstd, with a `bbox` covering column).
-- PMTiles: `{PUBLIC_BASE}/{CID}/power-plants.pmtiles`, layer `{CID}`, zoom 0 to {MAX_ZOOM}.
+- PMTiles: `{coll_url(CID)}/power-plants.pmtiles`, layer `{CID}`, zoom 0 to {MAX_ZOOM}.
   Tiles carry only: {', '.join(f'`{p}`' for p in TILE_PROPS if p != 'tile_dc_ppa')}, and
   `tile_dc_ppa` (a tiling helper, 1 for Data Center PPA rows). Use the Parquet for
   everything else. Low zooms are thinned with capacity as the priority, so a small unit
@@ -549,16 +557,26 @@ by more than one row, so points overlap.
 | `owner_s_gem_entity_id`, `parent_s_gem_entity_id` | this file | `E1` + 11 digits, `; `-separated, each with a `[share%]` suffix | no |
 | `conversion_from_replacement_of_gem_unit_id`, `conversion_to_gem_unit_id` | this file | GEM unit IDs | no |
 
-- Global Energy Ownership Tracker ({tracker('energy-ownership')['release']} release, a separate GEM workbook):
+- Global Energy Ownership Tracker ({tracker('energy-ownership')['release']} release, a separate
+  GEM workbook, mirrored here as
+  [Energy ownership](../../finance-and-corporates/energy-ownership/README.md)):
   its `Asset_Ownership` sheet joins on `Asset Unit ID` = `gem_unit_phase_id` for coal,
   oil and gas and bioenergy units, and on `Asset ID` = `gem_location_id`. In this release
   {fmt(m['geot_units'])} units match by unit ID ({geot}); solar, wind, hydropower, nuclear
   and geothermal units do not appear there by unit ID. Entity IDs resolve through its
   `All_Entities` sheet (`Entity ID`): {fmt(m['entities_found'])} of {fmt(m['entities'])}
   distinct entity IDs used in this file are found there.
-- GEM's other trackers (solar, wind, coal plants, oil and gas plants, nuclear, hydropower,
-  geothermal, bioenergy) use the same `GEM location ID` and a unit or phase ID column
-  (`GEM unit ID`, `GEM phase ID` or `GEM unit/phase ID`) with the same values.
+- GEM's other single-fuel trackers use the same `GEM location ID` and a unit or phase ID column
+  (`GEM unit ID`, `GEM phase ID` or `GEM unit/phase ID`) with the same values, mirrored here as
+  [utility-scale solar](../../renewables-and-other-power/solar/README.md),
+  [wind](../../renewables-and-other-power/wind/README.md),
+  [hydropower](../../renewables-and-other-power/hydropower/README.md),
+  [nuclear](../../renewables-and-other-power/nuclear/README.md),
+  [geothermal](../../renewables-and-other-power/geothermal/README.md),
+  [bioenergy](../../renewables-and-other-power/bioenergy/README.md) and
+  [oil and gas plants](../../oil-and-gas/oil-gas-plants/README.md). GEM's Global Coal Plant
+  Tracker uses the same ID scheme too, but is not mirrored here as its own collection: every
+  coal unit it covers is already a row in this file.
 - `other_ids_location` and `other_ids_unit_phase` hold comma-separated `source: id` pairs
   from external datasets (for example `TZ`, `WKSL`, `OpenStreetMap`, `GVP`, `EIA`,
   `World Resources Institute`). They are free text, not a join key to another file here.
@@ -649,10 +667,21 @@ Cite as: {citation(CID)}
 
 def readme_body(m: dict, notices: dict, zooms: dict) -> str:
     rows = "\n".join(f"| {t} | {fmt(c)} |" for t, c in m["by_type"])
-    return f"""Every unit or phase of every power plant in GEM's Global Integrated Power Tracker,
+    th = theme(CID)
+    return f"""Where is the world generating electricity, from any fuel? This collection holds every
+unit or phase of every power plant in GEM's Global Integrated Power Tracker,
 {TRK['release']} release: **{fmt(m['rows'])} rows** at {fmt(m['locations'])} locations in
 {m['countries']} countries and areas. {fmt(m['operating'])} rows are operating, totalling
 {fmt(int(m['mw_operating']))} MW of nameplate capacity.
+
+GEM's [Global Integrated Power Tracker]({TRK['tracker_page']}) merges its single-fuel power
+trackers (coal, oil and gas, utility-scale solar, wind, hydropower, nuclear, bioenergy and
+geothermal) into one release, with each unit's status, ownership, capacity, start year and
+location on the same columns across every fuel. GEM states no single capacity-inclusion
+threshold for this combined release; each single-fuel tracker states its own threshold on its
+own tracker page, and a row here carries whichever threshold applied to it there. **GEM's
+Global Coal Plant Tracker is not mirrored as its own collection in this catalog: every coal
+unit it covers is already a row in this table.**
 
 | Fuel type (`type`) | Rows |
 |---|---|
@@ -685,6 +714,46 @@ WHERE NOT transitionzero_sourced AND NOT wikisolar_sourced;
 `power-plants.pmtiles` holds layer `{CID}` at zoom 0 to {MAX_ZOOM} (tylertoo). Coarse zooms
 are thinned with capacity as the priority; every row is present at zoom {MAX_ZOOM}. Largest tile at zoom 0:
 {zooms[0]['max_bytes'] / 1024:.1f} KB; zoom 3: {zooms[3]['max_bytes'] / 1024:.1f} KB.
+
+## Related collections in this catalog
+
+GEM publishes most of these fuels as their own single-fuel tracker too, sharing the same GEM
+location and unit/phase IDs. Come here for any question that crosses fuels; go to a single-fuel
+collection when you need a column GEM only publishes for that technology.
+
+- [Utility-scale solar](../../renewables-and-other-power/solar/README.md)
+- [Wind](../../renewables-and-other-power/wind/README.md)
+- [Hydropower](../../renewables-and-other-power/hydropower/README.md)
+- [Nuclear](../../renewables-and-other-power/nuclear/README.md)
+- [Geothermal](../../renewables-and-other-power/geothermal/README.md)
+- [Bioenergy](../../renewables-and-other-power/bioenergy/README.md)
+- [Oil and gas plants](../../oil-and-gas/oil-gas-plants/README.md)
+- [Coal mines](../../coal/coal-mines/README.md): mine-level capacity and ownership. GEM's
+  Global Coal Plant Tracker, which covers the coal units in this table, is not mirrored as
+  its own collection here.
+- [Energy ownership](../../finance-and-corporates/energy-ownership/README.md): the owner and
+  parent entity IDs on rows here resolve through its `All_Entities` sheet.
+- [Coal finance](../../finance-and-corporates/coal-finance/README.md): project-level financing
+  deals for coal assets.
+
+## More from GEM
+
+- [Global Integrated Power Tracker]({TRK['tracker_page']}): GEM's tracker page for this release,
+  with its methodology, FAQ and mailing list.
+- [Energy transition]({th['gem_page']}): GEM's theme page, which groups this tracker with the
+  Global Energy Transition Tracker, the Global Methane Emitters Tracker and the Latin America
+  Energy Tracker.
+- GEM's interactive tracker map and dashboard, linked from the tracker page above.
+- Summary-table spreadsheets (Google Sheets), linked from the tracker page: [power capacity by
+  technology and status, grouped by region](https://docs.google.com/spreadsheets/d/1tHwx9MRi7WhyzgqR9oZD78f2vMyFpLpZ0zcxcsmT-Io/edit?gid=169523969),
+  [by country/area and status, grouped by technology](https://docs.google.com/spreadsheets/d/1XS9kjfssMYFqQ7uELf90YvDidUIYpHoCxuTVvCZZjZA/edit?gid=2082689497),
+  [by country/area and technology, grouped by status](https://docs.google.com/spreadsheets/d/1a1s9hHB9bw-WX_RgUDseTwq6ALqu3M_4P7iMkKHxlEA/edit?gid=42360804),
+  [by region and status, grouped by technology](https://docs.google.com/spreadsheets/d/1fHZ2h47iqyy3tywtajQXNfMH0lJ4J5znVG3OxLL2JK0/edit?gid=313654637),
+  and [by Chinese province and technology, grouped by status](https://docs.google.com/spreadsheets/d/1JX7BymRT079M9Yp9racKxm2etoYp11iy5IPJDvd3X0U/edit?gid=1156264836).
+- [GEM.Wiki](https://www.gem.wiki/): background and sourcing for individual plants and units.
+- Related GEM trackers: [Global Energy Transition Tracker](https://globalenergymonitor.org/projects/global-energy-transition-tracker),
+  [Global Energy Ownership Tracker](https://globalenergymonitor.org/projects/global-energy-ownership-tracker),
+  [Latin America Energy Tracker](https://globalenergymonitor.org/projects/latin-america-energy-tracker).
 """
 
 

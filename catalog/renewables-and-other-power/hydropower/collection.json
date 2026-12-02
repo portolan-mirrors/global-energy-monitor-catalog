@@ -1,0 +1,464 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "renewables-and-other-power/hydropower",
+  "title": "Hydropower projects (units): Global Hydropower Tracker, March 2026",
+  "description": "6,772 hydropower project units from the [Global Hydropower Tracker](https://globalenergymonitor.org/projects/global-hydropower-tracker/) of [Global Energy Monitor](https://globalenergymonitor.org/), March 2026 release, in 149 countries and areas, at 6,709 project locations. Each row is one unit with GEM's status (operating 4,746, pre-construction 604, announced 528, construction 345, shelved - inferred 2 y 170, cancelled - inferred 4 y 167, cancelled 92, shelved 84, mothballed 23, retired 13), capacity in MW, technology type (including pumped storage), a binational flag, owners and operators, start and retirement years, at GEM's own coordinates. Unlike GEM's wind (10 MW+) and solar (1 MW+) trackers, this tracker's public tracker page states no minimum capacity threshold; the workbook's own release notes do set a 30 MW cutoff for the `Data` sheet mirrored here, kept separate from a lower, 10 MW `Below_Threshold` sheet (see AGENTS.md). Read [AGENTS.md](AGENTS.md) before querying, especially the notes on multi-unit projects and the binational capacity split. Licensed CC BY 4.0; cite Global Energy Monitor.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "hydropower",
+    "hydroelectric",
+    "pumped storage",
+    "run-of-river",
+    "dam",
+    "reservoir",
+    "renewable energy",
+    "energy infrastructure",
+    "Global Energy Monitor",
+    "Global Hydropower Tracker"
+  ],
+  "providers": [
+    {
+      "name": "Global Energy Monitor",
+      "description": "Non-profit research organization that builds the Global Energy Monitor trackers, asset-level databases of energy infrastructure researched from government, company and media sources and checked by regional researchers. Producer and licensor of all data here.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://globalenergymonitor.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes the GEM tracker releases as cloud-native GeoParquet and PMTiles with documentation and map styles. Converts formats, builds point geometry from GEM's own coordinates and renames columns to snake_case; adds no records and changes no values.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-energy-monitor-catalog"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -152.895,
+          -50.2128,
+          178.1018,
+          70.372
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-03-01T00:00:00Z",
+          "2026-03-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T14:43:44Z",
+  "gem:release": "March 2026",
+  "gem:source_file": "Global-Hydropower-Tracker-March-2026.xlsx",
+  "table:primary_geometry": "geometry",
+  "table:row_count": 6772,
+  "table:columns": [
+    {
+      "name": "date_last_researched",
+      "type": "string",
+      "description": "Date that this project was last researched. Units: yyyy-mm-dd. Stored as text in ISO date form (YYYY-MM-DD); the source timestamp carries no time of day. Source column: \"Date Last Researched\"."
+    },
+    {
+      "name": "country_area_1",
+      "type": "string",
+      "description": "Primary country/area where the project is located (unabbreviated). If project is binational, Country/Area 1 is either the country/area listed first in alphabetical order for projects where capacity is shared equally, or the country/area with a larger portion of the total project capacity. For a binational project this is the country GEM lists first alphabetically when capacity is shared equally, or the country with the larger share of capacity otherwise. Source column: \"Country/Area 1\"."
+    },
+    {
+      "name": "country_area_2",
+      "type": "string",
+      "description": "Additional country/area where the project is located (unabbreviated). If project is binational, Country/Area 2 is either the country/area listed second in alphabetical order for projects where capacity is shared equally, or the country/area with a smaller portion of the total project capacity. Populated only for binational projects; the second country, by the same rule as Country/Area 1. Null for the 6,700 non-binational rows in this release. Source column: \"Country/Area 2\"."
+    },
+    {
+      "name": "project_name",
+      "type": "string",
+      "description": "Commonly used name. Preference is for a government provided name. Without that information, the name used by the owner or operating company is listed. Source column: \"Project Name\"."
+    },
+    {
+      "name": "project_name_local_lang_script",
+      "type": "string",
+      "description": "Commonly used name in the locally used script. Source column: \"Project Name (local lang/script)\"."
+    },
+    {
+      "name": "other_name_s",
+      "type": "string",
+      "description": "GEM's About sheet does not define this column. Source column: \"Other name(s)\"."
+    },
+    {
+      "name": "capacity_mw",
+      "type": "int32",
+      "description": "Total nameplate capacity, or best available data, of the project, in megawatts. Units: MW. Source column: \"Capacity (MW)\"."
+    },
+    {
+      "name": "binational",
+      "type": "string",
+      "description": "Indicates whether the project is located on an international boundary. Units: Yes / No. Source column: \"Binational\"."
+    },
+    {
+      "name": "country_area_1_capacity_mw",
+      "type": "float64",
+      "description": "Gross capacity, or best available data, of the portion of the project which is located in Country/Area 1, in megawatts, rounded to whole number. Units: MW. Capacity cutoffs mentioned above apply to the project as a whole, not necessarily to the portions of an international project which are within the boundaries of one country/area. Source column: \"Country/Area 1 Capacity (MW)\"."
+    },
+    {
+      "name": "country_area_2_capacity_mw",
+      "type": "float64",
+      "description": "Gross capacity, or best available data, of the portion of the project which is located in Country/Area 2, in megawatts, rounded to whole number. Units: MW. Capacity cutoffs mentioned above apply to the project as a whole, not necessarily to the portions of an international project which are within the boundaries of one country/area. 0 for non-binational projects, not null, since GEM reports no second country. Source column: \"Country/Area 2 Capacity (MW)\"."
+    },
+    {
+      "name": "turbines",
+      "type": "string",
+      "description": "Turbine number and capacity. Information about the project's turbines, semicolon-separated. Source column: \"Turbines\"."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "description": "GEM's status values: announced (described in corporate or government plans but have not yet taken concrete steps such as applying for permits); pre-construction (actively moving forward in seeking governmental approvals, land rights, or financing); construction (site preparation and equipment installation are underway); operating (formally commissioned; commercial operation has begun); shelved (suspension of progress has been announced); shelved - inferred 2 y (inferred to be shelved if no progress has been observed for at least two years); cancelled (a cancellation announcement has been made); cancelled - inferred 4 y (inferred to be cancelled if no progress has been observed for at least four years); mothballed (disused, but not dismantled); retired (decommissioned). Source column: \"Status\"."
+    },
+    {
+      "name": "complex",
+      "type": "string",
+      "description": "Name of the complex that this project is a part of, if any. Used to link together multiple projects that are part of a collection of related power-generating infrastructure but which should be considered different plants due to distinct physical infrastructure, geographic separation, and/or other factors such as ownership or operation. Left blank if not part of a complex. Source column: \"Complex\"."
+    },
+    {
+      "name": "start_year",
+      "type": "int32",
+      "description": "Year the project was or will be commissioned. Units: yyyy. Stored as integer (a year); GEM stores whole-number years. Source column: \"Start Year\"."
+    },
+    {
+      "name": "retired_year",
+      "type": "int32",
+      "description": "Year the project was or will be taken offline. Units: yyyy. Stored as integer (a year); GEM stores whole-number years. Source column: \"Retired Year\"."
+    },
+    {
+      "name": "owner",
+      "type": "string",
+      "description": "The company that directly owns the project. If percent ownership is known, format is CompanyA [X%]; CompanyB [Y%]. Source column: \"Owner\"."
+    },
+    {
+      "name": "owner_name_local_lang_script",
+      "type": "string",
+      "description": "Company name(s) of owner(s) in the locally used script. Source column: \"Owner Name (local lang/script)\"."
+    },
+    {
+      "name": "operator",
+      "type": "string",
+      "description": "The company(ies) that operates the project. Company that performs day-to-day operations and maintenance of the project. Source column: \"Operator\"."
+    },
+    {
+      "name": "operator_name_local_lang_script",
+      "type": "string",
+      "description": "Company name(s) of operator(s) in the locally used script. Source column: \"Operator Name (local lang/script)\"."
+    },
+    {
+      "name": "technology_type",
+      "type": "string",
+      "description": "GEM's technology values: conventional storage (the project typically or entirely generates electricity from water stored in a reservoir); pumped storage (the project generates electricity using water which is cycled between a lower and an upper reservoir by a pumping system); run-of-river (the project typically or entirely generates electricty from flowing water with little to no storage capacity); unknown (technology type not specified); conventional and pumped storage (the project has both conventional storage and pumped storage capability); conventional and run-of-river (the project has both conventional storage and run-of-river capability). Source column: \"Technology Type\"."
+    },
+    {
+      "name": "river_watercourse",
+      "type": "string",
+      "description": "The name of the river or watercourse on which the project is located. Source column: \"River / Watercourse\"."
+    },
+    {
+      "name": "location_accuracy",
+      "type": "string",
+      "description": "Approximate based on using nearest city or other information in research, or exact based on visibility on map or given in research. Units: approximate, exact. Source column: \"Location Accuracy\"."
+    },
+    {
+      "name": "city_1",
+      "type": "string",
+      "description": "City, town, or village where project is located within Country/Area 1. Source column: \"City 1\"."
+    },
+    {
+      "name": "local_area_1",
+      "type": "string",
+      "description": "County or taluk where project is located within Country/Area 1. Source column: \"Local Area 1\"."
+    },
+    {
+      "name": "major_area_1",
+      "type": "string",
+      "description": "Prefecture or district where project is located within Country/Area 1. Source column: \"Major Area 1\"."
+    },
+    {
+      "name": "state_province_1",
+      "type": "string",
+      "description": "Subnational unit where project is located within Country/Area 1. Source column: \"State/Province 1\"."
+    },
+    {
+      "name": "subregion_1",
+      "type": "string",
+      "description": "Subregion (using UN Population and Statistics definitions) where project is located within Country/Area 1. Source column: \"Subregion 1\"."
+    },
+    {
+      "name": "region_1",
+      "type": "string",
+      "description": "Region (using UN Population and Statistics definitions) where project is located within Country/Area 1. Source column: \"Region 1\"."
+    },
+    {
+      "name": "city_2",
+      "type": "string",
+      "description": "City, town, or village where project is located within Country/Area 2, if applicable. Source column: \"City 2\"."
+    },
+    {
+      "name": "local_area_2",
+      "type": "string",
+      "description": "County or taluk where project is located within Country/Area 2, if applicable. Source column: \"Local Area 2\"."
+    },
+    {
+      "name": "major_area_2",
+      "type": "string",
+      "description": "Prefecture or district where project is located within Country/Area 2, if applicable. Source column: \"Major Area 2\"."
+    },
+    {
+      "name": "state_province_2",
+      "type": "string",
+      "description": "Subnational unit where project is located within Country/Area 2, if applicable. Source column: \"State/Province 2\"."
+    },
+    {
+      "name": "subregion_2",
+      "type": "string",
+      "description": "Subregion (using UN Population and Statistics definitions) where project is located within Country/Area 2, if applicable. Source column: \"Subregion 2\"."
+    },
+    {
+      "name": "region_2",
+      "type": "string",
+      "description": "Region (using UN Population and Statistics definitions) where project is located within Country/Area 2, if applicable. Source column: \"Region 2\"."
+    },
+    {
+      "name": "gem_location_id",
+      "type": "string",
+      "description": "GEM-generated ID unique for each project. Units: L100000600001 - L100000699999. Join key to the Global Energy Ownership Tracker's asset-level sheets and to other GEM trackers that share a location. Repeats across the units of a multi-unit project. Source column: \"GEM location ID\"."
+    },
+    {
+      "name": "gem_unit_id",
+      "type": "string",
+      "description": "GEM-generated ID unique for each unit. Units: G100000600001 - G100000699999. Unique per row of this collection. Source column: \"GEM unit ID\"."
+    },
+    {
+      "name": "wiki_url",
+      "type": "string",
+      "description": "URL of GEM.wiki pages. Wiki page links not included for Below Threshold projects. Source column: \"Wiki URL\"."
+    },
+    {
+      "name": "start_era",
+      "type": "string",
+      "description": "Derived. start_year grouped into: before 1990, 1990-1999, 2000-2009, 2010-2019, 2020-2026, 2027 or later, and 'no start year' where start_year is null. Mixes realised and planned starts; check status. Source column: \"Start Year\"."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point geometry (WKB, OGC:CRS84, longitude/latitude order) built from GEM's own coordinates. Source columns: \"Longitude\", \"Latitude\" (both dropped from this file)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax) of geometry; for a point it repeats the coordinates. Use it to filter by bounding box."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./hydropower.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Hydropower project units, GeoParquet (March 2026)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 582297,
+      "file:checksum": "12205b2daddbc8de09a5c319c3ebcf8d6e1f2ae86069d99ca88bd6435ed99aa51982",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 6772,
+      "description": "GeoParquet 1.1, one point per hydropower project unit with every GEM column, snake_case names, a bbox covering column, zstd compression, Hilbert order."
+    },
+    "pmtiles": {
+      "href": "./hydropower.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Hydropower project units, PMTiles (March 2026)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 2893846,
+      "file:checksum": "12207c20b4dd52b9a307ce4e3fddf58511a111ac8a4d6cd479b908621bf4990b6184",
+      "pmtiles:layers": [
+        "hydropower"
+      ],
+      "description": "Vector tiles of the same points, layer 'hydropower', with only the attributes the styles and popups need; the GeoParquet holds all columns."
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Development status",
+      "description": "Colour is GEM's status for each project: operating, construction, pre-construction, announced, shelved, cancelled, retired or mothballed; faded colours mark the inferred shelved and cancelled classes. Size follows capacity in MW.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 3983,
+      "file:checksum": "1220db471e19355971e0fe2f13d1709ab384a15095c6d640acbabac68139e2074c49"
+    },
+    "style-technology": {
+      "href": "./styles/technology.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Technology type",
+      "description": "Cyan dots are pumped storage, blue dots are conventional storage, teal dots are run-of-river; mixed-technology and unknown projects are shown in their own colours.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3258,
+      "file:checksum": "12208c33028d648df4a28d01acc3b42bc038ebcdce5ec185b5324c24f5525fc69551"
+    },
+    "style-binational": {
+      "href": "./styles/binational.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Binational projects",
+      "description": "Orange dots sit on an international boundary and share capacity between two countries; blue dots are within a single country.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2835,
+      "file:checksum": "12208779ad51bca33f074c468161f58909a4f4d34a03ae98bff6ac30dffdf7dc39b7"
+    },
+    "style-capacity": {
+      "href": "./styles/capacity.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Capacity (MW)",
+      "description": "Darker, larger ice-blue-to-indigo dots are bigger projects on GEM's Capacity (MW) scale.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3774,
+      "file:checksum": "1220a422b74ccb0d9e49cc0e7308b23d65f01ed2a24b1427be64745e6373a30b9143"
+    },
+    "style-start-era": {
+      "href": "./styles/start-era.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Commissioning era",
+      "description": "Dark-to-light colour runs from projects commissioned before 1990 to those planned for 2027 or later, using the actual start year where GEM has one and the latest planned year otherwise; grey dots have no start year.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3253,
+      "file:checksum": "122095ebc51aae6a5bd4e967dc7fdb2ac86522ec6b0b802e0c5364c041dc11c0ec3f"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 169520,
+      "file:checksum": "1220ee4e43e21ca62082250be6eb861c8405c0013f8f17cdcb960fd49cd1f3f04ff1",
+      "description": "World map of the default style: hydropower project units coloured by development status."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Renewables and other power trackers"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/hydropower/collection.json",
+      "type": "application/json",
+      "title": "Hydropower projects (units): Global Hydropower Tracker, March 2026"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/hydropower.png",
+      "type": "image/png",
+      "title": "Hydropower projects (units): Global Hydropower Tracker, March 2026 icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://globalenergymonitor.org/projects/global-hydropower-tracker/",
+      "type": "text/html",
+      "title": "Global Hydropower Tracker, Global Energy Monitor (source page and download form)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./hydropower.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Hydropower project units, PMTiles (March 2026)",
+      "pmtiles:layers": [
+        "hydropower"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/hydropower/collection.json",
+      "type": "text/html",
+      "title": "Hydropower projects (units): Global Hydropower Tracker, March 2026 in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "related",
+      "href": "https://globalenergymonitor.org/renewables-and-other-power",
+      "type": "text/html",
+      "title": "Renewables and Other Power"
+    },
+    {
+      "rel": "related",
+      "href": "https://www.gem.wiki/Category:Hydroelectric_power_plants",
+      "type": "text/html",
+      "title": "Hydroelectric power plants"
+    }
+  ]
+}

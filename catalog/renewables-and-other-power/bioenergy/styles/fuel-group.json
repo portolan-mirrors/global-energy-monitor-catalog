@@ -1,0 +1,172 @@
+{
+  "version": 8,
+  "name": "Bioenergy units by fuel group",
+  "metadata": {
+    "portolan:collection": "bioenergy"
+  },
+  "sources": {
+    "bioenergy": {
+      "type": "vector",
+      "url": "pmtiles://../bioenergy.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "units",
+      "type": "circle",
+      "source": "bioenergy",
+      "source-layer": "bioenergy",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "fuel_group"
+          ],
+          "municipal and industrial waste",
+          "#6b4423",
+          "agricultural residue",
+          "#9bb03f",
+          "woody biomass",
+          "#5c7d2a",
+          "black liquor",
+          "#2d4a16",
+          "biogas",
+          "#d9d26a",
+          "mixed bioenergy",
+          "#8a9a5b",
+          "liquid biofuel",
+          "#c9922e",
+          "unknown",
+          "#b8ad94",
+          "#dcd9c5"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            1.0,
+            25,
+            1.6,
+            300,
+            2.6
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            2.0,
+            25,
+            3.2,
+            300,
+            5.5
+          ],
+          10,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            3.5,
+            25,
+            6,
+            300,
+            10
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "fuel_group"
+          ],
+          "municipal and industrial waste",
+          "rgba(255,255,255,0.85)",
+          "agricultural residue",
+          "rgba(20,20,20,0.6)",
+          "woody biomass",
+          "rgba(255,255,255,0.85)",
+          "black liquor",
+          "rgba(255,255,255,0.85)",
+          "biogas",
+          "rgba(20,20,20,0.6)",
+          "mixed bioenergy",
+          "rgba(20,20,20,0.6)",
+          "liquid biofuel",
+          "rgba(20,20,20,0.6)",
+          "unknown",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          0
+        ]
+      }
+    }
+  ]
+}

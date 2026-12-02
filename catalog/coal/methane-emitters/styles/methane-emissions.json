@@ -1,0 +1,292 @@
+{
+  "version": 8,
+  "name": "Methane emissions, tonnes a year (points and pipelines)",
+  "metadata": {
+    "description": "The single most useful style here: every asset with an annual methane-emissions estimate, coloured on one shared scale (coal mines and LNG terminals converted from Mt/yr, extraction areas and pipelines already in tonnes/yr). Reserves have no annual rate and are not coloured; see the reserves style for their one-off potential."
+  },
+  "sources": {
+    "gmet": {
+      "type": "vector",
+      "url": "pmtiles://../methane-emitters.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "points-ch4-nodata",
+      "type": "circle",
+      "source": "gmet",
+      "source-layer": "methane-emitters",
+      "paint": {
+        "circle-color": "#9a938a",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.78,
+          3,
+          1.3,
+          6,
+          2.0,
+          10,
+          4.0,
+          14,
+          6.0
+        ],
+        "circle-opacity": 0.3,
+        "circle-stroke-color": "#1c1033",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.2,
+          8,
+          0.5,
+          14,
+          0.9
+        ],
+        "circle-stroke-opacity": 0.55
+      },
+      "filter": [
+        "!=",
+        [
+          "typeof",
+          [
+            "get",
+            "methane_emissions_tonnes_yr"
+          ]
+        ],
+        "number"
+      ]
+    },
+    {
+      "id": "points-ch4",
+      "type": "circle",
+      "source": "gmet",
+      "source-layer": "methane-emitters",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "methane_emissions_tonnes_yr"
+          ],
+          "#0d0887",
+          10,
+          "#6a00a8",
+          100,
+          "#b12a90",
+          1000,
+          "#e16462",
+          10000,
+          "#fca636",
+          100000,
+          "#f0f921"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.2,
+          3,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "get",
+              "methane_emissions_tonnes_yr"
+            ],
+            0,
+            1.5,
+            100000,
+            5.0
+          ],
+          10,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "get",
+              "methane_emissions_tonnes_yr"
+            ],
+            0,
+            4,
+            100000,
+            16
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "methane_emissions_tonnes_yr"
+          ],
+          "rgba(255,255,255,0.85)",
+          10,
+          "rgba(255,255,255,0.85)",
+          100,
+          "rgba(255,255,255,0.85)",
+          1000,
+          "rgba(20,20,20,0.6)",
+          10000,
+          "rgba(20,20,20,0.6)",
+          100000,
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "methane_emissions_tonnes_yr"
+        ]
+      },
+      "filter": [
+        "==",
+        [
+          "typeof",
+          [
+            "get",
+            "methane_emissions_tonnes_yr"
+          ]
+        ],
+        "number"
+      ]
+    },
+    {
+      "id": "pipelines-ch4-nodata",
+      "type": "line",
+      "source": "gmet",
+      "source-layer": "methane-emitters-pipelines",
+      "paint": {
+        "line-color": "#9a938a",
+        "line-width": 0.6,
+        "line-opacity": 0.3
+      },
+      "filter": [
+        "!=",
+        [
+          "typeof",
+          [
+            "get",
+            "methane_emissions_tonnes_yr"
+          ]
+        ],
+        "number"
+      ]
+    },
+    {
+      "id": "pipelines-ch4",
+      "type": "line",
+      "source": "gmet",
+      "source-layer": "methane-emitters-pipelines",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "get",
+            "methane_emissions_tonnes_yr"
+          ],
+          "#0d0887",
+          10,
+          "#6a00a8",
+          100,
+          "#b12a90",
+          1000,
+          "#e16462",
+          10000,
+          "#fca636",
+          100000,
+          "#f0f921"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "get",
+              "methane_emissions_tonnes_yr"
+            ],
+            0,
+            0.5,
+            100000,
+            2.0
+          ],
+          10,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "get",
+              "methane_emissions_tonnes_yr"
+            ],
+            0,
+            1.0,
+            100000,
+            5.0
+          ]
+        ],
+        "line-opacity": 0.85
+      },
+      "filter": [
+        "==",
+        [
+          "typeof",
+          [
+            "get",
+            "methane_emissions_tonnes_yr"
+          ]
+        ],
+        "number"
+      ]
+    }
+  ]
+}

@@ -72,7 +72,7 @@ jobs:
         env:
           PUBLISH_PROFILE: ""
           PUBLISH_ENDPOINT_URL: ""
-          PUBLISH_WRITE_PREFIX: s3://us-west-2.opendata.source.coop/portolan-mirrors/global-energy-monitor
+          PUBLISH_WRITE_PREFIX: s3://us-west-2.opendata.source.coop/portolan-mirrors/global-energy-monitor-catalog
         run: |
           python tools/publish.py            # dry run, printed to the log
           python tools/publish.py --confirm

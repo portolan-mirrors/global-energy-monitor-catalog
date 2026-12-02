@@ -1,0 +1,205 @@
+{
+  "version": 8,
+  "name": "Hydropower projects by capacity (MW)",
+  "metadata": {
+    "portolan:collection": "hydropower"
+  },
+  "sources": {
+    "hydropower": {
+      "type": "vector",
+      "url": "pmtiles://../hydropower.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "no-capacity",
+      "type": "circle",
+      "source": "hydropower",
+      "source-layer": "hydropower",
+      "paint": {
+        "circle-color": "#bdbdc6",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          1.0,
+          5,
+          2.0,
+          10,
+          3.5
+        ],
+        "circle-opacity": 0.6,
+        "circle-stroke-color": "#0d1f44",
+        "circle-stroke-width": 0.3,
+        "circle-stroke-opacity": 0.5
+      },
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          0
+        ]
+      },
+      "filter": [
+        "!",
+        [
+          "has",
+          "capacity_mw"
+        ]
+      ]
+    },
+    {
+      "id": "projects",
+      "type": "circle",
+      "source": "hydropower",
+      "source-layer": "hydropower",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          "#eaf2ff",
+          50,
+          "#b9d2f7",
+          100,
+          "#6fa8e8",
+          300,
+          "#2f6fd0",
+          1000,
+          "#16388f"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            1.2,
+            300,
+            2.2,
+            5000,
+            3.8
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            2.5,
+            300,
+            4.5,
+            5000,
+            8
+          ],
+          10,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            4,
+            300,
+            7,
+            5000,
+            13
+          ]
+        ],
+        "circle-opacity": 0.88,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          "rgba(20,20,20,0.6)",
+          50,
+          "rgba(20,20,20,0.6)",
+          100,
+          "rgba(20,20,20,0.6)",
+          300,
+          "rgba(255,255,255,0.85)",
+          1000,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          0
+        ]
+      },
+      "filter": [
+        "has",
+        "capacity_mw"
+      ]
+    }
+  ]
+}

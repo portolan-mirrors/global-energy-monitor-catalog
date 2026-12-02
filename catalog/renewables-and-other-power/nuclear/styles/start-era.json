@@ -1,0 +1,168 @@
+{
+  "version": 8,
+  "name": "Nuclear units by start year",
+  "metadata": {
+    "portolan:collection": "nuclear"
+  },
+  "sources": {
+    "nuclear": {
+      "type": "vector",
+      "url": "pmtiles://../nuclear.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "units",
+      "type": "circle",
+      "source": "nuclear",
+      "source-layer": "nuclear",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "start_era"
+          ],
+          "before 1990",
+          "#1a2a6c",
+          "1990-1999",
+          "#2f7a7a",
+          "2000-2009",
+          "#4a9d8f",
+          "2010-2019",
+          "#8fc1a9",
+          "2020-2029",
+          "#f2a65a",
+          "2030 or later",
+          "#e8604c",
+          "no start year",
+          "#c9c9c9",
+          "#e8e3e6"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              500
+            ],
+            0,
+            1.2,
+            500,
+            2.0,
+            1500,
+            3.2
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              500
+            ],
+            0,
+            2.5,
+            500,
+            4.0,
+            1500,
+            6.5
+          ],
+          9,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              500
+            ],
+            0,
+            4.0,
+            500,
+            6.5,
+            1500,
+            10.0
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "start_era"
+          ],
+          "before 1990",
+          "rgba(255,255,255,0.85)",
+          "1990-1999",
+          "rgba(255,255,255,0.85)",
+          "2000-2009",
+          "rgba(20,20,20,0.6)",
+          "2010-2019",
+          "rgba(20,20,20,0.6)",
+          "2020-2029",
+          "rgba(20,20,20,0.6)",
+          "2030 or later",
+          "rgba(20,20,20,0.6)",
+          "no start year",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          0
+        ]
+      }
+    }
+  ]
+}

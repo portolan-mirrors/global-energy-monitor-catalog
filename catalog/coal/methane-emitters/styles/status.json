@@ -1,0 +1,191 @@
+{
+  "version": 8,
+  "name": "Status, normalised across all five sheets",
+  "metadata": {
+    "description": "Every mine, terminal, extraction area, reserve and pipeline coloured by one shared status vocabulary (GEM's own per-sheet status text is in `status_norm`'s source column)."
+  },
+  "sources": {
+    "gmet": {
+      "type": "vector",
+      "url": "pmtiles://../methane-emitters.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "points-status",
+      "type": "circle",
+      "source": "gmet",
+      "source-layer": "methane-emitters",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "status_norm"
+          ],
+          "Operating",
+          "#f0f921",
+          "Construction",
+          "#fca636",
+          "Proposed",
+          "#e16462",
+          "Mothballed",
+          "#b12a90",
+          "Shelved",
+          "#8d5fd3",
+          "Cancelled",
+          "#6a00a8",
+          "Retired",
+          "#2e1a6b",
+          "Other",
+          "#0d0887",
+          "Unknown",
+          "#9a938a",
+          "#9a938a"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.2,
+          3,
+          2.0,
+          6,
+          3.2,
+          10,
+          6.5,
+          14,
+          9.75
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "status_norm"
+          ],
+          "Operating",
+          "rgba(20,20,20,0.6)",
+          "Construction",
+          "rgba(20,20,20,0.6)",
+          "Proposed",
+          "rgba(20,20,20,0.6)",
+          "Mothballed",
+          "rgba(255,255,255,0.85)",
+          "Shelved",
+          "rgba(20,20,20,0.6)",
+          "Cancelled",
+          "rgba(255,255,255,0.85)",
+          "Retired",
+          "rgba(255,255,255,0.85)",
+          "Other",
+          "rgba(255,255,255,0.85)",
+          "Unknown",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "match",
+          [
+            "get",
+            "status_norm"
+          ],
+          "Unknown",
+          0,
+          "Other",
+          1,
+          "Retired",
+          2,
+          "Cancelled",
+          3,
+          "Shelved",
+          4,
+          "Mothballed",
+          5,
+          "Proposed",
+          6,
+          "Construction",
+          7,
+          "Operating",
+          8,
+          0
+        ]
+      }
+    },
+    {
+      "id": "pipelines-status",
+      "type": "line",
+      "source": "gmet",
+      "source-layer": "methane-emitters-pipelines",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "status_norm"
+          ],
+          "Operating",
+          "#f0f921",
+          "Construction",
+          "#fca636",
+          "Proposed",
+          "#e16462",
+          "Mothballed",
+          "#b12a90",
+          "Shelved",
+          "#8d5fd3",
+          "Cancelled",
+          "#6a00a8",
+          "Retired",
+          "#2e1a6b",
+          "Other",
+          "#0d0887",
+          "Unknown",
+          "#9a938a",
+          "#9a938a"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.6,
+          6,
+          1.4,
+          12,
+          3.0
+        ],
+        "line-opacity": 0.85
+      }
+    }
+  ]
+}

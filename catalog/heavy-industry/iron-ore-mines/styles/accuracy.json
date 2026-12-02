@@ -1,0 +1,83 @@
+{
+  "version": 8,
+  "name": "Iron ore mines by coordinate accuracy",
+  "metadata": {
+    "portolan:collection": "iron-ore-mines"
+  },
+  "sources": {
+    "iron-ore-mines": {
+      "type": "vector",
+      "url": "pmtiles://../iron-ore-mines.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "mines",
+      "type": "circle",
+      "source": "iron-ore-mines",
+      "source-layer": "iron-ore-mines",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "coordinate_accuracy"
+          ],
+          "exact",
+          "#8f2f17",
+          "approximate",
+          "#fbe3d6",
+          "#ece8f2"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          2.0,
+          5,
+          3.5,
+          9,
+          6.0,
+          14,
+          9.0
+        ],
+        "circle-opacity": 0.82,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "coordinate_accuracy"
+          ],
+          "exact",
+          "rgba(255,255,255,0.85)",
+          "approximate",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

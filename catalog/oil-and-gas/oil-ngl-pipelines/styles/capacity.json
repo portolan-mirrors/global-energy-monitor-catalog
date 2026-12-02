@@ -1,0 +1,251 @@
+{
+  "version": 8,
+  "name": "Capacity (barrels of oil equivalent per day)",
+  "sources": {
+    "pipelines": {
+      "type": "vector",
+      "url": "pmtiles://../oil-ngl-pipelines.pmtiles",
+      "attribution": "\u00a9 Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "pipelines-no-value",
+      "type": "line",
+      "source": "pipelines",
+      "source-layer": "oil-ngl-pipelines",
+      "filter": [
+        "!",
+        [
+          "has",
+          "capacity_boed"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#9c8a7b",
+        "line-opacity": 0.55,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          0.3,
+          5,
+          0.7,
+          8,
+          1.2,
+          12,
+          2.2
+        ]
+      }
+    },
+    {
+      "id": "pipelines-casing",
+      "type": "line",
+      "source": "pipelines",
+      "source-layer": "oil-ngl-pipelines",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "get",
+            "capacity_boed"
+          ],
+          "#fee0b6",
+          50000,
+          "#fdbe85",
+          150000,
+          "#f1a340",
+          350000,
+          "#d2691e",
+          750000,
+          "#a63603"
+        ],
+        "line-opacity": 0.28,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          0.9,
+          5,
+          1.8,
+          8,
+          3.2,
+          12,
+          5.5
+        ]
+      },
+      "filter": [
+        "has",
+        "capacity_boed"
+      ]
+    },
+    {
+      "id": "pipelines",
+      "type": "line",
+      "source": "pipelines",
+      "source-layer": "oil-ngl-pipelines",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "line-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "capacity_boed"
+          ],
+          0
+        ]
+      },
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "get",
+            "capacity_boed"
+          ],
+          "#fee0b6",
+          50000,
+          "#fdbe85",
+          150000,
+          "#f1a340",
+          350000,
+          "#d2691e",
+          750000,
+          "#a63603"
+        ],
+        "line-opacity": 0.92,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "*",
+            0.35,
+            [
+              "step",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "capacity_boed"
+                ],
+                0
+              ],
+              1.0,
+              50000,
+              1.25,
+              150000,
+              1.6,
+              350000,
+              2.0,
+              750000,
+              2.5
+            ]
+          ],
+          5,
+          [
+            "*",
+            0.9,
+            [
+              "step",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "capacity_boed"
+                ],
+                0
+              ],
+              1.0,
+              50000,
+              1.25,
+              150000,
+              1.6,
+              350000,
+              2.0,
+              750000,
+              2.5
+            ]
+          ],
+          8,
+          [
+            "*",
+            1.7,
+            [
+              "step",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "capacity_boed"
+                ],
+                0
+              ],
+              1.0,
+              50000,
+              1.25,
+              150000,
+              1.6,
+              350000,
+              2.0,
+              750000,
+              2.5
+            ]
+          ],
+          12,
+          [
+            "*",
+            3.2,
+            [
+              "step",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "capacity_boed"
+                ],
+                0
+              ],
+              1.0,
+              50000,
+              1.25,
+              150000,
+              1.6,
+              350000,
+              2.0,
+              750000,
+              2.5
+            ]
+          ]
+        ]
+      },
+      "filter": [
+        "has",
+        "capacity_boed"
+      ]
+    }
+  ]
+}

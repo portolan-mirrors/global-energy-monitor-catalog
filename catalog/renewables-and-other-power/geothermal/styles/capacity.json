@@ -1,0 +1,156 @@
+{
+  "version": 8,
+  "name": "Geothermal units by capacity (MW)",
+  "metadata": {
+    "portolan:collection": "geothermal"
+  },
+  "sources": {
+    "geothermal": {
+      "type": "vector",
+      "url": "pmtiles://../geothermal.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "units",
+      "type": "circle",
+      "source": "geothermal",
+      "source-layer": "geothermal",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "unit_capacity_mw"
+          ],
+          "#f7f0ff",
+          20,
+          "#cdb4f0",
+          50,
+          "#9a6fd4",
+          100,
+          "#6534a8",
+          300,
+          "#351566"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "unit_capacity_mw"
+              ],
+              2
+            ],
+            0,
+            1.5,
+            30,
+            2.5,
+            300,
+            4
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "unit_capacity_mw"
+              ],
+              2
+            ],
+            0,
+            3,
+            30,
+            5,
+            300,
+            9
+          ],
+          10,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "unit_capacity_mw"
+              ],
+              2
+            ],
+            0,
+            5,
+            30,
+            9,
+            300,
+            16
+          ]
+        ],
+        "circle-opacity": 0.88,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "unit_capacity_mw"
+          ],
+          "rgba(20,20,20,0.6)",
+          20,
+          "rgba(20,20,20,0.6)",
+          50,
+          "rgba(20,20,20,0.6)",
+          100,
+          "rgba(255,255,255,0.85)",
+          300,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "unit_capacity_mw"
+          ],
+          0
+        ]
+      }
+    }
+  ]
+}

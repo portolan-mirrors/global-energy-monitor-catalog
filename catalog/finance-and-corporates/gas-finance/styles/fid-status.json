@@ -1,0 +1,95 @@
+{
+  "version": 8,
+  "name": "Final investment decision (FID) status",
+  "metadata": {
+    "description": "Whether the project has reached final investment decision, is pre-FID, or is not available."
+  },
+  "sources": {
+    "gas-finance": {
+      "type": "vector",
+      "url": "pmtiles://../gas-finance.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "gas-finance-fid-status",
+      "type": "circle",
+      "source": "gas-finance",
+      "source-layer": "gas-finance",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "fid_status_norm"
+          ],
+          "not available",
+          "#e8f6f3",
+          "fid",
+          "#c7eae5",
+          "financing",
+          "#9fd9cf",
+          "pre-fid",
+          "#80cdc1",
+          "fid (inferred)",
+          "#5fb8a8",
+          "#9fa3a8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.2,
+          3,
+          2.0,
+          6,
+          3.4,
+          10,
+          6.0
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "fid_status_norm"
+          ],
+          "not available",
+          "rgba(20,20,20,0.6)",
+          "fid",
+          "rgba(20,20,20,0.6)",
+          "financing",
+          "rgba(20,20,20,0.6)",
+          "pre-fid",
+          "rgba(20,20,20,0.6)",
+          "fid (inferred)",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

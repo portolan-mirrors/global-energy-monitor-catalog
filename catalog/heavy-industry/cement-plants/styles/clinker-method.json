@@ -1,0 +1,176 @@
+{
+  "version": 8,
+  "name": "Cement plants by clinker production method",
+  "metadata": {
+    "portolan:collection": "cement-plants"
+  },
+  "sources": {
+    "cement-plants": {
+      "type": "vector",
+      "url": "pmtiles://../cement-plants.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "plants",
+      "type": "circle",
+      "source": "cement-plants",
+      "source-layer": "cement-plants",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "clinker_production_method"
+          ],
+          "dry",
+          "#645d55",
+          "wet",
+          "#2a9d8f",
+          "semidry",
+          "#9a938a",
+          "mixed",
+          "#cfcac0",
+          "unknown",
+          "#f0eee9",
+          "#e4e0d8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "cement_capacity_million_metric_tonnes_per_annum"
+              ],
+              1
+            ],
+            0,
+            1.2,
+            2,
+            2.0,
+            10,
+            3.2
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "cement_capacity_million_metric_tonnes_per_annum"
+              ],
+              1
+            ],
+            0,
+            2.2,
+            2,
+            3.6,
+            10,
+            5.5
+          ],
+          10,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "cement_capacity_million_metric_tonnes_per_annum"
+              ],
+              1
+            ],
+            0,
+            3.8,
+            2,
+            6.5,
+            10,
+            10
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "clinker_production_method"
+          ],
+          "dry",
+          "rgba(255,255,255,0.85)",
+          "wet",
+          "rgba(20,20,20,0.6)",
+          "semidry",
+          "rgba(20,20,20,0.6)",
+          "mixed",
+          "rgba(20,20,20,0.6)",
+          "unknown",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "cement_capacity_million_metric_tonnes_per_annum"
+          ],
+          0
+        ]
+      },
+      "filter": [
+        "match",
+        [
+          "get",
+          "clinker_production_method"
+        ],
+        [
+          "dry",
+          "wet",
+          "semidry",
+          "mixed",
+          "unknown"
+        ],
+        true,
+        false
+      ]
+    }
+  ]
+}

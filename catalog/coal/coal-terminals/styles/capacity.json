@@ -1,0 +1,217 @@
+{
+  "version": 8,
+  "name": "Coal terminals by capacity (Mt)",
+  "metadata": {
+    "portolan:collection": "coal-terminals"
+  },
+  "sources": {
+    "coal-terminals": {
+      "type": "vector",
+      "url": "pmtiles://../coal-terminals.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "no-capacity",
+      "type": "circle",
+      "source": "coal-terminals",
+      "source-layer": "coal-terminals",
+      "paint": {
+        "circle-color": "#d9d4c9",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          1.5,
+          5,
+          3,
+          9,
+          5
+        ],
+        "circle-opacity": 0.6,
+        "circle-stroke-color": "#1b2227",
+        "circle-stroke-width": 0.4,
+        "circle-stroke-opacity": 0.5
+      },
+      "layout": {
+        "circle-sort-key": [
+          "-",
+          0,
+          [
+            "coalesce",
+            [
+              "get",
+              "capacity_mt"
+            ],
+            3
+          ]
+        ]
+      },
+      "filter": [
+        "!",
+        [
+          "has",
+          "capacity_mt"
+        ]
+      ]
+    },
+    {
+      "id": "terminals",
+      "type": "circle",
+      "source": "coal-terminals",
+      "source-layer": "coal-terminals",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "capacity_mt"
+          ],
+          "#e3e7ea",
+          2,
+          "#c6cdd3",
+          5,
+          "#a9b4bd",
+          10,
+          "#6b7a85",
+          25,
+          "#3b474f",
+          60,
+          "#151b1f"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mt"
+              ],
+              3
+            ],
+            0,
+            1.5,
+            10,
+            2.5,
+            60,
+            4
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mt"
+              ],
+              3
+            ],
+            0,
+            3,
+            10,
+            5,
+            60,
+            9
+          ],
+          9,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mt"
+              ],
+              3
+            ],
+            0,
+            5,
+            10,
+            9,
+            60,
+            16
+          ]
+        ],
+        "circle-opacity": 0.88,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "capacity_mt"
+          ],
+          "rgba(20,20,20,0.6)",
+          2,
+          "rgba(20,20,20,0.6)",
+          5,
+          "rgba(20,20,20,0.6)",
+          10,
+          "rgba(20,20,20,0.6)",
+          25,
+          "rgba(255,255,255,0.85)",
+          60,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "-",
+          0,
+          [
+            "coalesce",
+            [
+              "get",
+              "capacity_mt"
+            ],
+            3
+          ]
+        ]
+      },
+      "filter": [
+        "has",
+        "capacity_mt"
+      ]
+    }
+  ]
+}

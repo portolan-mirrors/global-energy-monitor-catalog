@@ -1,0 +1,111 @@
+{
+  "version": 8,
+  "name": "Project or terminal status",
+  "metadata": {
+    "description": "GEM's development status for the underlying gas power plant or LNG terminal, case and whitespace normalised for this legend only (see status_norm in AGENTS.md)."
+  },
+  "sources": {
+    "gas-finance": {
+      "type": "vector",
+      "url": "pmtiles://../gas-finance.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "gas-finance-status",
+      "type": "circle",
+      "source": "gas-finance",
+      "source-layer": "gas-finance",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "status_norm"
+          ],
+          "announced",
+          "#e8f6f3",
+          "construction",
+          "#c7eae5",
+          "pre-construction",
+          "#9fd9cf",
+          "shelved - inferred 2 y",
+          "#80cdc1",
+          "proposed",
+          "#5fb8a8",
+          "operating",
+          "#35978f",
+          "shelved",
+          "#1f7a6e",
+          "shelved-inferred",
+          "#01665e",
+          "idled",
+          "#014c45",
+          "#9fa3a8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.2,
+          3,
+          2.0,
+          6,
+          3.4,
+          10,
+          6.0
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "status_norm"
+          ],
+          "announced",
+          "rgba(20,20,20,0.6)",
+          "construction",
+          "rgba(20,20,20,0.6)",
+          "pre-construction",
+          "rgba(20,20,20,0.6)",
+          "shelved - inferred 2 y",
+          "rgba(20,20,20,0.6)",
+          "proposed",
+          "rgba(20,20,20,0.6)",
+          "operating",
+          "rgba(20,20,20,0.6)",
+          "shelved",
+          "rgba(255,255,255,0.85)",
+          "shelved-inferred",
+          "rgba(255,255,255,0.85)",
+          "idled",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

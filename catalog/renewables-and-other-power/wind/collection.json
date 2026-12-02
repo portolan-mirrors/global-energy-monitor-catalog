@@ -1,0 +1,441 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "renewables-and-other-power/wind",
+  "title": "Wind power (phases): Global Wind Power Tracker, February 2026",
+  "description": "33,248 wind power phases (10 MW and above) from the [Global Wind Power Tracker](https://globalenergymonitor.org/projects/global-wind-power-tracker/) of [Global Energy Monitor](https://globalenergymonitor.org/), February 2026 release, in 165 countries and areas, at 27,010 project locations. GEM's tracker covers both onshore and offshore (including floating) wind at or above this 10 MW cut-off worldwide. Each row is one phase with GEM's status (operating 18,127, pre-construction 6,449, announced 2,257, cancelled 1,780, construction 1,585, cancelled - inferred 4 y 1,128, shelved - inferred 2 y 1,070, shelved 469, retired 349, mothballed 34), capacity in MW, installation type (onshore, offshore hard mount, offshore floating, offshore mount unknown or unknown), start year, owner and operator, at GEM's own coordinates. License: CC BY 4.0, Global Energy Monitor. Read [AGENTS.md](AGENTS.md) before querying, especially the status and installation-type notes.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "wind",
+    "wind power",
+    "onshore wind",
+    "offshore wind",
+    "wind farm",
+    "floating wind",
+    "renewable energy",
+    "energy infrastructure",
+    "Global Energy Monitor",
+    "Global Wind Power Tracker",
+    "GWPT"
+  ],
+  "providers": [
+    {
+      "name": "Global Energy Monitor",
+      "description": "Non-profit research organization that builds the Global Energy Monitor trackers, asset-level databases of energy infrastructure researched from government, company and media sources and checked by regional researchers. Producer and licensor of all data here.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://globalenergymonitor.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes the GEM tracker releases as cloud-native GeoParquet and PMTiles with documentation and map styles. Converts formats, builds point geometry from GEM's own coordinates and renames columns to snake_case; adds no records and changes no values.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-energy-monitor-catalog"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -170.769,
+          -53.7021,
+          178.1714,
+          71.5402
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-02-01T00:00:00Z",
+          "2026-02-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T14:42:05Z",
+  "gem:release": "February 2026",
+  "gem:source_file": "Global-Wind-Power-Tracker-February-2026.xlsx",
+  "table:primary_geometry": "geometry",
+  "table:row_count": 33248,
+  "table:columns": [
+    {
+      "name": "date_last_researched",
+      "type": "string",
+      "description": "Date that this project was last researched by the researcher. Units: yyyy/mm/dd. Source column: \"Date Last Researched\"."
+    },
+    {
+      "name": "country_area",
+      "type": "string",
+      "description": "Country/Area the project is located in (Unabbreviated). Source column: \"Country/Area\"."
+    },
+    {
+      "name": "project_name",
+      "type": "string",
+      "description": "Commonly used name. Source column: \"Project Name\"."
+    },
+    {
+      "name": "phase_name",
+      "type": "string",
+      "description": "Common name of the project phase. Source column: \"Phase Name\"."
+    },
+    {
+      "name": "project_name_in_local_language_script",
+      "type": "string",
+      "description": "Commonly used name in the locally used script. Source column: \"Project Name in Local Language / Script\"."
+    },
+    {
+      "name": "other_name_s",
+      "type": "string",
+      "description": "Alternative names, including the name in local script. Source column: \"Other Name(s)\"."
+    },
+    {
+      "name": "capacity_mw",
+      "type": "float64",
+      "description": "Nameplate capacity, or best available data, of the phase in megawatts. Units: MW. Source column: \"Capacity (MW)\"."
+    },
+    {
+      "name": "installation_type",
+      "type": "string",
+      "description": "How the wind turbines are installed. Units: onshore, offshore hard mount, offshore floating, offshore mount unknown. Hard mount vs floating depends on the depth of the water, per GEM's own note on this column. Source column: \"Installation Type\"."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "description": "operating: Commercial operation date achieved. construction: Equipment installation has begun. pre-construction: Projects that are actively moving forward in seeking governmental approvals, land rights, or financing.. announced: Projects that have been publicly reported but have not yet moved actively forward by applying for permits or seeking land, material, or financing. Examples: (1) projects are the potential “Phase II” at a location where “Phase I” is currently under pre-construction, (2) Projects that are described in long-range company or governmental planning documents.. shelved: Suspension of operation has been announced. The status is marked as ‘shelved - inferred 2 y’ if no progress has been observed for at least two years.. mothballed: Disused but not dismantled. retired: Dismantled. cancelled: A cancellation announcement has been made. The status is marked as 'cancelled - inferred 4 y’ if no progress has been observed for at least four years. Source column: \"Status\"."
+    },
+    {
+      "name": "start_year",
+      "type": "int32",
+      "description": "Year the project is or is expected to be commissioned. Units: yyyy. A single row in this release holds an apparent typo (a four-digit year far in the future); kept verbatim, since this mirror changes no values. See AGENTS.md. Stored as integer (a year); GEM stores whole-number years. Source column: \"Start year\"."
+    },
+    {
+      "name": "retired_year",
+      "type": "int32",
+      "description": "Year the plant is taken offline. Units: yyyy. Stored as integer (a year); GEM stores whole-number years. Source column: \"Retired year\"."
+    },
+    {
+      "name": "operator",
+      "type": "string",
+      "description": "The company that operates the project. Source column: \"Operator\"."
+    },
+    {
+      "name": "operator_name_in_local_language_script",
+      "type": "string",
+      "description": "Company name that operates the project in the locally used script. Source column: \"Operator Name in Local Language / Script\"."
+    },
+    {
+      "name": "owner",
+      "type": "string",
+      "description": "The company that directly owns the plant. Source column: \"Owner\"."
+    },
+    {
+      "name": "owner_name_in_local_language_script",
+      "type": "string",
+      "description": "Company name that directly owns the project in the locally used script. Source column: \"Owner Name in Local Language / Script\"."
+    },
+    {
+      "name": "hydrogen",
+      "type": "int32",
+      "description": "True if a project phase is dedicated for green hydrogen production. Units: True, blank. Stored as integer 1 where GEM flags the phase; null means not flagged (GEM's column is blank), not that GEM confirmed no hydrogen production. Source column: \"Hydrogen\"."
+    },
+    {
+      "name": "associated_storage",
+      "type": "int32",
+      "description": "True if storage is associated with a project phase. Units: True, blank. Stored as integer 1 where GEM flags the phase; null means not flagged, not that GEM confirmed no storage. Source column: \"Associated Storage\"."
+    },
+    {
+      "name": "location_accuracy",
+      "type": "string",
+      "description": "Location is Approximate based on using nearest city or other information in data sources, or Location is Exact when explicitly provided in data source. Units: approximate, exact. Source column: \"Location accuracy\"."
+    },
+    {
+      "name": "city",
+      "type": "string",
+      "description": "City, town, village, or township (China) where project is located. Source column: \"City\"."
+    },
+    {
+      "name": "local_area_taluk_county",
+      "type": "string",
+      "description": "County, taluk, or district (China) where project is located. Source column: \"Local area (taluk, county)\"."
+    },
+    {
+      "name": "major_area_prefecture_district",
+      "type": "string",
+      "description": "Prefecture, district, or municipality (China) where project is located. Source column: \"Major area (prefecture, district)\"."
+    },
+    {
+      "name": "state_province",
+      "type": "string",
+      "description": "Subnational unit where project is located. Source column: \"State/Province\"."
+    },
+    {
+      "name": "subregion",
+      "type": "string",
+      "description": "Subregion location based on United Nations definition. Source column: \"Subregion\"."
+    },
+    {
+      "name": "region",
+      "type": "string",
+      "description": "Region location based on United Nations definition. Source column: \"Region\"."
+    },
+    {
+      "name": "gem_location_id",
+      "type": "string",
+      "description": "GEM generated ID unique for each project. Units: L1+11 digits. Join key to the Global Energy Ownership Tracker's asset-level sheets and to other GEM trackers that share a location. Source column: \"GEM location ID\"."
+    },
+    {
+      "name": "gem_phase_id",
+      "type": "string",
+      "description": "GEM generated ID unique for each phase. Units: G1+11 digits. Unique per row of this collection. Source column: \"GEM phase ID\"."
+    },
+    {
+      "name": "other_ids_location",
+      "type": "string",
+      "description": "Location identifier from external dataset. Source column: \"Other IDs (location)\"."
+    },
+    {
+      "name": "other_ids_unit_phase",
+      "type": "string",
+      "description": "Unit or Phase identifier from external dataset. Source column: \"Other IDs (unit/phase)\"."
+    },
+    {
+      "name": "wiki_url",
+      "type": "string",
+      "description": "URL of existing or planned GEM.wiki page. Source column: \"Wiki URL\"."
+    },
+    {
+      "name": "start_era",
+      "type": "string",
+      "description": "Derived. start_year grouped into: before 1990, 1990-1999, 2000-2009, 2010-2019, 2020-2026, 2027 or later, and 'no start year' where start_year is null. Mixes realised and planned starts; check status. Source column: \"Start year\"."
+    },
+    {
+      "name": "flag_group",
+      "type": "string",
+      "description": "Derived, for map styling only: 'hydrogen' or 'storage' when exactly one of hydrogen/associated_storage is set, 'both' when both are, 'none' when neither is. Carries the same meaning as those two columns, just as one field. Source columns: \"hydrogen\", \"associated_storage\"."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point geometry (WKB, OGC:CRS84, longitude/latitude order) built from GEM's own coordinates. Source columns: \"Longitude\", \"Latitude\" (both dropped from this file)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax) of geometry; for a point it repeats the coordinates. Use it to filter by bounding box."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./wind.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Wind power phases, GeoParquet (February 2026)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 2435699,
+      "file:checksum": "1220788f40b1bbbda72ed21b233a21a08dea7f94d336d518f1ab56616169f02cbd10",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 33248,
+      "description": "GeoParquet 1.1, one point per wind power phase with every GEM column, snake_case names, a bbox covering column, zstd compression, Hilbert order."
+    },
+    "pmtiles": {
+      "href": "./wind.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Wind power phases, PMTiles (February 2026)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 12705603,
+      "file:checksum": "12208e9c1fdf4840bec89064c437d1849847e28ddb1c744db6f0309f0eb14702eac0",
+      "pmtiles:layers": [
+        "wind"
+      ],
+      "description": "Vector tiles of the same points, layer 'wind', with only the attributes the styles and popups need; the GeoParquet holds all columns."
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Development status",
+      "description": "Colour is GEM's status for each wind phase: operating, construction, pre-construction, announced, shelved, cancelled, retired or mothballed; faded colours mark the inferred shelved and cancelled classes. Size follows capacity in MW.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 3944,
+      "file:checksum": "12206608d62479f9be8a71142b388773baf1b4651932be30398e720e955e60eb750f"
+    },
+    "style-installation": {
+      "href": "./styles/installation.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Onshore, offshore or floating",
+      "description": "GEM's Installation Type for each phase: deep green onshore, teal offshore hard mount, pale teal offshore mount unknown, darkest teal offshore floating, and grey where GEM does not know.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3062,
+      "file:checksum": "122021e6b265009731ae83281111895954f2e4e1e8e020521495d6a5677f80fa175a"
+    },
+    "style-capacity": {
+      "href": "./styles/capacity.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Capacity (MW)",
+      "description": "Darker, larger teal-to-deep-green dots are bigger phases on GEM's Capacity (MW) scale; band edges are this release's 25th, 50th, 75th, 90th and 99th percentiles.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3804,
+      "file:checksum": "122056d083bd39261a6e8fa02598d4be749eed11686298351bdbdeffcf9633d3ea9e"
+    },
+    "style-start-era": {
+      "href": "./styles/start-era.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Commissioning era",
+      "description": "Dark-to-light teal colour runs from phases that started before 1990 to those planned for 2027 or later; grey dots have no start year (cancelled or shelved phases rarely carry one).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3210,
+      "file:checksum": "122017463d1be7c0f250e5a35185893b31810f657d38e1e1e3d4ed078caacf5a4ff3"
+    },
+    "style-location-accuracy": {
+      "href": "./styles/location-accuracy.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Location accuracy",
+      "description": "Deep green dots have an exact, source-given location; light green dots are approximate, placed from the nearest city or similar information.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2702,
+      "file:checksum": "12203a054843f3a59f55e41bc492769b30b5116ce6bb1f11d3bf26f03e4f706f9173"
+    },
+    "style-hydrogen-storage": {
+      "href": "./styles/hydrogen-storage.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Hydrogen or storage flagged phases",
+      "description": "Red phases are dedicated to green hydrogen production, blue phases have associated storage, and purple phases have both; faint grey phases have neither flagged.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3936,
+      "file:checksum": "1220f8a75ce1f350d6ac2b81eb4c25f57c42a79e6bb2fe875d7da9896694f1479adc"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 190482,
+      "file:checksum": "12206b04ba88a7a24d0aed4722373f2e4e4274c296ce74518cdcd25adbd7249e33b2",
+      "description": "World map of the default style: wind power phases coloured by development status."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Renewables and other power trackers"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind/collection.json",
+      "type": "application/json",
+      "title": "Wind power (phases): Global Wind Power Tracker, February 2026"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/wind.png",
+      "type": "image/png",
+      "title": "Wind power (phases): Global Wind Power Tracker, February 2026 icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://globalenergymonitor.org/projects/global-wind-power-tracker/",
+      "type": "text/html",
+      "title": "Global Wind Power Tracker, Global Energy Monitor (source page and download form)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./wind.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Wind power phases, PMTiles (February 2026)",
+      "pmtiles:layers": [
+        "wind"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind/collection.json",
+      "type": "text/html",
+      "title": "Wind power (phases): Global Wind Power Tracker, February 2026 in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "related",
+      "href": "https://globalenergymonitor.org/renewables-and-other-power",
+      "type": "text/html",
+      "title": "Renewables and Other Power"
+    },
+    {
+      "rel": "related",
+      "href": "https://www.gem.wiki",
+      "type": "text/html",
+      "title": "GEM.Wiki"
+    }
+  ]
+}

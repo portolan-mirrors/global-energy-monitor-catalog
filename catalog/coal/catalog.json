@@ -1,0 +1,103 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "coal",
+  "title": "Coal trackers",
+  "description": "GEM calls coal the world's most carbon-intensive fuel, burned mainly for electricity and steel, with emissions released at every step from the mine face to the furnace. This subcatalog mirrors the GEM trackers that follow that chain. The [coal mines](coal-mines/README.md) collection holds mine-level capacity, owner and status, with GEM's own mapped mine boundaries as a second layer. The [coal terminals](coal-terminals/README.md) collection holds the ports that load and unload the coal. The [methane emitters](methane-emitters/README.md) collection holds GEM's facility-level methane estimates for coal and for other fossil fuels. Mine IDs join the three, and they join on to the finance and ownership collections. GEM's Global Coal Plant Tracker is not mirrored here, because the [power plants](../energy-transition/power-plants/README.md) collection already carries every coal unit from GEM's Integrated Power release.",
+  "updated": "2026-12-02T14:47:29Z",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/coal/catalog.json",
+      "type": "application/json",
+      "title": "Coal trackers"
+    },
+    {
+      "rel": "icon",
+      "href": "../_assets/icons/coal.png",
+      "type": "image/png",
+      "title": "Coal trackers icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Coal trackers README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Coal trackers agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://globalenergymonitor.org/coal",
+      "type": "text/html",
+      "title": "Coal, Global Energy Monitor (theme page)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/coal/catalog.json",
+      "type": "text/html",
+      "title": "Coal trackers in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "child",
+      "href": "./coal-mines/collection.json",
+      "type": "application/json",
+      "title": "Global Coal Mine Tracker: coal mines and mine boundaries (August 2026)"
+    },
+    {
+      "rel": "child",
+      "href": "./coal-terminals/collection.json",
+      "type": "application/json",
+      "title": "Coal terminals: Global Coal Terminals Tracker, December 2024"
+    },
+    {
+      "rel": "child",
+      "href": "./methane-emitters/collection.json",
+      "type": "application/json",
+      "title": "Global Methane Emitters Tracker: mines, terminals, extraction areas, reserves and pipelines (December 2025)"
+    }
+  ]
+}

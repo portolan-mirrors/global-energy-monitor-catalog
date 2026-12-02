@@ -1,0 +1,716 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "coal/methane-emitters",
+  "title": "Global Methane Emitters Tracker: mines, terminals, extraction areas, reserves and pipelines (December 2025)",
+  "description": "Point and line methane-emissions estimates from Global Energy Monitor's [Global Methane Emitters Tracker](https://globalenergymonitor.org/projects/global-methane-emitters-tracker/), December 2025 release, as two GeoParquet tables: 16,453 points (coal mines, LNG terminals, oil and gas extraction areas, and oil and gas reserves, `Oil and Gas Extraction Area` (7,396), `Coal Mine` (5,424), `Oil and Gas Reserve` (2,338), `LNG Terminal` (1,295)) and 3,908 pipeline lines, matching GEM's own row counts for every sheet: 813 points and 840 pipelines have no usable coordinate or route and are kept with a NULL geometry rather than dropped (see AGENTS.md). GEM's tracker estimates methane emissions at these facility types worldwide and separately links specific facilities to satellite-detected methane plumes; for gas pipelines and LNG terminals, GEM states this is the only free and public database providing such emissions estimates worldwide. A derived `methane_emissions_tonnes_yr` column puts the point sheets and the pipelines on one shared unit, so the largest methane sources in the tracker can be ranked with one query across every asset type. The tracker's \"Plumes\" tab of satellite plume observations is licensed CC BY-NC-SA 4.0 plus Carbon Mapper's terms and is **not** mirrored in this collection or anywhere in this catalog; every other tab here is CC BY 4.0. Tiles carry a `methane-emitters` points layer and a `methane-emitters-pipelines` lines layer; the styles in the [data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/coal/methane-emitters/collection.json) colour by normalised status, asset type, methane emissions, and oil and gas reserves' extraction potential. Join keys, quirks and tested SQL are in [AGENTS.md](AGENTS.md). Licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); cite as: Global Energy Monitor, Global Methane Emitters Tracker, December 2025 release.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "methane",
+    "methane emissions",
+    "Global Methane Emitters Tracker",
+    "coal mine methane",
+    "LNG terminal emissions",
+    "oil and gas extraction",
+    "oil and gas reserves",
+    "pipeline emissions",
+    "Climate TRACE",
+    "Global Energy Monitor",
+    "GEM"
+  ],
+  "providers": [
+    {
+      "name": "Global Energy Monitor",
+      "description": "Non-profit research organization that builds the Global Energy Monitor trackers, asset-level databases of energy infrastructure researched from government, company and media sources and checked by regional researchers. Producer and licensor of all data here.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://globalenergymonitor.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes the GEM tracker releases as cloud-native GeoParquet and PMTiles with documentation and map styles. Converts formats, builds point geometry from GEM's own coordinates and renames columns to snake_case; adds no records and changes no values.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-energy-monitor-catalog"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -152.12903,
+          -53.97126,
+          178.929691,
+          78.1568
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2025-12-01T00:00:00Z",
+          "2025-12-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T14:46:44Z",
+  "gem:release": "December 2025",
+  "gem:source_file": "GMET_V3_12-12-2025.xlsx",
+  "table:primary_geometry": "geometry",
+  "table:row_count": 16453,
+  "table:columns": [
+    {
+      "name": "gem_mine_id",
+      "type": "string",
+      "description": "GEM's identifier for the coal mine in this tracker's own Global Coal Mine Tracker vintage; see `gem_asset_group_id` for the cross-sheet copy used for joins, and AGENTS.md for how well it matches the separately published `coal-mines` collection. This column exists only on the Coal Mines - Non-closed sheet; null for every other row. Source column: \"GEM Mine ID\"."
+    },
+    {
+      "name": "mine_name",
+      "type": "string",
+      "description": "The coal mine's name, as GEM's Global Coal Mine Tracker names it. This column exists only on the Coal Mines - Non-closed sheet; null for every other row. Source column: \"Mine Name\"."
+    },
+    {
+      "name": "gem_wiki_urls",
+      "type": "string",
+      "description": "Link to the mine's page on GEM's wiki, where one exists. This column exists only on the Coal Mines - Non-closed sheet; null for every other row. Source column: \"GEM Wiki URLs\"."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "description": "The asset's status, exactly as GEM's source sheet for that row states it; the vocabulary differs by sheet (see `status_norm` for a shared version). Source column: \"Status\"."
+    },
+    {
+      "name": "production_mtpa",
+      "type": "float64",
+      "description": "Coal production, million tonnes a year, as reported for the mine. Stored as a number; non-numeric cells are in the `_text` companion, if present. This column exists only on the Coal Mines - Non-closed sheet; null for every other row. Source column: \"Production (Mtpa)\"."
+    },
+    {
+      "name": "production_mtpa_text",
+      "type": "string",
+      "description": "The text GEM entered in \"Production (Mtpa)\" where it is not a number, kept unchanged; null when the cell is numeric or empty. Companion to `production_mtpa`. Source column: \"Production (Mtpa)\"."
+    },
+    {
+      "name": "coal_output_annual_mst",
+      "type": "float64",
+      "description": "Coal output, million short tons a year, as reported for the mine. Stored as a number; non-numeric cells are in the `_text` companion, if present. This column exists only on the Coal Mines - Non-closed sheet; null for every other row. Source column: \"Coal Output (Annual, Mst)\"."
+    },
+    {
+      "name": "coal_output_annual_mst_text",
+      "type": "string",
+      "description": "The text GEM entered in \"Coal Output (Annual, Mst)\" where it is not a number, kept unchanged; null when the cell is numeric or empty. Companion to `coal_output_annual_mst`. Source column: \"Coal Output (Annual, Mst)\"."
+    },
+    {
+      "name": "owners",
+      "type": "string",
+      "description": "Mine owner(s), free text, as GEM's coal mine tracker lists them. This column exists only on the Coal Mines - Non-closed sheet; null for every other row. Source column: \"Owners\"."
+    },
+    {
+      "name": "gem_coal_mine_methane_emissions_estimate_mt_yr",
+      "type": "float64",
+      "description": "GEM's modelled coal mine methane estimate, million tonnes CH4 a year. Feeds `methane_emissions_tonnes_yr` (multiplied by 1,000,000) for coal mine rows. Stored as a number; non-numeric cells are in the `_text` companion, if present. This column exists only on the Coal Mines - Non-closed sheet; null for every other row. Source column: \"GEM Coal Mine Methane Emissions Estimate (Mt/yr)\"."
+    },
+    {
+      "name": "gem_coal_mine_methane_emissions_estimate_mt_yr_text",
+      "type": "string",
+      "description": "The text GEM entered in \"GEM Coal Mine Methane Emissions Estimate (Mt/yr)\" where it is not a number, kept unchanged; null when the cell is numeric or empty. Companion to `gem_coal_mine_methane_emissions_estimate_mt_yr`. Source column: \"GEM Coal Mine Methane Emissions Estimate (Mt/yr)\"."
+    },
+    {
+      "name": "has_associated_plume_data",
+      "type": "string",
+      "description": "`Yes` when GEM has linked one or more satellite methane plume observations to this mine in its separate \"Plumes\" tab. That tab is licensed CC BY-NC-SA 4.0 plus Carbon Mapper's terms and is never mirrored here; this flag only says such a link exists, it carries none of that tab's content. This column exists only on the Coal Mines - Non-closed sheet; null for every other row. Source column: \"Has associated plume data\"."
+    },
+    {
+      "name": "has_associated_cmm_mitigation_data",
+      "type": "string",
+      "description": "`Yes` when GEM's tracker separately records a coal mine methane mitigation project at this mine. GEM does not publish that project detail in this sheet. This column exists only on the Coal Mines - Non-closed sheet; null for every other row. Source column: \"Has associated CMM mitigation data\"."
+    },
+    {
+      "name": "country_area",
+      "type": "string",
+      "description": "Country or area, as GEM names it for that sheet's rows. Source column: \"Country/Area\"."
+    },
+    {
+      "name": "terminalid",
+      "type": "string",
+      "description": "GEM's short-code identifier for the LNG terminal (its own vintage; it does not match the longer IDs in the separately published `lng-terminals` collection). This column exists only on the LNG Terminals sheet; null for every other row. Source column: \"TerminalID\"."
+    },
+    {
+      "name": "projectid",
+      "type": "int64",
+      "description": "GEM's project-level identifier for the LNG terminal. This column exists only on the LNG Terminals sheet; null for every other row. Source column: \"ProjectID\"."
+    },
+    {
+      "name": "comboid",
+      "type": "string",
+      "description": "GEM's terminal-plus-unit identifier; the row-level key for the LNG Terminals sheet. This column exists only on the LNG Terminals sheet; null for every other row. Source column: \"ComboID\"."
+    },
+    {
+      "name": "wiki",
+      "type": "string",
+      "description": "Link to the terminal's page on GEM's wiki, where one exists. This column exists only on the LNG Terminals sheet; null for every other row. Source column: \"Wiki\"."
+    },
+    {
+      "name": "terminalname",
+      "type": "string",
+      "description": "The LNG terminal's name. This column exists only on the LNG Terminals sheet; null for every other row. Source column: \"TerminalName\"."
+    },
+    {
+      "name": "unitname",
+      "type": "string",
+      "description": "The specific unit or train at the terminal, where the row is unit-level. This column exists only on the LNG Terminals sheet; null for every other row. Source column: \"UnitName\"."
+    },
+    {
+      "name": "facilitytype",
+      "type": "string",
+      "description": "Whether the terminal imports or exports LNG. This column exists only on the LNG Terminals sheet; null for every other row. Source column: \"FacilityType\"."
+    },
+    {
+      "name": "owner",
+      "type": "string",
+      "description": "Terminal owner, free text. This column exists only on the LNG Terminals sheet; null for every other row. Source column: \"Owner\"."
+    },
+    {
+      "name": "parent",
+      "type": "string",
+      "description": "Terminal owner's parent company, free text. This column exists only on the LNG Terminals sheet; null for every other row. Source column: \"Parent\"."
+    },
+    {
+      "name": "capacityinmtpa",
+      "type": "float64",
+      "description": "Terminal capacity, million tonnes a year. Stored as a number; non-numeric cells are in the `_text` companion, if present. This column exists only on the LNG Terminals sheet; null for every other row. Source column: \"CapacityInMtpa\"."
+    },
+    {
+      "name": "capacityinmtpa_text",
+      "type": "string",
+      "description": "The text GEM entered in \"CapacityInMtpa\" where it is not a number, kept unchanged; null when the cell is numeric or empty. Companion to `capacityinmtpa`. Source column: \"CapacityInMtpa\"."
+    },
+    {
+      "name": "methane_total_throughput",
+      "type": "float64",
+      "description": "The share of the terminal's gas throughput GEM estimates is emitted as methane, as a fraction (not a percentage). This column exists only on the LNG Terminals sheet; null for every other row. Source column: \"Methane/total throughput\"."
+    },
+    {
+      "name": "methane_emissions_mt_year",
+      "type": "float64",
+      "description": "GEM's modelled LNG terminal methane estimate, million tonnes CH4 a year. Feeds `methane_emissions_tonnes_yr` (multiplied by 1,000,000) for LNG terminal rows. This column exists only on the LNG Terminals sheet; null for every other row. Source column: \"Methane emissions (Mt/year)\"."
+    },
+    {
+      "name": "location",
+      "type": "string",
+      "description": "Free-text place name GEM gives for the terminal. This column exists only on the LNG Terminals sheet; null for every other row. Source column: \"Location\"."
+    },
+    {
+      "name": "state_province",
+      "type": "string",
+      "description": "State or province, where GEM records one. This column exists only on the LNG Terminals sheet; null for every other row. Source column: \"State/Province\"."
+    },
+    {
+      "name": "accuracy",
+      "type": "string",
+      "description": "How precisely GEM located the terminal: `exact` or `approximate`. This column exists only on the LNG Terminals sheet; null for every other row. Source column: \"Accuracy\"."
+    },
+    {
+      "name": "importexportonly",
+      "type": "string",
+      "description": "`yes` when the terminal is restricted to one direction only; GEM's note, sparsely populated. This column exists only on the LNG Terminals sheet; null for every other row. Source column: \"ImportExportOnly\"."
+    },
+    {
+      "name": "ccs",
+      "type": "string",
+      "description": "`yes` when the terminal has carbon capture and storage attached. This column exists only on the LNG Terminals sheet; null for every other row. Source column: \"CCS\"."
+    },
+    {
+      "name": "lastupdated",
+      "type": "timestamp",
+      "description": "When GEM last updated this terminal's row. This column exists only on the LNG Terminals sheet; null for every other row. Source column: \"LastUpdated\"."
+    },
+    {
+      "name": "gem_goget_id",
+      "type": "string",
+      "description": "GEM's identifier for the oil and gas extraction area in this tracker's own Global Oil and Gas Extraction Tracker vintage. This column exists only on the Oil and Gas Extraction Areas sheet; null for every other row. Source column: \"GEM GOGET ID\"."
+    },
+    {
+      "name": "unit_name",
+      "type": "string",
+      "description": "The extraction area's or reserve's name, as GEM names it for that sheet. Source column: \"Unit name\"."
+    },
+    {
+      "name": "gem_wiki",
+      "type": "string",
+      "description": "Link to the asset's page on GEM's wiki, where one exists. This column exists only on the Oil and Gas Extraction Areas sheet; null for every other row. Source column: \"GEM Wiki\"."
+    },
+    {
+      "name": "status_year",
+      "type": "int32",
+      "description": "The year GEM's status for the extraction area was last confirmed, where stated. Stored as an integer; non-numeric cells are in the `_text` companion, if present. This column exists only on the Oil and Gas Extraction Areas sheet; null for every other row. Source column: \"Status year\"."
+    },
+    {
+      "name": "status_year_text",
+      "type": "string",
+      "description": "The text GEM entered in \"Status year\" where it is not a number, kept unchanged; null when the cell is numeric or empty. Companion to `status_year`. Source column: \"Status year\"."
+    },
+    {
+      "name": "operator",
+      "type": "string",
+      "description": "The extraction area's operator, free text. This column exists only on the Oil and Gas Extraction Areas sheet; null for every other row. Source column: \"Operator\"."
+    },
+    {
+      "name": "climatetrace_field_encompasses_gem_field",
+      "type": "string",
+      "description": "Name of the Climate TRACE field that encompasses this GEM extraction area; Climate TRACE is the independent source for the emissions estimate in the next column. This column exists only on the Oil and Gas Extraction Areas sheet; null for every other row. Source column: \"ClimateTrace Field (encompasses GEM field)\"."
+    },
+    {
+      "name": "climate_trace_field_emissions_tonnes_year",
+      "type": "float64",
+      "description": "Climate TRACE's modelled methane emissions for the encompassing field, tonnes CH4 a year. Feeds `methane_emissions_tonnes_yr` directly (already tonnes/year) for extraction area rows. Populated for a small share of rows; most extraction areas have no Climate TRACE match. This column exists only on the Oil and Gas Extraction Areas sheet; null for every other row. Source column: \"Climate TRACE Field Emissions (tonnes/year)\"."
+    },
+    {
+      "name": "climate_trace_field_estimate_year",
+      "type": "float64",
+      "description": "The year the Climate TRACE field emissions estimate covers. This column exists only on the Oil and Gas Extraction Areas sheet; null for every other row. Source column: \"Climate TRACE Field Estimate Year\"."
+    },
+    {
+      "name": "climate_trace_field_emissions_factor_t_ch4_per_t_of_product_produced",
+      "type": "float64",
+      "description": "Climate TRACE's emissions factor used to derive the field emissions estimate. This column exists only on the Oil and Gas Extraction Areas sheet; null for every other row. Source column: \"Climate TRACE Field Emissions Factor (T CH4 per T of product produced)\"."
+    },
+    {
+      "name": "unit_id",
+      "type": "string",
+      "description": "GEM's identifier for the oil and gas reserve. This column exists only on the Oil and Gas Reserves sheet; null for every other row. Source column: \"Unit ID\"."
+    },
+    {
+      "name": "closest_match_oci_region",
+      "type": "string",
+      "description": "The Oil Climate Index Plus region GEM matched this reserve to, used to source emissions factors. This column exists only on the Oil and Gas Reserves sheet; null for every other row. Source column: \"Closest Match OCI+ Region\"."
+    },
+    {
+      "name": "wiki_url",
+      "type": "string",
+      "description": "Link to the reserve's page on GEM's wiki, where one exists. This column exists only on the Oil and Gas Reserves sheet; null for every other row. Source column: \"Wiki URL\"."
+    },
+    {
+      "name": "fuel_description",
+      "type": "string",
+      "description": "Primary fuel of the reserve: `gas`, `oil` or `condensate`. This column exists only on the Oil and Gas Reserves sheet; null for every other row. Source column: \"Fuel description\"."
+    },
+    {
+      "name": "reserves_classification_original",
+      "type": "string",
+      "description": "The reserves classification as GEM's source reported it (for example `2P reserves`, proved plus probable); spelling and case vary by source and are kept unchanged. This column exists only on the Oil and Gas Reserves sheet; null for every other row. Source column: \"Reserves classification (original)\"."
+    },
+    {
+      "name": "quantity_original",
+      "type": "float64",
+      "description": "Reserve quantity in the unit the original source reported. This column exists only on the Oil and Gas Reserves sheet; null for every other row. Source column: \"Quantity (original)\"."
+    },
+    {
+      "name": "units_original",
+      "type": "string",
+      "description": "Unit of `quantity_original`, as the original source stated it. This column exists only on the Oil and Gas Reserves sheet; null for every other row. Source column: \"Units (original)\"."
+    },
+    {
+      "name": "data_year",
+      "type": "int32",
+      "description": "The year the reserve quantity was reported, where stated. Stored as an integer; non-numeric cells are in the `_text` companion, if present. This column exists only on the Oil and Gas Reserves sheet; null for every other row. Source column: \"Data year\"."
+    },
+    {
+      "name": "data_year_text",
+      "type": "string",
+      "description": "The text GEM entered in \"Data year\" where it is not a number, kept unchanged; null when the cell is numeric or empty. Companion to `data_year`. Source column: \"Data year\"."
+    },
+    {
+      "name": "quantity_converted",
+      "type": "float64",
+      "description": "Reserve quantity converted to a standard unit by GEM. This column exists only on the Oil and Gas Reserves sheet; null for every other row. Source column: \"Quantity (converted)\"."
+    },
+    {
+      "name": "units_converted",
+      "type": "string",
+      "description": "Unit of `quantity_converted`. This column exists only on the Oil and Gas Reserves sheet; null for every other row. Source column: \"Units (converted)\"."
+    },
+    {
+      "name": "quantity_boe",
+      "type": "float64",
+      "description": "Reserve quantity converted to barrels of oil equivalent. This column exists only on the Oil and Gas Reserves sheet; null for every other row. Source column: \"Quantity (BOE)\"."
+    },
+    {
+      "name": "upstream_emissions_factors_kgch4_boe",
+      "type": "float64",
+      "description": "The upstream methane emissions factor GEM applied, kilograms CH4 per barrel of oil equivalent. This column exists only on the Oil and Gas Reserves sheet; null for every other row. Source column: \"Upstream Emissions Factors, kgCH4/BOE\"."
+    },
+    {
+      "name": "emissions_for_whole_reserves_with_latest_emissions_factors_tonnes",
+      "type": "float64",
+      "description": "GEM's estimate of total methane that would reach atmosphere across the life of the reserve if it is fully extracted, using the latest available emissions factors. This is a one-off potential, not an annual rate; it feeds `reserves_methane_potential_tonnes` directly and is kept out of `methane_emissions_tonnes_yr`, which holds only annual flow estimates. This column exists only on the Oil and Gas Reserves sheet; null for every other row. Source column: \"Emissions for whole reserves with latest emissions factors (tonnes)\"."
+    },
+    {
+      "name": "ef_derivation_method",
+      "type": "string",
+      "description": "How GEM derived the upstream emissions factor for this reserve. This column exists only on the Oil and Gas Reserves sheet; null for every other row. Source column: \"EF Derivation Method\"."
+    },
+    {
+      "name": "source_sheet",
+      "type": "string",
+      "description": "Derived. Which of the four safe sheets the row came from: \"Coal Mines - Non-closed\", \"LNG Terminals\", \"Oil and Gas Extraction Areas\", \"Oil and Gas Reserves\". A fifth sheet, \"Plumes\", is licensed CC BY-NC-SA 4.0 plus Carbon Mapper terms and is never mirrored or unioned here. Not a GEM column. Source column: none."
+    },
+    {
+      "name": "asset_type",
+      "type": "string",
+      "description": "Derived. Human label for `source_sheet`: \"Coal Mine\", \"LNG Terminal\", \"Oil and Gas Extraction Area\", \"Oil and Gas Reserve\". Not a GEM column. Source column: none."
+    },
+    {
+      "name": "asset_name",
+      "type": "string",
+      "description": "Derived. The row's display name: GEM's \"Mine Name\" (coal mines), \"TerminalName\" (LNG terminals), or \"Unit name\" (extraction areas and reserves). Not a GEM column. Source column: see `source_sheet`."
+    },
+    {
+      "name": "gem_asset_group_id",
+      "type": "string",
+      "description": "Derived. The row's native GEM identifier, one column regardless of sheet: \"GEM Mine ID\" (coal mines), \"ComboID\" (LNG terminals), \"GEM GOGET ID\" (extraction areas), \"Unit ID\" (reserves). These ID schemes are each sheet's own vintage and do not join across sheets or to this catalog's other collections except where AGENTS.md states a tested join. Not unique: see AGENTS.md. Not a GEM column itself. Source column: see AGENTS.md."
+    },
+    {
+      "name": "status_norm",
+      "type": "string",
+      "description": "Derived. `status`, normalised to one shared vocabulary across all five sheets: \"Operating\", \"Construction\", \"Proposed\", \"Mothballed\", \"Shelved\", \"Cancelled\", \"Retired\", \"Other\", \"Unknown\". `Unknown` covers both a null status (for example every reserve row, which has no Status column) and any stray text that matches none of the standard buckets. Not a GEM column. Source column: \"Status\"."
+    },
+    {
+      "name": "methane_emissions_tonnes_yr",
+      "type": "float64",
+      "description": "Derived. Unified annual methane-emissions estimate, tonnes CH4 a year: coal mine and LNG terminal figures (reported in Mt/yr) multiplied by 1,000,000; extraction area figures (Climate TRACE, already tonnes/year) unchanged; null for reserve rows, which have no annual rate (see `reserves_methane_potential_tonnes`). Not a GEM column. Source column: \"GEM Coal Mine Methane Emissions Estimate (Mt/yr)\", \"Methane emissions (Mt/year)\", \"Climate TRACE Field Emissions (tonnes/year)\"."
+    },
+    {
+      "name": "reserves_methane_potential_tonnes",
+      "type": "float64",
+      "description": "Derived. Copy of GEM's reserve-level \"Emissions for whole reserves with latest emissions factors (tonnes)\", null outside reserve rows. A one-off potential, not an annual rate; kept separate from `methane_emissions_tonnes_yr` so the two are never summed together. Source column: \"Emissions for whole reserves with latest emissions factors (tonnes)\"."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point geometry built from each sheet's own \"Latitude\" (y) and \"Longitude\" (x), decimal degrees, assumed WGS84; stored as CRS84 without rounding or adjustment. NULL where the row has no usable coordinate (null, or out of range); that row is still published, see AGENTS.md for the per-sheet count. Source column: \"Latitude\", \"Longitude\"."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax), NULL wherever `geometry` is NULL. Source column: \"Latitude\", \"Longitude\"."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./methane-emitters.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Methane-emitting assets (GeoParquet)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1187240,
+      "file:checksum": "1220328a27b0de7f5a941b1db3ca4b8514751f2b7b85e35feebaaa679682819f77db",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 16453,
+      "description": "GeoParquet 1.1 table of all 16,453 point rows: coal mines, LNG terminals, oil and gas extraction areas and oil and gas reserves (CRS84, WKB Point, bbox covering column, zstd, Hilbert-sorted). 813 rows with no usable coordinate are kept with NULL geometry and NULL bbox rather than dropped, matching GEM's own row count. Use this table for analysis."
+    },
+    "pmtiles": {
+      "href": "./methane-emitters.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Methane emitters and pipelines (PMTiles vector tiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 23737424,
+      "file:checksum": "1220e175fdfff5ccd888798231f64d30ceea62c32dde7c4b67c15845fcb6f6e692fb",
+      "pmtiles:layers": [
+        "methane-emitters",
+        "methane-emitters-pipelines"
+      ],
+      "description": "Vector tiles for map display with layers `methane-emitters` (points) and `methane-emitters-pipelines` (lines). Carries a subset of columns; query the GeoParquet for the rest."
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Status, normalised across all five sheets",
+      "description": "Every mine, terminal, extraction area, reserve and pipeline coloured by one shared status vocabulary (GEM's own per-sheet status text is in `status_norm`'s source column).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 3889,
+      "file:checksum": "1220bed61afe931c0c8313435b0c58681c9f9b7c31bc81cbd29d242537936d4d3630"
+    },
+    "style-asset-type": {
+      "href": "./styles/asset-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Kind of asset: mine, terminal, extraction area or reserve",
+      "description": "The four point sheets this collection combines, by colour. Pipelines are not points and are shown unselected here; use the status or emissions style to see them.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2487,
+      "file:checksum": "12209db470cfa1360bef74a59cff0361f4a6fb45da44e7292533605217b6ad895856"
+    },
+    "style-methane-emissions": {
+      "href": "./styles/methane-emissions.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Methane emissions, tonnes a year (points and pipelines)",
+      "description": "The single most useful style here: every asset with an annual methane-emissions estimate, coloured on one shared scale (coal mines and LNG terminals converted from Mt/yr, extraction areas and pipelines already in tonnes/yr). Reserves have no annual rate and are not coloured; see the reserves style for their one-off potential.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 5833,
+      "file:checksum": "1220a119c2bd741b86536e481be01d40e85c75c3d69c31d36e51d74ad52e90ac016e"
+    },
+    "style-reserves-potential": {
+      "href": "./styles/reserves-potential.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Oil and gas reserves: potential methane if fully extracted",
+      "description": "Mines, terminals, extraction areas and pipelines are hidden here. Each coloured point is an oil or gas reserve, by GEM's estimate of the methane that would reach atmosphere across the life of the reserve if it is extracted with current emissions factors; this is not an annual rate and is not comparable to the emissions style.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 4047,
+      "file:checksum": "1220439220ca7d5009f4220e6003e488823cabf7d43cdf22d06bb632349f2a166992"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 159067,
+      "file:checksum": "12203fe0f24cd2da32f775224a4d689308975bdc542e03812a0ed85f5c50df08411f",
+      "description": "Preview image rendered from the default map style."
+    },
+    "pipelines": {
+      "href": "./methane-emitters-pipelines.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Pipelines (GeoParquet)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1024966,
+      "file:checksum": "12204dd58ba47a0b6b46fb227a07233b280035520ffbeb7f576f853ad1e5209f3259",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 3908,
+      "table:columns": [
+        {
+          "name": "gem_project_id",
+          "type": "string",
+          "description": "GEM's identifier for the pipeline project. Source column: \"GEM Project ID\"."
+        },
+        {
+          "name": "pipeline_name",
+          "type": "string",
+          "description": "The pipeline's name. Source column: \"Pipeline Name\"."
+        },
+        {
+          "name": "gem_wiki",
+          "type": "string",
+          "description": "Link to the pipeline's page on GEM's wiki, where one exists. Source column: \"GEM Wiki\"."
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "description": "The pipeline's status, exactly as GEM's Pipelines sheet states it. Source column: \"Status\"."
+        },
+        {
+          "name": "length_merged_km",
+          "type": "float64",
+          "description": "Pipeline length, kilometres, as GEM merges it from its source records. Stored as a number; non-numeric cells are in the `_text` companion, if present. Source column: \"Length Merged Km\"."
+        },
+        {
+          "name": "length_merged_km_text",
+          "type": "string",
+          "description": "The text GEM entered in \"Length Merged Km\" where it is not a number, kept unchanged; null when the cell is numeric or empty. Companion to `length_merged_km`. Source column: \"Length Merged Km\"."
+        },
+        {
+          "name": "capacitybcm_y",
+          "type": "float64",
+          "description": "Pipeline capacity, billion cubic metres a year. Stored as a number; non-numeric cells are in the `_text` companion, if present. Source column: \"CapacityBcm/y\"."
+        },
+        {
+          "name": "capacitybcm_y_text",
+          "type": "string",
+          "description": "The text GEM entered in \"CapacityBcm/y\" where it is not a number, kept unchanged; null when the cell is numeric or empty. Companion to `capacitybcm_y`. Source column: \"CapacityBcm/y\"."
+        },
+        {
+          "name": "emissions_factor_2019_tonnes_kilometer",
+          "type": "float64",
+          "description": "The 2019 methane emissions factor GEM applied, tonnes CH4 per kilometre of pipeline. Source column: \"Emissions Factor, 2019 (tonnes/kilometer)\"."
+        },
+        {
+          "name": "emissions_if_operational_tonnes_yr",
+          "type": "float64",
+          "description": "GEM's modelled methane emissions if the pipeline is operating, tonnes CH4 a year. Copied unchanged into `methane_emissions_tonnes_yr` so pipelines rank on the same scale as the point sheets. Source column: \"Emissions if Operational (tonnes/yr)\"."
+        },
+        {
+          "name": "emissions_if_operational_lower_bound_tonnes_yr",
+          "type": "float64",
+          "description": "Lower bound of the same estimate. Source column: \"Emissions if Operational Lower Bound (tonnes/yr)\"."
+        },
+        {
+          "name": "emissions_if_operational_upper_bound_tonnes_yr",
+          "type": "float64",
+          "description": "Upper bound of the same estimate. Source column: \"Emissions if Operational Upper Bound (tonnes/yr)\"."
+        },
+        {
+          "name": "countries_areas",
+          "type": "string",
+          "description": "Countries or areas the pipeline crosses, free text. Source column: \"Countries/Areas\"."
+        },
+        {
+          "name": "status_norm",
+          "type": "string",
+          "description": "Derived. `status`, normalised to the same shared vocabulary used in the point table: \"Operating\", \"Construction\", \"Proposed\", \"Mothballed\", \"Shelved\", \"Cancelled\", \"Retired\", \"Other\", \"Unknown\". Source column: \"Status\"."
+        },
+        {
+          "name": "methane_emissions_tonnes_yr",
+          "type": "float64",
+          "description": "Derived. Copy of \"Emissions if Operational (tonnes/yr)\", named to match the point table's unified annual-flow column, so one query can rank every asset type together. Source column: \"Emissions if Operational (tonnes/yr)\"."
+        },
+        {
+          "name": "source_sheet",
+          "type": "string",
+          "description": "Derived. Always \"Pipelines\". Not a GEM column. Source column: none."
+        },
+        {
+          "name": "asset_type",
+          "type": "string",
+          "description": "Derived. Always \"Pipeline\". Not a GEM column. Source column: none."
+        },
+        {
+          "name": "asset_name",
+          "type": "string",
+          "description": "Derived. Copy of \"Pipeline Name\". Not a GEM column. Source column: \"Pipeline Name\"."
+        },
+        {
+          "name": "gem_asset_group_id",
+          "type": "string",
+          "description": "Derived. Copy of \"GEM Project ID\", as text, named to match the point table's join column. Not a GEM column. Source column: \"GEM Project ID\"."
+        },
+        {
+          "name": "wktformat_text",
+          "type": "string",
+          "description": "GEM's original \"WKTFormat\" text kept verbatim wherever it is not null and not parseable as a LineString or MultiLineString, chiefly the literal sentinel `--` (GEM's \"no route\" marker); NULL when the cell is valid WKT (see `geometry`) or genuinely blank. Lets a reader tell \"no route\" apart from a blank cell. Not a GEM column by this name. Source column: \"WKTFormat\"."
+        },
+        {
+          "name": "geometry",
+          "type": "geometry",
+          "description": "Derived. Line (or multi-line) geometry parsed from GEM's \"WKTFormat\" column with DuckDB's ST_GeomFromText, CRS84, unchanged. NULL where WKTFormat is null or holds the `--` \"no route\" sentinel; that row is still published, see `wktformat_text` and AGENTS.md for the counts. Source column: \"WKTFormat\"."
+        },
+        {
+          "name": "bbox",
+          "type": "struct",
+          "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax), NULL wherever `geometry` is NULL. Source column: \"WKTFormat\"."
+        }
+      ],
+      "description": "GeoParquet 1.1 table of 3,908 pipeline lines, geometry built from GEM's WKT column. 840 rows GEM tracks without a drawn route are kept with NULL geometry and NULL bbox rather than dropped. Shares `methane_emissions_tonnes_yr` and `gem_asset_group_id` with the points table so the two can be queried together."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Coal trackers"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/coal/methane-emitters/collection.json",
+      "type": "application/json",
+      "title": "Global Methane Emitters Tracker: mines, terminals, extraction areas, reserves and pipelines (December 2025)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/methane-emitters.png",
+      "type": "image/png",
+      "title": "Global Methane Emitters Tracker: mines, terminals, extraction areas, reserves and pipelines (December 2025) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://globalenergymonitor.org/projects/global-methane-emitters-tracker/",
+      "type": "text/html",
+      "title": "Global Methane Emitters Tracker, Global Energy Monitor (source page and download form)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./methane-emitters.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Methane emitters and pipelines (PMTiles vector tiles)",
+      "pmtiles:layers": [
+        "methane-emitters",
+        "methane-emitters-pipelines"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/coal/methane-emitters/collection.json",
+      "type": "text/html",
+      "title": "Global Methane Emitters Tracker: mines, terminals, extraction areas, reserves and pipelines (December 2025) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "related",
+      "href": "https://globalenergymonitor.org/coal",
+      "type": "text/html",
+      "title": "Coal theme, Global Energy Monitor"
+    },
+    {
+      "rel": "related",
+      "href": "https://www.gem.wiki",
+      "type": "text/html",
+      "title": "GEM.Wiki"
+    }
+  ]
+}

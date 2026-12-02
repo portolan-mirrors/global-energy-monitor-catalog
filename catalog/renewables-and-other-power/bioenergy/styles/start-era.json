@@ -1,0 +1,168 @@
+{
+  "version": 8,
+  "name": "Bioenergy units by start year",
+  "metadata": {
+    "portolan:collection": "bioenergy"
+  },
+  "sources": {
+    "bioenergy": {
+      "type": "vector",
+      "url": "pmtiles://../bioenergy.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "units",
+      "type": "circle",
+      "source": "bioenergy",
+      "source-layer": "bioenergy",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "start_era"
+          ],
+          "before 1990",
+          "#2d4a16",
+          "1990-1999",
+          "#4c6b1f",
+          "2000-2009",
+          "#6e8c2f",
+          "2010-2019",
+          "#9bb03f",
+          "2020-2026",
+          "#cdbf6a",
+          "2027 or later",
+          "#e8dfa0",
+          "no start year",
+          "#d9d5c4",
+          "#dcd9c5"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            1.0,
+            25,
+            1.6,
+            300,
+            2.6
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            2.0,
+            25,
+            3.2,
+            300,
+            5.5
+          ],
+          10,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            3.5,
+            25,
+            6,
+            300,
+            10
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "start_era"
+          ],
+          "before 1990",
+          "rgba(255,255,255,0.85)",
+          "1990-1999",
+          "rgba(255,255,255,0.85)",
+          "2000-2009",
+          "rgba(20,20,20,0.6)",
+          "2010-2019",
+          "rgba(20,20,20,0.6)",
+          "2020-2026",
+          "rgba(20,20,20,0.6)",
+          "2027 or later",
+          "rgba(20,20,20,0.6)",
+          "no start year",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          0
+        ]
+      }
+    }
+  ]
+}

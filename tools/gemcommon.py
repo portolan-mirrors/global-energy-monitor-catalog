@@ -26,9 +26,10 @@ REGISTRY = TOOLS / "sources.json"
 
 # --- Where things live -----------------------------------------------------
 REPO = "https://github.com/portolan-mirrors/global-energy-monitor-catalog"
-PUBLIC_BASE = "https://data.source.coop/portolan-mirrors/global-energy-monitor"
-HOSTING_PAGE = "https://source.coop/portolan-mirrors/global-energy-monitor"
+PUBLIC_BASE = "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog"
+HOSTING_PAGE = "https://source.coop/portolan-mirrors/global-energy-monitor-catalog"
 BROWSER = "https://browser.portolan-sdi.org/#/external/"
+ROOT_TITLE = "Global Energy Monitor trackers"
 
 PORTOLAN_SCHEMA = "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
 TABLE_EXT = "https://stac-extensions.github.io/table/v1.2.0/schema.json"
@@ -93,6 +94,62 @@ def tracker(collection_id: str) -> dict[str, Any]:
         if t["id"] == collection_id:
             return t
     raise KeyError(collection_id)
+
+
+def themes() -> list[dict[str, Any]]:
+    """GEM's own six themes, in the order GEM's home page lists them."""
+    return registry()["themes"]
+
+
+def theme(slug_or_collection_id: str) -> dict[str, Any]:
+    """The theme entry for a theme slug or for a collection id."""
+    reg = registry()
+    for th in reg["themes"]:
+        if th["slug"] == slug_or_collection_id:
+            return th
+    for t in reg["collections"]:
+        if t["id"] == slug_or_collection_id:
+            return theme(t["theme"])
+    raise KeyError(slug_or_collection_id)
+
+
+def theme_collections(slug: str) -> list[dict[str, Any]]:
+    """Built collections under one theme, in registry order."""
+    return [t for t in registry()["collections"]
+            if t.get("theme") == slug and (CATALOG / coll_path(t["id"]) / "collection.json").exists()]
+
+
+def coll_path(collection_id: str) -> str:
+    """Published path of a collection, which is also its STAC id.
+
+    The Portolan spec puts a nested collection under its thematic catalog and
+    makes its id the POSIX path from the catalog root. So `coal-mines` lives at
+    `coal/coal-mines` and carries that as its id.
+    """
+    return f"{tracker(collection_id)['theme']}/{collection_id}"
+
+
+def catalog_dir(collection_id: str) -> Path:
+    return CATALOG / coll_path(collection_id)
+
+
+def publish_dir(collection_id: str) -> Path:
+    return PUBLISH / coll_path(collection_id)
+
+
+def coll_url(collection_id: str) -> str:
+    """Public URL prefix of one collection's files, with no trailing slash."""
+    return f"{PUBLIC_BASE}/{coll_path(collection_id)}"
+
+
+def icon_link(up: str, name: str, title: str) -> dict[str, Any]:
+    """A `rel: icon` link to catalog/_assets/icons/<name>.png.
+
+    The spec's logo relation. stac-js rejects image/svg+xml, so the icons are
+    PNG. `up` is the relative climb from the object to the catalog root.
+    """
+    return {"rel": "icon", "href": f"{up}_assets/icons/{name}.png",
+            "type": "image/png", "title": title}
 
 
 def source_file(collection_id: str, key: str = "file") -> Path:
@@ -274,9 +331,12 @@ def write_collection(
     extent; ``updated`` is the build time.
     """
     t = tracker(collection_id)
-    coll_dir = CATALOG / collection_id
+    cpath = coll_path(collection_id)
+    th = theme(collection_id)
+    coll_dir = CATALOG / cpath
     coll_dir.mkdir(parents=True, exist_ok=True)
-    rel = f"{collection_id}/collection.json"
+    rel = f"{cpath}/collection.json"
+    up = "../" * (cpath.count("/") + 1)
     now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
     layers = pmtiles_layers(pmtiles_path)
 
@@ -320,11 +380,12 @@ def write_collection(
         assets.update(extra_assets)
 
     links = [
-        {"rel": "root", "href": "../catalog.json", "type": "application/json",
-         "title": "Global Energy Monitor trackers"},
+        {"rel": "root", "href": f"{up}catalog.json", "type": "application/json",
+         "title": ROOT_TITLE},
         {"rel": "parent", "href": "../catalog.json", "type": "application/json",
-         "title": "Global Energy Monitor trackers"},
+         "title": f"{th['title']} trackers"},
         {"rel": "self", "href": json_url(rel), "type": "application/json", "title": title},
+        icon_link(up, collection_id, f"{title} icon"),
         {"rel": "describedby", "href": "./README.md", "type": "text/markdown",
          "title": "Collection README"},
         {"rel": "agents", "href": "./AGENTS.md", "type": "text/markdown",
@@ -345,7 +406,7 @@ def write_collection(
         "type": "Collection",
         "stac_version": "1.1.0",
         "stac_extensions": [PORTOLAN_SCHEMA, TABLE_EXT, FILE_EXT, WEB_MAP_LINKS_EXT],
-        "id": collection_id,
+        "id": cpath,
         "title": title,
         "description": description,
         "license": LICENSE,
@@ -381,8 +442,9 @@ def write_readme(collection_id: str, body_markdown: str) -> None:
     The builder owns the body. Never edit README.md by hand; edit the builder.
     """
     t = tracker(collection_id)
-    coll = json.loads((CATALOG / collection_id / "collection.json").read_text())
-    rel = f"{collection_id}/collection.json"
+    cpath = coll_path(collection_id)
+    coll = json.loads((CATALOG / cpath / "collection.json").read_text())
+    rel = f"{cpath}/collection.json"
     a = coll["assets"]
     size = lambda b: f"{b / 1e6:.1f} MB"  # noqa: E731
     styles = [v for k, v in a.items() if k.startswith("style-")]
@@ -400,8 +462,8 @@ def write_readme(collection_id: str, body_markdown: str) -> None:
 
 | Asset | File | Size |
 |---|---|---|
-| GeoParquet | [`{Path(a['data']['href']).name}`]({PUBLIC_BASE}/{collection_id}/{Path(a['data']['href']).name}) | {size(a['data']['file:size'])} |
-| PMTiles | [`{Path(a['pmtiles']['href']).name}`]({PUBLIC_BASE}/{collection_id}/{Path(a['pmtiles']['href']).name}) | {size(a['pmtiles']['file:size'])} |
+| GeoParquet | [`{Path(a['data']['href']).name}`]({PUBLIC_BASE}/{cpath}/{Path(a['data']['href']).name}) | {size(a['data']['file:size'])} |
+| PMTiles | [`{Path(a['pmtiles']['href']).name}`]({PUBLIC_BASE}/{cpath}/{Path(a['pmtiles']['href']).name}) | {size(a['pmtiles']['file:size'])} |
 
 Row count: see `table:row_count` in [collection.json](collection.json).
 Column meanings: `table:columns` in the same file, and the
@@ -429,10 +491,13 @@ as stated in the workbook's About sheet and on GEM's
 
 Cite as: *{citation(collection_id)}*
 
-Changes from the source: converted from Excel to GeoParquet 1.1; point
-geometry built from GEM's own latitude and longitude; columns renamed to
-snake_case (each column's description names its source header); text such as
-`--` or `unknown` in numeric columns is kept in a companion text column where
-noted. GEM does not endorse this mirror.
+Changes from the source: this mirror converts GEM's release to GeoParquet 1.1
+and PMTiles. It renames every column to snake_case. Each column description
+names its source header. Geometry comes from GEM's own coordinates, from GEM's
+own GeoPackage or outline data, or from another collection in this catalog. The
+agent guide for this collection states which one, and names any derived column.
+Text such as `--` or `unknown` in a numeric column moves to a companion text
+column where noted. This mirror adds no records and changes no source values.
+GEM does not endorse this mirror.
 """
-    (CATALOG / collection_id / "README.md").write_text(text)
+    (CATALOG / cpath / "README.md").write_text(text)

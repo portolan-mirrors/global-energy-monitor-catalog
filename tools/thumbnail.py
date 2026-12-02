@@ -27,7 +27,7 @@ import geopandas as gpd  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from gemcommon import CATALOG, PUBLISH, TOOLS  # noqa: E402
+from gemcommon import CATALOG, PUBLISH, TOOLS, coll_path  # noqa: E402
 
 LAND_ZIP = TOOLS / ".cache" / "ne_land.zip"
 LAND_URL = "https://naciscdn.org/naturalearth/50m/physical/ne_50m_land.zip"
@@ -100,14 +100,17 @@ def main() -> int:
     ap.add_argument("--size", type=float, default=1.2, help="point size")
     args = ap.parse_args()
 
-    coll = json.loads((CATALOG / args.collection / "collection.json").read_text())
+    # A builder passes the short collection id; the files live under the theme.
+    cid = args.collection if "/" in args.collection else coll_path(args.collection)
+
+    coll = json.loads((CATALOG / cid / "collection.json").read_text())
     default = next(a for a in coll["assets"].values() if "default" in a.get("roles", []))
-    style = json.loads((CATALOG / args.collection / default["href"]).read_text())
+    style = json.loads((CATALOG / cid / default["href"]).read_text())
     layer = next(lyr for lyr in style["layers"] if lyr["type"] in ("circle", "line", "fill"))
     key = {"circle": "circle-color", "line": "line-color", "fill": "fill-color"}[layer["type"]]
     expr = layer["paint"][key]
 
-    data = PUBLISH / args.collection / Path(coll["assets"]["data"]["href"]).name
+    data = PUBLISH / cid / Path(coll["assets"]["data"]["href"]).name
     gdf = gpd.read_parquet(data)
     if "filter" in layer:
         pass  # thumbnails draw everything the default layer colours
@@ -136,7 +139,7 @@ def main() -> int:
     ax.set_xlim(minx, maxx)
     ax.set_ylim(miny, maxy)
     ax.set_axis_off()
-    out = CATALOG / args.collection / "thumbnail.png"
+    out = CATALOG / cid / "thumbnail.png"
     fig.savefig(out, dpi=150)
     print(f"wrote {out} ({out.stat().st_size // 1024} KB) from {default['href']}")
     return 0

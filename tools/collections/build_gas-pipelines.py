@@ -21,21 +21,23 @@ import duckdb
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
+from gemcommon import coll_path  # noqa: E402
+from gemcommon import catalog_dir, coll_url, publish_dir  # noqa: E402
 from gemcommon import (ownership_dir,   # noqa: E402
     CATALOG, PUBLIC_BASE, PUBLISH, RAW, browser_url,
-    snake, source_file, tracker, write_collection, write_readme,
+    snake, source_file, theme, tracker, write_collection, write_readme,
 )
 
 ID = "gas-pipelines"
 T = tracker(ID)
 BIN = Path(sys.executable).parent
-OUT_DIR = PUBLISH / ID
+OUT_DIR = publish_dir(ID)
 PARQUET = OUT_DIR / f"{ID}.parquet"
 PMTILES = OUT_DIR / f"{ID}.pmtiles"
-COLL = CATALOG / ID
+COLL = catalog_dir(ID)
 TMP = ROOT / "staging" / "tmp" / ID
 RAW_DIR = RAW / Path(T["workbook"]).stem.replace("-", "-")
-PUBLIC_URL = f"{PUBLIC_BASE}/{ID}/{ID}.parquet"
+PUBLIC_URL = f"{coll_url(ID)}/{ID}.parquet"
 ATTRIBUTION = "© Global Energy Monitor, CC BY 4.0"
 # `--max-zoom auto:N` stops at z4 for this layer (the sample is sparse), too coarse to inspect single
 # pipelines, so the finest zoom is fixed. Maplibre overzooms past it.
@@ -56,7 +58,7 @@ NUM = {
     "CostUSD": "double", "FIDYear": "int",
 }
 PLACEHOLDERS = ("--",)
-RENAME = {"ParentEntityIDs": "parent_entity_ids", "CapacityBOEd": "capacity_boed"}
+RENAME = {"ParentEntityIDs": "parent_entity_ids", "OwnerEntityIDs": "owner_entity_ids", "CapacityBOEd": "capacity_boed"}
 SQLTYPE = {"int": "int32", "double": "float64", "date": "date"}
 
 
@@ -179,14 +181,14 @@ def build_parquet() -> dict:
     raw_out.unlink(missing_ok=True)
     facts["colmap"] = colmap
 
-    # --- comparison with the Pipelines sheet of the workbook -------------------
+    # --- comparison with the Data sheet of the workbook -------------------
     facts["workbook"] = compare_with_workbook(con, headers)
     return facts
 
 
 def compare_with_workbook(con, headers: list[str]) -> dict:
-    """Attribute differences between the gpkg and the Pipelines sheet (workbook)."""
-    sheet = RAW_DIR / "Pipelines.parquet"
+    """Attribute differences between the gpkg and the Data sheet (workbook)."""
+    sheet = RAW_DIR / "Data.parquet"
     if not sheet.exists():
         return {"available": False}
     w = duckdb.connect()
@@ -353,7 +355,7 @@ def status_color():
     return ["match", ["get", "status"],
             "operating", "#2a7fb8", "construction", "#e03a1e", "proposed", "#ff9f1c",
             "shelved", "#8e9aaf", "cancelled", "#c3cad5", "mothballed", "#4fb3bf",
-            "idle", "#86c9cf", "retired", "#52607a", "mixed status", "#7a5195", "#e5e1d8"]
+            "idled", "#86c9cf", "retired", "#52607a", "#e5e1d8"]
 
 
 def stepped(field_expr, base, stops_colors):
@@ -369,14 +371,14 @@ def make_styles() -> list[dict]:
     sd.mkdir(parents=True, exist_ok=True)
     for old in sd.glob("*.json"):
         old.unlink()
-    sort_status = ["match", ["get", "status"], "operating", 0, "retired", 0, "mothballed", 1, "idle", 1,
+    sort_status = ["match", ["get", "status"], "operating", 0, "retired", 0, "mothballed", 1, "idled", 1,
                    "cancelled", 1, "shelved", 2, "proposed", 3, "construction", 4, 0]
     docs = []
 
     # 1. status (default)
     docs.append(("pipeline-status.json", "Pipeline status", True,
                  "Colour is project status: blue operating, red under construction, orange proposed, "
-                 "slate grey shelved or cancelled, teal mothballed or idle, dark slate retired; "
+                 "slate grey shelved or cancelled, teal mothballed or idled, dark slate retired; "
                  "projects under development are drawn on top.",
                  style_doc("Pipeline status", status_color(), sort_key=sort_status)))
 
@@ -415,13 +417,16 @@ def make_styles() -> list[dict]:
     # 5. route accuracy
     acc = ["match", ["get", "route_accuracy"],
            "very high (within meters)", "#08306b", "high", "#2171b5", "medium", "#6baed6",
-           "low", "#f28e2b", "no route", GREY, GREY]
-    acc_w = ["match", ["get", "route_accuracy"], "low", 0.7, "medium", 0.9, 1.1]
+           "low", "#f28e2b", "very low (straight line/schematic)", "#d7301f", "no route", GREY, GREY]
+    acc_w = ["match", ["get", "route_accuracy"], "very low (straight line/schematic)", 0.6,
+             "low", 0.8, "medium", 0.9, 1.1]
     docs.append(("route-accuracy.json", "How well is the route known?", False,
                  "Colour is GEM's route accuracy: navy and blue are traced in GIS or from a reliable source, "
-                 "light blue is not a straight line but untraced, and orange is a basic point-to-point connection.",
+                 "light blue is not a straight line but untraced, orange is a basic point-to-point connection, "
+                 "and red is a straight line or schematic with no real alignment.",
                  style_doc("How well is the route known?", acc, width=width_expr(base=acc_w),
-                           sort_key=["match", ["get", "route_accuracy"], "low", 0, "medium", 1, "high", 2, 3])))
+                           sort_key=["match", ["get", "route_accuracy"],
+                                     "very low (straight line/schematic)", 0, "low", 1, "medium", 2, "high", 3, 4])))
 
     # 6. cross-border
     cb = ["case", ["==", ["get", "crosses_border"], True], "#e8590c", "#2f7f9d"]
@@ -474,10 +479,11 @@ NOTES = {
     "Diameter": "Text, because it can hold several values (separated by comma or slash) or a range; use diameter_max_mm for a single number.",
     "LastUpdated": "Stored as a date; one row has a malformed value that is kept verbatim in last_updated_text.",
     "ParentEntityIDs": "Separated by semicolons; a few rows hold the text unknown instead of an ID.",
+    "OwnerEntityIDs": "Separated by semicolons; a few rows hold the text unknown instead of an ID.",
     "CountriesOrAreas": "Separated by commas, with inconsistent spacing.",
     "Status": "Lower case in the data.",
     "RouteAccuracy": "Lower case in the data.",
-    "FIDStatus": "Mixed vocabulary in the data (Pre-FID, FID, Yes, and a few free-text values).",
+    "FIDStatus": "Vocabulary varies by release (seen: Pre-FID, FID, Yes, or free text); not a fixed enum, check the real values before filtering.",
     "PCI3": "Empty or yes.", "PCI4": "Empty or yes.", "PCI5": "Empty or yes.", "PCI6": "Empty or yes.",
 }
 
@@ -709,10 +715,10 @@ def release_caveat(page: str | None) -> str:
 def write_collection_json(facts, m, tiles, entries, page) -> None:
     n, g = m["rows"], m["with_geom"]
     lo, hi = m["year_range"]
-    desc = f"""Gas transmission pipelines, mirrored from [Global Energy Monitor's]({T['tracker_page']}) Global Gas Infrastructure Tracker, {T['release']} release. Each row is one pipeline project or segment ({n:,} rows); {g:,} have a drawn route and {n - g:,} do not, because GEM tracks projects whose route is unavailable. Columns carry status, capacity (reported unit and bcm/y), length, diameter, owners and parents, start and end places, and GEM's route accuracy. Use `project_id` to join to GEM's ownership data. Route precision varies from traced alignments to straight lines between endpoints. Open it in the [data browser]({browser_url(f'{ID}/collection.json')}). Read [AGENTS.md](AGENTS.md) before querying: it lists the quirks and tested DuckDB queries. {release_caveat(page)}"""
+    desc = f"""Gas transmission pipelines, mirrored from [Global Energy Monitor's]({T['tracker_page']}) Global Gas Infrastructure Tracker, {T['release']} release. GEM runs pipelines, LNG terminals and LNG carriers as one tracker (GGIT); this collection mirrors only the pipelines, each row one pipeline project or segment ({n:,} rows); {g:,} have a drawn route and {n - g:,} do not, because GEM tracks projects whose route is unavailable. Columns carry status, capacity (reported unit and bcm/y), length, diameter, owners and parents, start and end places, and GEM's route accuracy. Use `project_id` to join to GEM's ownership data. Route precision varies from traced alignments to straight lines between endpoints. Open it in the [data browser]({browser_url(f'{coll_path(ID)}/collection.json')}). Read [AGENTS.md](AGENTS.md) before querying: it lists the quirks and tested DuckDB queries. {release_caveat(page)}"""
     kw = ["gas", "pipelines", "natural gas", "transmission pipelines", "midstream", "GGIT",
           "Global Gas Infrastructure Tracker", "status", "operating", "proposed", "construction",
-          "shelved", "cancelled", "mothballed", "retired", "idle", "route accuracy",
+          "shelved", "cancelled", "mothballed", "retired", "idled", "route accuracy",
           "capacity", "bcm/y", "Projects of Common Interest", "final investment decision",
           "Global Energy Monitor"]
     write_collection(
@@ -729,7 +735,7 @@ def write_collection_json(facts, m, tiles, entries, page) -> None:
 def patch_collection_json(m) -> None:
     """Post-process what the shared writer cannot express: asset descriptions and the
     web-map-links extension that the rel:'pmtiles' link needs."""
-    path = CATALOG / ID / "collection.json"
+    path = catalog_dir(ID) / "collection.json"
     coll = json.loads(path.read_text())
     ext = "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
     if ext not in coll["stac_extensions"]:
@@ -752,16 +758,27 @@ def agents_md(facts, m, tiles, page) -> str:
     lo, hi = m["year_range"]
     cap = m["cap_max"]
     dif = wb.get("differences", {})
+    # GEM's Data_dictionary sheet still documents this dropdown (checked at build time against
+    # the raw sheet, not hardcoded as a count): proposed, construction, operating, shelved,
+    # cancelled, idle, mothballed, retired, N/A, mixed status. Flag any status value this
+    # release actually holds that falls outside that documented list, with its measured count.
+    STD_STATUS = {"proposed", "construction", "operating", "shelved", "cancelled", "idle",
+                  "mothballed", "retired", "n/a", "mixed status"}
+    extra_status = {k: v for k, v in m["status"].items() if k not in STD_STATUS}
+    extra_status_txt = (
+        f" This release holds {fmt_counts(extra_status)} that GEM's own dropdown list does not "
+        "name (it still lists `idle` and `mixed status`, not `idled`); treat the vocabulary as "
+        "release-specific, not a fixed enum." if extra_status else "")
     if wb.get("available"):
         if dif:
             diff_txt = "; ".join(
                 f"`{colname(c)}` differs in {v['n']} row(s)" for c, v in dif.items())
-            wb_line = (f"The GeoPackage and the Pipelines sheet of the workbook hold the same {wb['rows_sheet']:,} "
+            wb_line = (f"The GeoPackage and the Data sheet of the workbook hold the same {wb['rows_sheet']:,} "
                        f"`ProjectID`s and the same columns. Values match after ignoring blanks, line endings and "
                        f"number formatting, except: {diff_txt} (GeoPackage text `N/A` where the workbook is blank; "
                        "a carriage return where the workbook has a newline). This mirror keeps the GeoPackage text.")
         else:
-            wb_line = f"The GeoPackage and the Pipelines sheet hold identical values for all {wb['rows_sheet']:,} rows."
+            wb_line = f"The GeoPackage and the Data sheet hold identical values for all {wb['rows_sheet']:,} rows."
     else:
         wb_line = "The workbook was not available at build time, so the GeoPackage was not compared with it."
     unit_txt = ", ".join(f"`{k}` {v:,}" for k, v in list(m["units"].items())[:8])
@@ -781,9 +798,9 @@ One row is one **pipeline project or segment** tracked by GEM, {n:,} rows and {m
 
 Join keys:
 
-- `project_id` joins to the `ProjectID` column of the `Gas_Pipeline_Ownership` sheet of GEM's Global Energy Ownership Tracker ({m['ownership_join']:,} of these projects appear in the `{m['own_release']}` ownership workbook staged at build time; the Ownership Tracker is a different release from this file, so some projects will not match).
-- `parent_entity_ids` holds GEM Entity IDs (`E100...`, separated by `;`) for the parent companies, in the same order as the names in `parent`. They join to `Entity ID` in the Ownership Tracker's `All_Entities` sheet. The text `unknown` appears instead of an ID in some rows; filter with `LIKE 'E%'`.
-- `wiki` links the project's GEM.wiki page. GEM does not publish IDs that link pipelines to its other trackers (power, LNG, coal); the LNG terminals tracker has its own `ProjectID` series.
+- `project_id` joins to the `ProjectID` column of the `Gas_Pipeline_Ownership` sheet of GEM's [Global Energy Ownership Tracker](../../finance-and-corporates/energy-ownership/README.md) ({m['ownership_join']:,} of these projects appear in the `{m['own_release']}` ownership workbook staged at build time; the Ownership Tracker is a different release from this file, so some projects will not match). The [gas finance](../../finance-and-corporates/gas-finance/README.md) collection also carries financing data keyed to GEM entities.
+- `parent_entity_ids` and `owner_entity_ids` hold GEM Entity IDs (`E100...`, separated by `;`) for the parent and owner companies, in the same order as the names in `parent` and `owner`. They join to `Entity ID` in the Ownership Tracker's `All_Entities` sheet. The text `unknown` appears instead of an ID in some rows; filter with `LIKE 'E%'`.
+- `wiki` links the project's [GEM.Wiki](https://www.gem.wiki/) page. GEM does not publish IDs that link pipelines to its other trackers (power, LNG, coal); the [LNG terminals](../lng-terminals/README.md) and [LNG carriers](../lng-carriers/README.md) collections, GGIT's other two parts, each have their own `ProjectID` series that does not cross-reference this one.
 
 ## Geometry and CRS
 
@@ -791,11 +808,11 @@ Join keys:
 - **{m['no_geom']:,} of {n:,} rows have NULL `geometry` and NULL `bbox`.** In the source these were empty GeometryCollections. GEM tracks them without a route: `route_accuracy` is `no route` for {m['accuracy'].get('no route', 0):,} rows in all (route type for the null-geometry rows: {ng_type}). Status of the null-geometry rows: {ng_status}. They are kept so counts and attribute totals match GEM's workbook; the tiles carry only the {m['with_geom']:,} rows that have a route. GeoParquet 1.1, gpio, tylertoo and rashid all accept null geometry rows (tylertoo skips them with a warning).
 - {facts['invalid_geom']} source geometries were invalid ("too few points in geometry component": single-vertex parts). `ST_MakeValid` turned them into geometry collections of points and lines; the points were dropped with `ST_CollectionExtract(..., 2)` so only the line parts remain. No feature became empty ({facts['repaired_to_empty']}). {facts['has_z']} feature carried a Z coordinate that was all zero; Z is dropped.
 - Rows dropped for missing or invalid coordinates: **{facts['dropped_bad_coords']}** (none; the {m['no_geom']:,} null-geometry rows are kept).
-- Routes are not surveyed centrelines. GEM traces maps in QGIS where it can find them and otherwise draws a straight line or a curve with a few midpoints. Read `route_accuracy`: {acc_txt}. Definitions from GEM: `low` is a basic point A to point B connection, `medium` is not straight but not traced, `high` was traced in GIS or taken from a reliable shapefile, `very high (within meters)` is the best class, `no route` means there is no route (unavailable, or a capacity or directionality expansion).
+- Routes are not surveyed centrelines. GEM traces maps in QGIS where it can find them and otherwise draws a straight line or a curve with a few midpoints. Read `route_accuracy`: {acc_txt}. Definitions from GEM: `very low (straight line/schematic)` is a basic point A to point B connection with no real alignment, `low` follows the general path of the real alignment but is only coarsely or partially traced, `medium` is not straight but not traced, `high` was traced in GIS or taken from a reliable shapefile, `very high (within meters)` is the best class, `no route` means there is no route (unavailable, or a capacity or directionality expansion). GEM caps unbuilt pipelines (proposed, shelved, cancelled or under construction) at `medium`; `high` and `very high` are reserved for routes that are built or traceable from satellite imagery.
 
 ## Quirks
 
-- **Status vocabulary** (lower case): {fmt_counts(m['status'])}. GEM's definitions: Proposed (announced), Construction (site work begun), Shelved (two years without development, or announced shelved), Cancelled (four years without development, or announced), Operating, Idle (once operating, unused, not formally mothballed), Mothballed (formally offline, not decommissioned), Retired (decommissioned). `mixed status` is not in GEM's list; it appears on one row.
+- **Status vocabulary** (lower case): {fmt_counts(m['status'])}. GEM's definitions: Proposed (announced), Construction (site work begun), Shelved (two years without development, or announced shelved), Cancelled (four years without development, or announced), Operating, Idled (once operating, unused, not formally mothballed), Mothballed (formally offline, not decommissioned), Retired (decommissioned).{extra_status_txt}
 - **Mixed capacity units.** `capacity` is in the unit named by `capacity_units` ({unit_txt}). Compare `capacity_bcm_y`, GEM's conversion to billion cubic metres per year; it is NULL for {m['cap_null']:,} rows (GEM wrote `--`). The largest value is {cap[1]} ({cap[0]}) at {cap[2]:,.0f} bcm/y; check its reported `capacity` and `capacity_units` against GEM's wiki page before using it, because it is far above every other row (the median is {m['cap_q'][0]:.1f} bcm/y and the 90th percentile {m['cap_q'][1]:.1f}).
 - **Text in numeric columns.** GEM's `--` becomes NULL in `capacity_bcm_y`, `capacity_boed`, `length_*_km` and `cost_usd`. Values that were neither numbers nor `--` are kept as text in companion columns: {comp_txt}.
 - **Diameter** is text (several values, ranges, `a/b`). `diameter_units` is `in` or `mm`, or blank. `diameter_max_mm` is a **derived** number, available for {m['dia_n']:,} rows; {m['dia_text_n']:,} rows have a diameter but no usable unit.
@@ -834,10 +851,13 @@ Result: zoom {tiles['zmin']} to {tiles['zmax']}, {tiles['size'] / 1e6:.1f} MB. T
 # 8. Main
 # ---------------------------------------------------------------------------
 def readme_body(facts, m, page) -> str:
+    th = theme(ID)
     n, g = m["rows"], m["with_geom"]
     dev = m["status"].get("proposed", 0) + m["status"].get("construction", 0)
     op = m["status"].get("operating", 0)
-    return f"""Gas transmission pipelines from Global Energy Monitor's Global Gas Infrastructure Tracker, for anyone who wants to map where gas pipelines run, which are operating, being built or only proposed, and who owns them. A row is one pipeline project or segment: {n:,} rows, of which {op:,} are operating and {dev:,} are proposed or under construction. {g:,} rows have a drawn route as a line; {m['no_geom']:,} are tracked without one and keep a NULL geometry, so they appear in the table but not on the map. Columns give status, capacity in the reported unit and in bcm/y, length, diameter, owners, parent companies and GEM's route accuracy. `project_id` and `parent_entity_ids` join to GEM's ownership data.
+    return f"""Gas transmission pipelines from Global Energy Monitor's Global Gas Infrastructure Tracker, for anyone who wants to map where gas pipelines run, which are operating, being built or only proposed, and who owns them. A row is one pipeline project or segment: {n:,} rows, of which {op:,} are operating and {dev:,} are proposed or under construction. {g:,} rows have a drawn route as a line; {m['no_geom']:,} are tracked without one and keep a NULL geometry, so they appear in the table but not on the map. Columns give status, capacity in the reported unit and in bcm/y, length, diameter, owners, parent companies and GEM's route accuracy. `project_id`, `owner_entity_ids` and `parent_entity_ids` join to GEM's ownership data.
+
+GEM runs pipelines, LNG terminals and LNG carriers as one research effort, the [Global Gas Infrastructure Tracker]({T['tracker_page']}) (GGIT): a shared lede describes it as gathering asset-level data on gas transmission pipeline projects and liquefied natural gas import and export terminals, with LNG carriers tracked as a distinct sub-tracker. This catalog mirrors GGIT as three separate collections, because each has its own geometry and its own row unit: a pipeline route is a line, a terminal is a point, and a carrier is a vessel, not a place. This collection holds only the pipelines; see [LNG terminals](../lng-terminals/README.md) and [LNG carriers](../lng-carriers/README.md) for the rest of GGIT. GEM does not publish a capacity or length cutoff for which pipeline projects it includes; it follows transmission pipelines from proposal through retirement wherever it can document one.
 
 **Caveats.**
 
@@ -845,7 +865,25 @@ def readme_body(facts, m, page) -> str:
 - Route quality varies: {m['accuracy_geom'].get('low', 0):,} of the drawn routes are rated `low`, meaning a straight or lightly curved connection between endpoints, not the real alignment. See `route_accuracy`.
 - Capacity is given in mixed units; use `capacity_bcm_y`, which is empty for {m['cap_null']:,} rows.
 - Line layers have no automatic legend in the data browser; each style's colour key is written in the table below.
-- Read the [agent guide](AGENTS.md) for join keys, quirks and tested DuckDB queries."""
+- Read the [agent guide](AGENTS.md) for join keys, quirks and tested DuckDB queries.
+
+Related collections in this catalog: [LNG terminals](../lng-terminals/README.md) and [LNG carriers](../lng-carriers/README.md)
+(the rest of GGIT), [oil and NGL pipelines](../oil-ngl-pipelines/README.md) (the other midstream route collection),
+[oil and gas extraction](../oil-gas-extraction/README.md) (the fields this gas comes from) and
+[oil and gas plants](../oil-gas-plants/README.md) (the plants that burn it), and the
+[energy ownership](../../finance-and-corporates/energy-ownership/README.md) and
+[gas finance](../../finance-and-corporates/gas-finance/README.md) collections that `owner_entity_ids` and
+`parent_entity_ids` join to.
+
+## More from GEM
+
+- [Global Gas Infrastructure Tracker]({T['tracker_page']}) — GEM's tracker page, with the interactive map,
+  dashboard, methodology and release notes.
+- [{th['title']}]({th['gem_page']}) — GEM's theme page for oil and gas.
+- [GEM.Wiki](https://www.gem.wiki/) — background and sourcing for individual pipelines and companies.
+- Related GEM trackers: [Global Oil and Gas Plant Tracker]({tracker('oil-gas-plants')['tracker_page']}),
+  [Global Oil and Gas Extraction Tracker]({tracker('oil-gas-extraction')['tracker_page']}),
+  [Global Oil Infrastructure Tracker]({tracker('oil-ngl-pipelines')['tracker_page']})."""
 
 
 def main() -> int:

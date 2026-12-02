@@ -17,6 +17,7 @@ TESTS = [
     "test_publish.py",
     "test_upload_data.py",
     "test_stac_valid.py",
+    "test_boundary.py",  # asset checksums, publish boundary, reachability
     "test_conformance.py",
     "test_styles.py",      # legend classes vs data; values skip without staged data
     "test_queries.py",     # documented SQL; skips under CI_LIGHT unless GEM_QUERY_REMOTE=1

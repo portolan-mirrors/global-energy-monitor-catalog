@@ -1,0 +1,91 @@
+{
+  "version": 8,
+  "name": "Fuel type: oil, gas or both",
+  "metadata": {
+    "description": "Whether a field produces oil, gas, a mix of oil and gas, or gas with condensate."
+  },
+  "sources": {
+    "fields": {
+      "type": "vector",
+      "url": "pmtiles://../oil-gas-extraction.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "fields-fuel",
+      "type": "circle",
+      "source": "fields",
+      "source-layer": "oil-gas-extraction",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "fuel_type"
+          ],
+          "oil and gas",
+          "#9e7a4e",
+          "oil",
+          "#7a3b0b",
+          "gas",
+          "#c2a35e",
+          "gas and condensate",
+          "#dba97f",
+          "#d8cbb0"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.96,
+          3,
+          1.6,
+          6,
+          3.0,
+          10,
+          6.0
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "fuel_type"
+          ],
+          "oil and gas",
+          "rgba(20,20,20,0.6)",
+          "oil",
+          "rgba(255,255,255,0.85)",
+          "gas",
+          "rgba(20,20,20,0.6)",
+          "gas and condensate",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

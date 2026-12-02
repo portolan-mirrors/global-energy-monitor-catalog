@@ -1,0 +1,172 @@
+{
+  "version": 8,
+  "name": "Oil and gas plants by turbine or engine technology",
+  "metadata": {
+    "portolan:collection": "oil-gas-plants"
+  },
+  "sources": {
+    "oil-gas-plants": {
+      "type": "vector",
+      "url": "pmtiles://../oil-gas-plants.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "units",
+      "type": "circle",
+      "source": "oil-gas-plants",
+      "source-layer": "oil-gas-plants",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "turbine_engine_technology"
+          ],
+          "combined cycle",
+          "#8a5a00",
+          "gas turbine",
+          "#b8860b",
+          "steam turbine",
+          "#dcb96a",
+          "internal combustion",
+          "#6e4a1f",
+          "unknown",
+          "#c9c2b6",
+          "ICCC",
+          "#e8c478",
+          "ISCC",
+          "#9c7a38",
+          "AFC",
+          "#4a2e00",
+          "#e8ddc2"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            20,
+            1.0,
+            400,
+            1.6,
+            2000,
+            2.6
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            20,
+            2.0,
+            400,
+            3.2,
+            2000,
+            5.5
+          ],
+          10,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            20,
+            3.5,
+            400,
+            6,
+            2000,
+            10
+          ]
+        ],
+        "circle-opacity": 0.82,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "turbine_engine_technology"
+          ],
+          "combined cycle",
+          "rgba(255,255,255,0.85)",
+          "gas turbine",
+          "rgba(20,20,20,0.6)",
+          "steam turbine",
+          "rgba(20,20,20,0.6)",
+          "internal combustion",
+          "rgba(255,255,255,0.85)",
+          "unknown",
+          "rgba(20,20,20,0.6)",
+          "ICCC",
+          "rgba(20,20,20,0.6)",
+          "ISCC",
+          "rgba(20,20,20,0.6)",
+          "AFC",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          0
+        ]
+      }
+    }
+  ]
+}

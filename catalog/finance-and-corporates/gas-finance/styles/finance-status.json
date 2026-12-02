@@ -1,0 +1,95 @@
+{
+  "version": 8,
+  "name": "Finance status",
+  "metadata": {
+    "description": "Whether financing for this row is closed, in progress, reached FID, or not available."
+  },
+  "sources": {
+    "gas-finance": {
+      "type": "vector",
+      "url": "pmtiles://../gas-finance.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "gas-finance-finance-status",
+      "type": "circle",
+      "source": "gas-finance",
+      "source-layer": "gas-finance",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "finance_status_norm"
+          ],
+          "not available",
+          "#e8f6f3",
+          "financing",
+          "#c7eae5",
+          "closed",
+          "#9fd9cf",
+          "fid",
+          "#80cdc1",
+          "financed",
+          "#5fb8a8",
+          "#9fa3a8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.2,
+          3,
+          2.0,
+          6,
+          3.4,
+          10,
+          6.0
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "finance_status_norm"
+          ],
+          "not available",
+          "rgba(20,20,20,0.6)",
+          "financing",
+          "rgba(20,20,20,0.6)",
+          "closed",
+          "rgba(20,20,20,0.6)",
+          "fid",
+          "rgba(20,20,20,0.6)",
+          "financed",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

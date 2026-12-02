@@ -1,0 +1,168 @@
+{
+  "version": 8,
+  "name": "Wind phases by commissioning era",
+  "metadata": {
+    "portolan:collection": "wind"
+  },
+  "sources": {
+    "wind": {
+      "type": "vector",
+      "url": "pmtiles://../wind.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "phases",
+      "type": "circle",
+      "source": "wind",
+      "source-layer": "wind",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "start_era"
+          ],
+          "before 1990",
+          "#042f2e",
+          "1990-1999",
+          "#0f766e",
+          "2000-2009",
+          "#14b8a6",
+          "2010-2019",
+          "#5eead4",
+          "2020-2026",
+          "#a7f3d0",
+          "2027 or later",
+          "#d9f99d",
+          "no start year",
+          "#cbd5e1",
+          "#e6ece8"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            1.0,
+            50,
+            1.6,
+            1000,
+            2.6
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            2.0,
+            50,
+            3.2,
+            1000,
+            5.5
+          ],
+          10,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            0,
+            3.5,
+            50,
+            6,
+            1000,
+            10
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "start_era"
+          ],
+          "before 1990",
+          "rgba(255,255,255,0.85)",
+          "1990-1999",
+          "rgba(255,255,255,0.85)",
+          "2000-2009",
+          "rgba(20,20,20,0.6)",
+          "2010-2019",
+          "rgba(20,20,20,0.6)",
+          "2020-2026",
+          "rgba(20,20,20,0.6)",
+          "2027 or later",
+          "rgba(20,20,20,0.6)",
+          "no start year",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          0
+        ]
+      }
+    }
+  ]
+}

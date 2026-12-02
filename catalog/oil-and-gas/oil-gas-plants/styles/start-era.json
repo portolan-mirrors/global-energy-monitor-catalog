@@ -1,0 +1,168 @@
+{
+  "version": 8,
+  "name": "Oil and gas plants by commissioning era",
+  "metadata": {
+    "portolan:collection": "oil-gas-plants"
+  },
+  "sources": {
+    "oil-gas-plants": {
+      "type": "vector",
+      "url": "pmtiles://../oil-gas-plants.pmtiles",
+      "attribution": "© Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "units",
+      "type": "circle",
+      "source": "oil-gas-plants",
+      "source-layer": "oil-gas-plants",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "start_era"
+          ],
+          "before 1980",
+          "#2e1d00",
+          "1980-1999",
+          "#4a2e00",
+          "2000-2009",
+          "#7a4e00",
+          "2010-2019",
+          "#b8860b",
+          "2020-2026",
+          "#dcb96a",
+          "2027 or later",
+          "#f6e7c1",
+          "no start year",
+          "#d9d2c0",
+          "#e8ddc2"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            20,
+            1.0,
+            400,
+            1.6,
+            2000,
+            2.6
+          ],
+          5,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            20,
+            2.0,
+            400,
+            3.2,
+            2000,
+            5.5
+          ],
+          10,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "capacity_mw"
+              ],
+              2
+            ],
+            20,
+            3.5,
+            400,
+            6,
+            2000,
+            10
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "start_era"
+          ],
+          "before 1980",
+          "rgba(255,255,255,0.85)",
+          "1980-1999",
+          "rgba(255,255,255,0.85)",
+          "2000-2009",
+          "rgba(255,255,255,0.85)",
+          "2010-2019",
+          "rgba(20,20,20,0.6)",
+          "2020-2026",
+          "rgba(20,20,20,0.6)",
+          "2027 or later",
+          "rgba(20,20,20,0.6)",
+          "no start year",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          0.6,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "capacity_mw"
+          ],
+          0
+        ]
+      }
+    }
+  ]
+}

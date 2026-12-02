@@ -1,0 +1,415 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "heavy-industry/iron-ore-mines",
+  "title": "Iron ore mines: Global Iron Ore Mines Tracker, September 2026",
+  "description": "980 iron ore mines from the [Global Iron Ore Mines Tracker](https://globalenergymonitor.org/projects/global-iron-ore-mines-tracker/) of [Global Energy Monitor](https://globalenergymonitor.org/), September 2026 release, in 77 countries and areas. Each row is one mine with GEM's operating status (operating 701, proposed 174, mothballed 70, retired 22, unknown 6, shelved 6, cancelled 1), design capacity, recent annual production, reserves, resources, owners and parents with their GEM entity IDs, at a point parsed from GEM's own coordinates. This database includes iron ore mines of all size that are operating, proposed, shelved, retired or mothballed mines since 2023. Iron ore mines feed the blast furnaces and direct-reduction furnaces tracked in the Global Iron and Steel Tracker; unlike that tracker's 0.5 mtpa capacity floor, GEM states no minimum size here. Open it in the [data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/heavy-industry/iron-ore-mines/collection.json); read [AGENTS.md](AGENTS.md) before querying, especially the notes on parsed coordinates and the mixed-number-and-text capacity columns. Licensed CC BY 4.0; cite Global Energy Monitor.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "iron ore",
+    "iron ore mine",
+    "mining",
+    "mineral extraction",
+    "steel",
+    "iron and steel",
+    "energy infrastructure",
+    "Global Energy Monitor",
+    "Global Iron Ore Mines Tracker"
+  ],
+  "providers": [
+    {
+      "name": "Global Energy Monitor",
+      "description": "Non-profit research organization that builds the Global Energy Monitor trackers, asset-level databases of energy infrastructure researched from government, company and media sources and checked by regional researchers. Producer and licensor of all data here.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://globalenergymonitor.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes the GEM tracker releases as cloud-native GeoParquet and PMTiles with documentation and map styles. Converts formats, builds point geometry from GEM's own coordinates and renames columns to snake_case; adds no records and changes no values.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-energy-monitor-catalog"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -116.3047,
+          -41.740193,
+          174.735585,
+          71.336994
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-09-01T00:00:00Z",
+          "2026-09-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T14:47:12Z",
+  "gem:release": "September 2026",
+  "gem:source_file": "Global Iron Ore Mines Tracker - September 2026 - Standard Copy (V1).xlsx",
+  "table:primary_geometry": "geometry",
+  "table:row_count": 980,
+  "table:columns": [
+    {
+      "name": "gem_asset_id",
+      "type": "string",
+      "description": "A unique GEM identifier is assigned to each mine. Uses format P10000012XXXX where P stands for \"project\", and XXXX increases with every new project added to the Global Iron Ore mines Tracker. Join key to the Global Energy Ownership Tracker's Asset_Ownership and Iron_Mine_Ownership sheets, under Asset Type \"Iron Ore Mine\". Source column: \"GEM asset ID\"."
+    },
+    {
+      "name": "asset_name_english",
+      "type": "string",
+      "description": "Projects are named using a non-conforming name used by the company or government that supercedes our standards. For all other projects, the project name format is \"Parent Company Location Mine\" (ex. \"XYZ London Mine\" for an iron ore mine located in London and owned by company XYZ). Source column: \"Asset name (English)\"."
+    },
+    {
+      "name": "asset_name_other_language",
+      "type": "string",
+      "description": "Project name in the local language. Includes the language in English (ie \"Stahlwerke (German)\"). Source column: \"Asset name (other language)\"."
+    },
+    {
+      "name": "gem_wiki_page",
+      "type": "string",
+      "description": "Link to GEM wiki page in English. Source column: \"GEM wiki page\"."
+    },
+    {
+      "name": "coordinate_accuracy",
+      "type": "string",
+      "description": "exact = location confirmed via satellite imagery, approximate = location estimated or undefined. Source column: \"Coordinate accuracy\"."
+    },
+    {
+      "name": "municipality",
+      "type": "string",
+      "description": "Municipality (city, village, town). Source column: \"Municipality\"."
+    },
+    {
+      "name": "subnational_unit",
+      "type": "string",
+      "description": "Subnational unit (province, state). Source column: \"Subnational unit\"."
+    },
+    {
+      "name": "country_area",
+      "type": "string",
+      "description": "Country or area. Source column: \"Country/area\"."
+    },
+    {
+      "name": "region",
+      "type": "string",
+      "description": "WEO Region. Source column: \"Region\"."
+    },
+    {
+      "name": "production_2025_ttpa",
+      "type": "float64",
+      "description": "Total production data of the year 2025 (thousands of metric tonnes per annum) of iron ore. GEM also uses the literal text \"unknown\" in this column for mines with no reported figure; both \"unknown\" and a blank cell are normalised to null here. Source column: \"Production 2025 (ttpa)\"."
+    },
+    {
+      "name": "production_2025_ttpa_text",
+      "type": "string",
+      "description": "GEM's original text kept verbatim where production_2025_ttpa is not numeric (always \"unknown\" in this release, 623 row(s)); null everywhere production_2025_ttpa is numeric. Source column: \"Production 2025 (ttpa)\"."
+    },
+    {
+      "name": "production_2024_ttpa",
+      "type": "float64",
+      "description": "Total production data of the year 2024 (thousands of metric tonnes per annum) of iron ore. GEM also uses the literal text \"unknown\" in this column for mines with no reported figure; both \"unknown\" and a blank cell are normalised to null here. Source column: \"Production 2024 (ttpa)\"."
+    },
+    {
+      "name": "production_2024_ttpa_text",
+      "type": "string",
+      "description": "GEM's original text kept verbatim where production_2024_ttpa is not numeric (always \"unknown\" in this release, 441 row(s)); null everywhere production_2024_ttpa is numeric. Source column: \"Production 2024 (ttpa)\"."
+    },
+    {
+      "name": "production_2023_ttpa",
+      "type": "float64",
+      "description": "Total production data of the year 2023 (thousands of metric tonnes per annum) of iron ore. GEM also uses the literal text \"unknown\" in this column for mines with no reported figure; both \"unknown\" and a blank cell are normalised to null here. Source column: \"Production 2023 (ttpa)\"."
+    },
+    {
+      "name": "production_2023_ttpa_text",
+      "type": "string",
+      "description": "GEM's original text kept verbatim where production_2023_ttpa is not numeric (always \"unknown\" in this release, 378 row(s)); null everywhere production_2023_ttpa is numeric. Source column: \"Production 2023 (ttpa)\"."
+    },
+    {
+      "name": "production_2022_ttpa",
+      "type": "float64",
+      "description": "Total production data of the year 2022 (thousands of metric tonnes per annum) of iron ore. GEM also uses the literal text \"unknown\" in this column for mines with no reported figure; both \"unknown\" and a blank cell are normalised to null here. Source column: \"Production 2022 (ttpa)\"."
+    },
+    {
+      "name": "production_2022_ttpa_text",
+      "type": "string",
+      "description": "GEM's original text kept verbatim where production_2022_ttpa is not numeric (always \"unknown\" in this release, 357 row(s)); null everywhere production_2022_ttpa is numeric. Source column: \"Production 2022 (ttpa)\"."
+    },
+    {
+      "name": "design_capacity_ttpa",
+      "type": "float64",
+      "description": "The production capacity of the mining asset that has been declared or permitted by the company in thousands of metric tonnes per annum. Due to the nature of mine exploration and planning, actual production can exceed design capacity when reserves and/or resources prove to be larger than initially identified. GEM also uses the literal text \"unknown\" in this column for mines with no reported figure; both \"unknown\" and a blank cell are normalised to null here. Source column: \"Design capacity (ttpa)\"."
+    },
+    {
+      "name": "design_capacity_ttpa_text",
+      "type": "string",
+      "description": "GEM's original text kept verbatim where design_capacity_ttpa is not numeric (always \"unknown\" in this release, 225 row(s)); null everywhere design_capacity_ttpa is numeric. Source column: \"Design capacity (ttpa)\"."
+    },
+    {
+      "name": "total_reserves_proven_and_probable_thousand_metric_tonnes",
+      "type": "float64",
+      "description": "Total reserves of the iron ore mines asset over its lifetime (thousands of metric tonnes). GEM also uses the literal text \"unknown\" in this column for mines with no reported figure; both \"unknown\" and a blank cell are normalised to null here. Source column: \"Total reserves (proven and probable, thousand metric tonnes)\"."
+    },
+    {
+      "name": "total_reserves_proven_and_probable_thousand_metric_tonnes_text",
+      "type": "string",
+      "description": "GEM's original text kept verbatim where total_reserves_proven_and_probable_thousand_metric_tonnes is not numeric (always \"unknown\" in this release, 445 row(s)); null everywhere total_reserves_proven_and_probable_thousand_metric_tonnes is numeric. Source column: \"Total reserves (proven and probable, thousand metric tonnes)\"."
+    },
+    {
+      "name": "total_resource_inferred_indicated_and_measured_thousand_metric_tonnes",
+      "type": "float64",
+      "description": "Total resources of the iron ore mines indicate the total deposits of the iron ore within each iron ore mine site (thousands of metric tonnes). Inclusive of reserves when known. GEM also uses the literal text \"unknown\" in this column for mines with no reported figure; both \"unknown\" and a blank cell are normalised to null here. Source column: \"Total resource (inferred, indicated and measured, thousand metric tonnes)\"."
+    },
+    {
+      "name": "total_resource_inferred_indicated_and_measured_thousand_metric_tonnes_text",
+      "type": "string",
+      "description": "GEM's original text kept verbatim where total_resource_inferred_indicated_and_measured_thousand_metric_tonnes is not numeric (always \"unknown\" in this release, 385 row(s)); null everywhere total_resource_inferred_indicated_and_measured_thousand_metric_tonnes is numeric. Source column: \"Total resource (inferred, indicated and measured, thousand metric tonnes)\"."
+    },
+    {
+      "name": "operating_status",
+      "type": "string",
+      "description": "Categories are \"proposed\", \"operating\", \"shelved\", \"mothballed\", \"cancelled\", and \"retired\". Source column: \"Operating status\"."
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "description": "Date that iron ore mine began producing in the format \"YYYY-MM-DD\", \"YYYY-MM\" or \"YYYY\" as acceptable formats. Stored as text exactly as GEM gives it: a plain year, a full date, or the literal \"unknown\". Not cast to a date type because the format mixes granularities. Source column: \"Start date\"."
+    },
+    {
+      "name": "stop_date",
+      "type": "string",
+      "description": "Date that iron ore mine stopped producing or plans to stop producing in the format \"YYYY-MM-DD\", \"YYYY-MM\" or \"YYYY\" as acceptable formats. Stored as text exactly as GEM gives it: a plain year, a full date, or the literal \"unknown\". Not cast to a date type because the format mixes granularities. Source column: \"Stop date\"."
+    },
+    {
+      "name": "owner_english",
+      "type": "string",
+      "description": "Immediate owner/operator of iron ore mine. Source column: \"Owner (English)\"."
+    },
+    {
+      "name": "owner_gem_entity_id",
+      "type": "string",
+      "description": "A GEM identifier assigned to each company and owner through the Global Ownership Tracker. Entity IDs are separated by semicolons, with the ownership percentage in square brackets where GEM gives one. Join key to the Global Energy Ownership Tracker's Entity ID. Source column: \"Owner GEM Entity ID\"."
+    },
+    {
+      "name": "owner_other_language",
+      "type": "string",
+      "description": "Immediate owner/operator of iron ore mine in local language. Source column: \"Owner (other language)\"."
+    },
+    {
+      "name": "parent_english",
+      "type": "string",
+      "description": "Ends of parent branches for the mine owner from GEM's Global Energy Ownership Tracker data. Source column: \"Parent (English)\"."
+    },
+    {
+      "name": "parent_gem_entity_id",
+      "type": "string",
+      "description": "A GEM identifier assigned to each company and parent through the Global Ownership Tracker. Entity IDs are separated by semicolons, with the ownership percentage in square brackets where GEM gives one. Join key to the Global Energy Ownership Tracker's Entity ID. Source column: \"Parent GEM entity ID\"."
+    },
+    {
+      "name": "latitude",
+      "type": "float64",
+      "description": "Derived. Decimal degrees latitude, parsed from GEM's single \"lat, lon\" Coordinates text column. Source column: \"Coordinates\" (not kept in this file)."
+    },
+    {
+      "name": "longitude",
+      "type": "float64",
+      "description": "Derived. Decimal degrees longitude, parsed from GEM's single \"lat, lon\" Coordinates text column. Source column: \"Coordinates\" (not kept in this file)."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point geometry (WKB, OGC:CRS84, longitude/latitude order) built from the derived latitude and longitude columns. Source column: \"Coordinates\"."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax) of geometry; for a point it repeats the coordinates. Use it to filter by bounding box."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./iron-ore-mines.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Iron ore mines, GeoParquet (September 2026)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 142719,
+      "file:checksum": "1220960d2dce50c354b756802d216e9d7b00d71ef989b08d8f776fc8813592c24bd3",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 980,
+      "description": "GeoParquet 1.1, one point per iron ore mine with every GEM column, snake_case names, a bbox covering column, zstd compression, Hilbert order."
+    },
+    "pmtiles": {
+      "href": "./iron-ore-mines.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Iron ore mines, PMTiles (September 2026)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 756323,
+      "file:checksum": "122065a28c930e12ee71b0cab3b462cd36db470eb6dc044e4d738c53db66c51dc56a",
+      "pmtiles:layers": [
+        "iron-ore-mines"
+      ],
+      "description": "Vector tiles of the same points, layer 'iron-ore-mines', with only the attributes the styles and popups need; the GeoParquet holds all columns."
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Operating status",
+      "description": "Colour is GEM's operating status for each mine: operating, proposed, mothballed, shelved, retired, cancelled, or unknown where GEM could not determine one.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2491,
+      "file:checksum": "122094fc9deb8becec9743a12deedbe2291ec071445071252b65a06d5eef4e631ea3"
+    },
+    "style-region": {
+      "href": "./styles/region.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Region",
+      "description": "Colour is GEM's WEO region for each mine: Africa, Asia Pacific, Central & South America, Eurasia, Europe, Middle East, or North America.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2089,
+      "file:checksum": "1220907928ed84cc7109f8d646162ac15f681c7b9f16f28dc0e5ac802f50231df4db"
+    },
+    "style-capacity": {
+      "href": "./styles/capacity.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Design capacity (thousand tonnes per year)",
+      "description": "Darker, larger dots are mines with a bigger design capacity in ttpa; grey dots have no numeric design capacity (null or GEM's literal \"unknown\").",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2530,
+      "file:checksum": "1220358847998f3e42c3e95d4b6594e77f067b1734166254ed077a35ac66f6e6dc0b"
+    },
+    "style-accuracy": {
+      "href": "./styles/accuracy.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Coordinate accuracy",
+      "description": "Dark dots are mines GEM located exactly from satellite imagery; pale dots are approximate, estimated or undefined locations.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1587,
+      "file:checksum": "1220ca82ec43dc66d01e728feb05866c41977d22b1195f52a89426b1757fc5ed09fc"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 107832,
+      "file:checksum": "12206a711c5d102819fe3d27a09b777e2c5f2f334e3267458d0a752e9b239efada7b",
+      "description": "World map of the default style: iron ore mines coloured by operating status."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Heavy industry trackers"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/heavy-industry/iron-ore-mines/collection.json",
+      "type": "application/json",
+      "title": "Iron ore mines: Global Iron Ore Mines Tracker, September 2026"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/iron-ore-mines.png",
+      "type": "image/png",
+      "title": "Iron ore mines: Global Iron Ore Mines Tracker, September 2026 icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://globalenergymonitor.org/projects/global-iron-ore-mines-tracker/",
+      "type": "text/html",
+      "title": "Global Iron Ore Mines Tracker, Global Energy Monitor (source page and download form)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./iron-ore-mines.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Iron ore mines, PMTiles (September 2026)",
+      "pmtiles:layers": [
+        "iron-ore-mines"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/heavy-industry/iron-ore-mines/collection.json",
+      "type": "text/html",
+      "title": "Iron ore mines: Global Iron Ore Mines Tracker, September 2026 in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ]
+}

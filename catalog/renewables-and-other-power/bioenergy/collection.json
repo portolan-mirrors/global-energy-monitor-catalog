@@ -1,0 +1,464 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "renewables-and-other-power/bioenergy",
+  "title": "Bioenergy power units: Global Bioenergy Power Tracker, September 2026",
+  "description": "4,815 bioenergy power units from the [Global Bioenergy Power Tracker](https://globalenergymonitor.org/projects/global-bioenergy-power-tracker/) of [Global Energy Monitor](https://globalenergymonitor.org/), September 2026 release, in 121 countries and areas, at 3,755 project locations. Each row is one unit with GEM's status (operating 4,111, pre-construction 155, construction 137, cancelled - inferred 4 y 97, announced 91, shelved - inferred 2 y 74, retired 60, mothballed 41, cancelled 30, shelved 19), capacity in MW, fuel (and a derived fuel_group collapsing GEM's 196 raw fuel strings into 8 readable classes), owners and parents with their GEM entity IDs, start year and state-ownership classification, at GEM's own coordinates. GEM's own About sheet states its inclusion rule for this release: \"The Global Bioenergy Power Tracker tracks utility-scale bioenergy power station units with capacities of 10 megawatts (MW) or more globally. The tracker includes every bioenergy unit at the 20 MW capacity threshold for operating, announced, pre-construction and in-construction power station units. In some cases, units may combust multiple fuel sources in addition to bioenergy. Some units below the 10 MW global threshold are provided when readily available.\" GEM also publishes these same units, alongside every other generating technology, in its Global Integrated Power Tracker. Read [AGENTS.md](AGENTS.md) before querying, especially the fuel grouping and status notes. Licensed CC BY 4.0; cite Global Energy Monitor.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "bioenergy",
+    "biomass",
+    "biogas",
+    "black liquor",
+    "woody biomass",
+    "agricultural residue",
+    "waste-to-energy",
+    "renewable energy",
+    "energy infrastructure",
+    "Global Energy Monitor",
+    "Global Bioenergy Power Tracker",
+    "GBPT"
+  ],
+  "providers": [
+    {
+      "name": "Global Energy Monitor",
+      "description": "Non-profit research organization that builds the Global Energy Monitor trackers, asset-level databases of energy infrastructure researched from government, company and media sources and checked by regional researchers. Producer and licensor of all data here.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://globalenergymonitor.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes the GEM tracker releases as cloud-native GeoParquet and PMTiles with documentation and map styles. Converts formats, builds point geometry from GEM's own coordinates and renames columns to snake_case; adds no records and changes no values.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-energy-monitor-catalog"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -158.1053,
+          -46.119982,
+          179.387847,
+          66.494573
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-09-01T00:00:00Z",
+          "2026-09-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T14:44:46Z",
+  "gem:release": "September 2026",
+  "gem:source_file": "Global Bioenergy Power Tracker (GBPT) - v4.xlsx",
+  "table:primary_geometry": "geometry",
+  "table:row_count": 4815,
+  "table:columns": [
+    {
+      "name": "date_last_researched",
+      "type": "timestamp_ns",
+      "description": "Date that the unit was last researched. Source column: \"Date last researched\"."
+    },
+    {
+      "name": "country_area",
+      "type": "string",
+      "description": "Country in which the project is located (Unabbreviated). Source column: \"Country/Area\"."
+    },
+    {
+      "name": "project_name",
+      "type": "string",
+      "description": "Commonly used name. Source column: \"Project Name\"."
+    },
+    {
+      "name": "unit_name",
+      "type": "string",
+      "description": "Common name of the project unit. Numerals are used if none were provided, beginning with 1. Source column: \"Unit Name\"."
+    },
+    {
+      "name": "project_name_in_local_language_script",
+      "type": "string",
+      "description": "Commonly used name in the locally used script. Source column: \"Project Name in Local Language / Script\"."
+    },
+    {
+      "name": "other_name_s",
+      "type": "string",
+      "description": "Alternative power station names, including the name in local script. Source column: \"Other Name(s)\"."
+    },
+    {
+      "name": "capacity_mw",
+      "type": "float64",
+      "description": "Gross capacity, or best available data, of the project in megawatts rounded to whole number. The summed nameplate capacity of all operating units regardless of unit capacity. Source column: \"Capacity (MW)\"."
+    },
+    {
+      "name": "fuel",
+      "type": "string",
+      "description": "see rows 30-79 above. A comma-separated list of \"category: subtype\" tokens; a unit can cofire bioenergy alongside other fuels, and GEM's About sheet notes this explicitly. 196 distinct raw values in this release, too many for a legend. The derived fuel_group column groups every value into a small set of classes; see its description and AGENTS.md for the exact mapping. Percentage suffixes such as \"[90%]\" give a fuel's share where GEM states one. Source column: \"Fuel\"."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "description": "see rows 18-28 above. Source column: \"Status\"."
+    },
+    {
+      "name": "conversion_replacement",
+      "type": "string",
+      "description": "see rows 81-85 above. Source column: \"Conversion/Replacement?\"."
+    },
+    {
+      "name": "unit_conversion_year",
+      "type": "int32",
+      "description": "Year the unit was or is projected to be converted to bioenergy. Stored as integer (a year); GEM stores whole-number years. Source column: \"Unit conversion year\"."
+    },
+    {
+      "name": "start_year",
+      "type": "int32",
+      "description": "GEM's About sheet does not define this column. Stored as integer (a year); GEM stores whole-number years. Source column: \"Start Year\"."
+    },
+    {
+      "name": "retired_year",
+      "type": "int32",
+      "description": "Year the plant is taken offline. Stored as integer (a year); GEM stores whole-number years. Source column: \"Retired year\"."
+    },
+    {
+      "name": "hydrogen_capable",
+      "type": "string",
+      "description": "If the unit is capable of producing hydrogen. Almost entirely null in this release; the only non-null value seen is the text 'not found'. Source column: \"Hydrogen Capable\"."
+    },
+    {
+      "name": "operator_s",
+      "type": "string",
+      "description": "GEM's About sheet does not define this column. Source column: \"Operator(s)\"."
+    },
+    {
+      "name": "operator_name_s_in_local_language_script",
+      "type": "string",
+      "description": "GEM's About sheet does not define this column. Source column: \"Operator Name(s) in Local Language / Script\"."
+    },
+    {
+      "name": "operator_s_gem_entity_id",
+      "type": "string",
+      "description": "GEM generated ID unique for each operator. Entity IDs are separated by semicolons, with the ownership percentage in square brackets where GEM gives one. Join key to the Global Energy Ownership Tracker 'Entity ID'. Source column: \"Operator(s) GEM Entity ID\"."
+    },
+    {
+      "name": "owner_s",
+      "type": "string",
+      "description": "GEM's About sheet does not define this column. Source column: \"Owner(s)\"."
+    },
+    {
+      "name": "owner_share_imputed",
+      "type": "string",
+      "description": "GEM's About sheet does not define this column. Holds 'Y' where any owner share is imputed rather than reported; null otherwise. Source column: \"Owner Share Imputed\"."
+    },
+    {
+      "name": "owner_name_s_in_local_language_script",
+      "type": "string",
+      "description": "GEM's About sheet does not define this column. Source column: \"Owner Name(s) in Local Language / Script\"."
+    },
+    {
+      "name": "owner_s_gem_entity_id",
+      "type": "string",
+      "description": "GEM generated ID unique for each owner. Entity IDs are separated by semicolons, with the ownership percentage in square brackets where GEM gives one. Join key to the Global Energy Ownership Tracker 'Entity ID'. Source column: \"Owner(s) GEM Entity ID\"."
+    },
+    {
+      "name": "parent_s",
+      "type": "string",
+      "description": "Parent company of the Owner. Source column: \"Parent(s)\"."
+    },
+    {
+      "name": "parent_s_gem_entity_id",
+      "type": "string",
+      "description": "GEM generated ID unique for each parent company. Entity IDs are separated by semicolons, with the ownership percentage in square brackets where GEM gives one. Join key to the Global Energy Ownership Tracker 'Entity ID'. Source column: \"Parent(s) GEM Entity ID\"."
+    },
+    {
+      "name": "parent_share_imputed",
+      "type": "string",
+      "description": "GEM's About sheet does not define this column. Holds 'Y' where any parent share is imputed rather than reported; null otherwise. Source column: \"Parent Share Imputed\"."
+    },
+    {
+      "name": "soe_status",
+      "type": "string",
+      "description": "Classification of the visible ultimate owners. Source column: \"SOE status\"."
+    },
+    {
+      "name": "pct_state_ownership",
+      "type": "float64",
+      "description": "The exactly attributable state share, with the % State Ownership Imputed flag showing when any of it rests on imputed percentages. Can exceed 100 by a fraction of a point (max 100.2 in this release) from rounding of imputed shares. Source column: \"% State Ownership\"."
+    },
+    {
+      "name": "pct_state_ownership_imputed",
+      "type": "string",
+      "description": "GEM's About sheet does not define this column. Holds 'Y' where the state share rests partly on imputed ownership percentages; null otherwise. Source column: \"% State Ownership Imputed\"."
+    },
+    {
+      "name": "location_accuracy",
+      "type": "string",
+      "description": "Location is Approximate based by using nearest city or other information in research, or Location is Exact based on visibility on map or given in research. Source column: \"Location Accuracy\"."
+    },
+    {
+      "name": "city",
+      "type": "string",
+      "description": "City, town, or village where project is located. Source column: \"City\"."
+    },
+    {
+      "name": "local_area_taluk_county",
+      "type": "string",
+      "description": "County/taluk where project is located. Source column: \"Local Area (taluk, county)\"."
+    },
+    {
+      "name": "major_area_prefecture_district",
+      "type": "string",
+      "description": "Prefecture or district where project is located. Source column: \"Major Area (prefecture, district)\"."
+    },
+    {
+      "name": "state_province",
+      "type": "string",
+      "description": "Subnational unit where project is located. Source column: \"State/Province\"."
+    },
+    {
+      "name": "subregion",
+      "type": "string",
+      "description": "Subregion location based on definitions by the United Nations Statistics Division https://unstats.un.org/unsd/methodology/m49/. Source column: \"Subregion\"."
+    },
+    {
+      "name": "region",
+      "type": "string",
+      "description": "Region location based on definitions by the United Nations Statistics Division https://unstats.un.org/unsd/methodology/m49/. Source column: \"Region\"."
+    },
+    {
+      "name": "gem_location_id",
+      "type": "string",
+      "description": "GEM generated ID unique for each project. Join key to the Global Energy Ownership Tracker's asset-level sheets and to other GEM trackers that share a location. Source column: \"GEM location ID\"."
+    },
+    {
+      "name": "gem_phase_id",
+      "type": "string",
+      "description": "GEM generated ID unique for each unit. Unique per row of this collection. Source column: \"GEM phase ID\"."
+    },
+    {
+      "name": "other_ids_location",
+      "type": "string",
+      "description": "Lists of power station IDs from other systems. For example, an ID from the World Resources Institute is reported as \"WRI: WRI1002265\". Source column: \"Other IDs (location)\"."
+    },
+    {
+      "name": "wiki_url",
+      "type": "string",
+      "description": "URL of existing or planned GEM.wiki pages. Source column: \"Wiki URL\"."
+    },
+    {
+      "name": "fuel_group",
+      "type": "string",
+      "description": "Derived. Groups GEM's Fuel column into a small, legible set of classes: municipal and industrial waste, agricultural residue, woody biomass, black liquor, biogas, mixed bioenergy, liquid biofuel, unknown. Built from the bioenergy subtypes a row's Fuel value holds (fossil cofiring tokens are ignored for this grouping); a row whose bioenergy subtypes span more than one class is 'mixed bioenergy'. The exact subtype-to-class mapping is in tools/collections/build_bioenergy.py (FUEL_GROUP) and reproduced in AGENTS.md. Not a GEM column. Source column: \"Fuel\"."
+    },
+    {
+      "name": "start_era",
+      "type": "string",
+      "description": "Derived. start_year grouped into: before 1990, 1990-1999, 2000-2009, 2010-2019, 2020-2026, 2027 or later, and 'no start year' where start_year is null. Mixes realised and planned starts; check status. Source column: \"Start Year\"."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point geometry (WKB, OGC:CRS84, longitude/latitude order) built from GEM's own coordinates. Source columns: \"Longitude\", \"Latitude\" (both dropped from this file)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax) of geometry; for a point it repeats the coordinates. Use it to filter by bounding box."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./bioenergy.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Bioenergy power units, GeoParquet (September 2026)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 545417,
+      "file:checksum": "1220a59c63891ca2714543b8f3ccbc519d03956c70270b170596a9e1a11fc9c42494",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 4815,
+      "description": "GeoParquet 1.1, one point per bioenergy power unit with every GEM column plus the derived fuel_group, snake_case names, a bbox covering column, zstd compression, Hilbert order."
+    },
+    "pmtiles": {
+      "href": "./bioenergy.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bioenergy power units, PMTiles (September 2026)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1419605,
+      "file:checksum": "12204cd744a2e1f2203b169d6bb14791e496ef79645d0d19f33127739871e4d0465e",
+      "pmtiles:layers": [
+        "bioenergy"
+      ],
+      "description": "Vector tiles of the same points, layer 'bioenergy', with only the attributes the styles and popups need; the GeoParquet holds all columns."
+    },
+    "style-fuel-group": {
+      "href": "./styles/fuel-group.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Fuel group",
+      "description": "Colour groups GEM's 196 raw Fuel values into 8 readable classes: municipal and industrial waste, agricultural residue, woody biomass, black liquor, biogas, liquid biofuel, mixed bioenergy (more than one class cofired) and unknown. See AGENTS.md for the exact mapping.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 3403,
+      "file:checksum": "1220a6ec1845d64cb319d4d6b50b50a34b10f1e1111d772b36c9f1fae4bef7c4a05f"
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Development status",
+      "description": "Colour is GEM's status for each unit: operating, construction, pre-construction, announced, shelved, cancelled, retired or mothballed; faded colours mark the inferred shelved and cancelled classes. Size follows capacity in MW.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3973,
+      "file:checksum": "12206a57b66e11a51578bd9baa818f2096d9194ada722ee92385a1d5eae97deec5c5"
+    },
+    "style-capacity": {
+      "href": "./styles/capacity.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Capacity (MW)",
+      "description": "Darker, larger olive-to-dark-green dots are bigger units on GEM's Capacity (MW) scale.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3014,
+      "file:checksum": "1220572cee72323fb90174493f2e84feb26266f500e68ba920b8e924476ba38af005"
+    },
+    "style-start-era": {
+      "href": "./styles/start-era.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Start year",
+      "description": "Dark-to-light colour runs from units that started before 1990 to those planned for 2027 or later; pale grey dots have no start year (cancelled or shelved units rarely carry one).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3228,
+      "file:checksum": "1220bab7e647d90651809e43e6b4fbc23921ed1ac1f26014c5755079923b8ec8feb1"
+    },
+    "style-state-ownership": {
+      "href": "./styles/state-ownership.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "State ownership (SOE status)",
+      "description": "GEM's classification of the visible ultimate owners: Full state ownership, Partial, or Unknown; pale dots are units where GEM states no SOE status.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2797,
+      "file:checksum": "122076269a1ed8dbc25d1a587e16ba47a39677dae8a6dbd2b54f2538ec6267d179d5"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 143540,
+      "file:checksum": "1220d4d29584f4c4a7688123f4e05b95b8aa2347483bea32e6a705de6d24b1b38059",
+      "description": "World map of the default style: bioenergy power units coloured by fuel group."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor trackers"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Renewables and other power trackers"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/bioenergy/collection.json",
+      "type": "application/json",
+      "title": "Bioenergy power units: Global Bioenergy Power Tracker, September 2026"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/bioenergy.png",
+      "type": "image/png",
+      "title": "Bioenergy power units: Global Bioenergy Power Tracker, September 2026 icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://globalenergymonitor.org/projects/global-bioenergy-power-tracker/",
+      "type": "text/html",
+      "title": "Global Bioenergy Power Tracker, Global Energy Monitor (source page and download form)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./bioenergy.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bioenergy power units, PMTiles (September 2026)",
+      "pmtiles:layers": [
+        "bioenergy"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/bioenergy/collection.json",
+      "type": "text/html",
+      "title": "Bioenergy power units: Global Bioenergy Power Tracker, September 2026 in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-energy-monitor-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ]
+}

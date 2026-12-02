@@ -1,0 +1,231 @@
+{
+  "version": 8,
+  "name": "Pipe diameter (millimetres)",
+  "sources": {
+    "pipelines": {
+      "type": "vector",
+      "url": "pmtiles://../oil-ngl-pipelines.pmtiles",
+      "attribution": "\u00a9 Global Energy Monitor, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "pipelines-no-value",
+      "type": "line",
+      "source": "pipelines",
+      "source-layer": "oil-ngl-pipelines",
+      "filter": [
+        "!",
+        [
+          "has",
+          "diameter_max_mm"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#9c8a7b",
+        "line-opacity": 0.55,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          0.3,
+          5,
+          0.7,
+          8,
+          1.2,
+          12,
+          2.2
+        ]
+      }
+    },
+    {
+      "id": "pipelines-casing",
+      "type": "line",
+      "source": "pipelines",
+      "source-layer": "oil-ngl-pipelines",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "get",
+            "diameter_max_mm"
+          ],
+          "#fee0b6",
+          400,
+          "#fdbe85",
+          600,
+          "#f1a340",
+          900,
+          "#d2691e",
+          1200,
+          "#a63603"
+        ],
+        "line-opacity": 0.28,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          0.9,
+          5,
+          1.8,
+          8,
+          3.2,
+          12,
+          5.5
+        ]
+      },
+      "filter": [
+        "has",
+        "diameter_max_mm"
+      ]
+    },
+    {
+      "id": "pipelines",
+      "type": "line",
+      "source": "pipelines",
+      "source-layer": "oil-ngl-pipelines",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "line-sort-key": [
+          "get",
+          "diameter_max_mm"
+        ]
+      },
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "get",
+            "diameter_max_mm"
+          ],
+          "#fee0b6",
+          400,
+          "#fdbe85",
+          600,
+          "#f1a340",
+          900,
+          "#d2691e",
+          1200,
+          "#a63603"
+        ],
+        "line-opacity": 0.92,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "*",
+            0.35,
+            [
+              "step",
+              [
+                "get",
+                "diameter_max_mm"
+              ],
+              0.8,
+              400,
+              1.0,
+              600,
+              1.3,
+              900,
+              1.7,
+              1200,
+              2.1
+            ]
+          ],
+          5,
+          [
+            "*",
+            0.9,
+            [
+              "step",
+              [
+                "get",
+                "diameter_max_mm"
+              ],
+              0.8,
+              400,
+              1.0,
+              600,
+              1.3,
+              900,
+              1.7,
+              1200,
+              2.1
+            ]
+          ],
+          8,
+          [
+            "*",
+            1.7,
+            [
+              "step",
+              [
+                "get",
+                "diameter_max_mm"
+              ],
+              0.8,
+              400,
+              1.0,
+              600,
+              1.3,
+              900,
+              1.7,
+              1200,
+              2.1
+            ]
+          ],
+          12,
+          [
+            "*",
+            3.2,
+            [
+              "step",
+              [
+                "get",
+                "diameter_max_mm"
+              ],
+              0.8,
+              400,
+              1.0,
+              600,
+              1.3,
+              900,
+              1.7,
+              1200,
+              2.1
+            ]
+          ]
+        ]
+      },
+      "filter": [
+        "has",
+        "diameter_max_mm"
+      ]
+    }
+  ]
+}
