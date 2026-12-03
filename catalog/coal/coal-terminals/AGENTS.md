@@ -142,6 +142,7 @@ LIMIT 10;
 
 ```sql
 INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 SELECT coal_terminal_name, status, country_area,
        round(ST_Distance_Sphere(geometry, ST_Point(103.8, 1.3)) / 1000) AS km_from_singapore
 FROM read_parquet('https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/coal/coal-terminals/coal-terminals.parquet')

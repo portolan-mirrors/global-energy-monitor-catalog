@@ -143,7 +143,7 @@ def build_parquet() -> dict:
     OUT.mkdir(parents=True, exist_ok=True)
     TMP.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect()
-    con.execute("INSTALL spatial; LOAD spatial;")
+    con.execute("INSTALL spatial; LOAD spatial; SET geometry_always_xy = true;")
     src = RAW_SHEET.as_posix()
     raw_cols = con.execute(f"DESCRIBE SELECT * FROM '{src}'").fetchall()
     dic = gem_dictionary()
@@ -684,6 +684,7 @@ ORDER BY chp_units DESC;
 
 ```sql
 INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 SELECT plant_name, unit_name, status, country_area,
        round(ST_Distance_Sphere(geometry, ST_Point(-95.4, 29.3)) / 1000) AS km_from_houston
 FROM read_parquet('{url}')

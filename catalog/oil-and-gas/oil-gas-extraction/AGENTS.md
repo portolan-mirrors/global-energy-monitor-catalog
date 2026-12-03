@@ -183,6 +183,7 @@ Great-circle-corrected area in square kilometres, summed across the mapped outli
 
 ```sql
 INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 SELECT fuel_type,
        count(*) AS outlines,
        round(sum(ST_Area_Spheroid(geometry)) / 1e6) AS total_km2
@@ -197,6 +198,7 @@ A `bbox` prefilter first, then exact great-circle distance. The point is Midland
 
 ```sql
 INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 SELECT unit_id, unit_name, status, basin,
        round(ST_Distance_Sphere(geometry, ST_Point(-102.08, 31.99)) / 1000, 1) AS km
 FROM read_parquet('https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-gas-extraction/oil-gas-extraction.parquet')

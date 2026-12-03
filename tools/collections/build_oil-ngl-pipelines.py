@@ -80,7 +80,7 @@ def run(cmd: list, **kw) -> subprocess.CompletedProcess:
 
 def con_spatial() -> duckdb.DuckDBPyConnection:
     con = duckdb.connect()
-    con.execute("INSTALL spatial; LOAD spatial")
+    con.execute("INSTALL spatial; LOAD spatial; SET geometry_always_xy = true;")
     return con
 
 
@@ -516,7 +516,7 @@ def columns_meta(facts: dict) -> list[dict]:
 # ---------------------------------------------------------------------------
 def measure() -> dict:
     con = duckdb.connect()
-    con.execute("INSTALL spatial; LOAD spatial")
+    con.execute("INSTALL spatial; LOAD spatial; SET geometry_always_xy = true;")
     f = q(str(PARQUET))
     m: dict = {}
     m["rows"], m["with_geom"] = con.execute(
@@ -655,6 +655,7 @@ ORDER BY rows DESC;"""),
      "Geodesic length of the drawn route against `length_known_km`. Flip coordinates because DuckDB "
      "spheroid functions expect latitude first.",
      f"""INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 SELECT project_id, pipeline_name, route_accuracy,
        round(ST_Length_Spheroid(ST_FlipCoordinates(geometry)) / 1000, 1) AS km_measured,
        length_known_km

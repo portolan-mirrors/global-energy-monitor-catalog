@@ -9,7 +9,7 @@
   ],
   "id": "heavy-industry/iron-ore-mines",
   "title": "Iron ore mines: Global Iron Ore Mines Tracker, September 2026",
-  "description": "980 iron ore mines from the [Global Iron Ore Mines Tracker](https://globalenergymonitor.org/projects/global-iron-ore-mines-tracker/) of [Global Energy Monitor](https://globalenergymonitor.org/), September 2026 release, in 77 countries and areas. Each row is one mine with GEM's operating status (operating 701, proposed 174, mothballed 70, retired 22, unknown 6, shelved 6, cancelled 1), design capacity, recent annual production, reserves, resources, owners and parents with their GEM entity IDs, at a point parsed from GEM's own coordinates. This database includes iron ore mines of all size that are operating, proposed, shelved, retired or mothballed mines since 2023. Iron ore mines feed the blast furnaces and direct-reduction furnaces tracked in the Global Iron and Steel Tracker; unlike that tracker's 0.5 mtpa capacity floor, GEM states no minimum size here. Open it in the [data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/heavy-industry/iron-ore-mines/collection.json); read [AGENTS.md](AGENTS.md) before querying, especially the notes on parsed coordinates and the mixed-number-and-text capacity columns. Licensed CC BY 4.0; cite Global Energy Monitor.",
+  "description": "980 iron ore mines from the [Global Iron Ore Mines Tracker](https://globalenergymonitor.org/projects/global-iron-ore-mines-tracker/) of [Global Energy Monitor](https://globalenergymonitor.org/), September 2026 release, in 77 countries and areas. Each row is one mine with GEM's operating status (operating 701, proposed 174, mothballed 70, retired 22, shelved 6, unknown 6, cancelled 1), design capacity, recent annual production, reserves, resources, owners and parents with their GEM entity IDs, at a point parsed from GEM's own coordinates. This database includes iron ore mines of all size that are operating, proposed, shelved, retired or mothballed mines since 2023. Iron ore mines feed the blast furnaces and direct-reduction furnaces tracked in the Global Iron and Steel Tracker; unlike that tracker's 0.5 mtpa capacity floor, GEM states no minimum size here. Open it in the [data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/heavy-industry/iron-ore-mines/collection.json); read [AGENTS.md](AGENTS.md) before querying, especially the notes on parsed coordinates and the mixed-number-and-text capacity columns. Licensed CC BY 4.0; cite Global Energy Monitor.",
   "license": "CC-BY-4.0",
   "keywords": [
     "iron ore",
@@ -62,7 +62,7 @@
       ]
     }
   },
-  "updated": "2026-12-02T14:47:12Z",
+  "updated": "2026-12-03T16:24:16Z",
   "gem:release": "September 2026",
   "gem:source_file": "Global Iron Ore Mines Tracker - September 2026 - Standard Copy (V1).xlsx",
   "table:primary_geometry": "geometry",

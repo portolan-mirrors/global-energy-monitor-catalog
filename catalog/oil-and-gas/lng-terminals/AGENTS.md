@@ -122,6 +122,7 @@ LIMIT 15;
 
 ```sql
 INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 SELECT terminalname, unitname, status, country_area,
        round(ST_Distance_Sphere(geometry, ST_Point(4.0, 51.9)) / 1000) AS km_from_rotterdam
 FROM read_parquet('https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/lng-terminals/lng-terminals.parquet')

@@ -159,6 +159,7 @@ ORDER BY chp_units DESC;
 
 ```sql
 INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 SELECT plant_name, unit_name, status, country_area,
        round(ST_Distance_Sphere(geometry, ST_Point(-95.4, 29.3)) / 1000) AS km_from_houston
 FROM read_parquet('https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/oil-gas-plants/oil-gas-plants.parquet')

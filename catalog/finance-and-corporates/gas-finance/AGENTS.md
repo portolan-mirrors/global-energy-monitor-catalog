@@ -63,7 +63,7 @@ Four columns are derived from them, for map styling only, and are not GEM's:
 - `status_norm`, `finance_status_norm`, `fid_status_norm`: `lower(trim(...))` of the matching raw column.
   On the mapped rows, `status_norm` holds: `announced` (253), `construction` (173), `pre-construction` (155), `shelved - inferred 2 y` (70), `proposed` (49), `operating` (45), `shelved` (34), `shelved-inferred` (26), `idled` (1).
 - `finance_type_group`: `finance_type` lower-cased, trimmed, and bucketed. The 7 most
-  common values on the mapped rows (`not available`, `equity`, `loan`, `fixed income`, `syndicated loan`, `standby letter of credit`, `incentivized debentures`) are kept as their own class. Every rarer value, including
+  common values on the mapped rows (`not available`, `equity`, `loan`, `syndicated loan`, `fixed income`, `standby letter of credit`, `incentivized debentures`) are kept as their own class. Every rarer value, including
   a small number of garbled rows where GEM's Finance Type cell holds a URL instead of a finance type, is
   grouped into `other`.
 

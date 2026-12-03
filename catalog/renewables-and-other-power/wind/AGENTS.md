@@ -161,6 +161,7 @@ Great-circle distance query using the spatial extension, over the Texas Panhandl
 
 ```sql
 INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 SELECT project_name, phase_name, status, country_area,
        round(ST_Distance_Sphere(geometry, ST_Point(-101.8, 35.2)) / 1000) AS km_from_point
 FROM read_parquet('https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind/wind.parquet')

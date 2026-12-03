@@ -68,7 +68,7 @@
       ]
     }
   },
-  "updated": "2026-12-02T14:38:24Z",
+  "updated": "2026-12-03T16:24:18Z",
   "gem:release": "September 2026",
   "gem:source_file": "Plant-level data - Global Iron and Steel Tracker - September 2026 (V1).xlsx",
   "table:primary_geometry": "geometry",
@@ -428,8 +428,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 325938,
-      "file:checksum": "122027e752f050ae837f60f4390f21fd0a53d2b72d0872203c024e3494a99d645142",
+      "file:size": 326048,
+      "file:checksum": "122026b6aa6ed898c2f37a9afc9d17bfe9ac1069eaaa05e56983e67eb18df45f5c11",
       "table:primary_geometry": "geometry",
       "table:row_count": 1293,
       "description": "GeoParquet 1.1, one point per iron/steel plant with every GEM Plant_data column plus the derived status, route, capacity and unit-count columns, snake_case names, a bbox covering column, zstd compression, Hilbert order."
@@ -441,8 +441,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 1063533,
-      "file:checksum": "12201029c47e5da36c0cd384cdf95ebe51058979ab21f2c90c116f42c5d985d1d24d",
+      "file:size": 1063546,
+      "file:checksum": "1220d9e4f43863739eeeaaeae8dca869acbd29e0fc3d862a55ff2b10995fa3f010c3",
       "pmtiles:layers": [
         "iron-steel-plants"
       ],
@@ -511,8 +511,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 121986,
-      "file:checksum": "122093f9ec775c510fe5f6572144b7b821c87c4edd2830784eecea91433bb723813f",
+      "file:size": 121987,
+      "file:checksum": "12209a6c1c96e56dba8db6bb48e3dcacb0f7fb231a2774012c3db5c2d358a9ff5046",
       "description": "World map of the default style: iron and steel plants coloured by rolled-up status."
     },
     "units": {

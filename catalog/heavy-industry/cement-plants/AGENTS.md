@@ -140,6 +140,7 @@ LIMIT 10;
 
 ```sql
 INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 SELECT plant_name_english, country_area, operating_status,
        round(ST_Distance_Sphere(geometry, ST_Point(2.35, 48.86)) / 1000) AS km_from_paris
 FROM read_parquet('https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/heavy-industry/cement-plants/cement-plants.parquet')

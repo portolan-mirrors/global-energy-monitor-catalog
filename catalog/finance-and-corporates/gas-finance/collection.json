@@ -63,7 +63,7 @@
       ]
     }
   },
-  "updated": "2026-12-02T14:44:14Z",
+  "updated": "2026-12-03T16:24:00Z",
   "gem:release": "July 2026",
   "gem:source_file": "Gas-Finance-Tracker-Data-July-2026.xlsx",
   "table:primary_geometry": "geometry",
@@ -277,7 +277,7 @@
     {
       "name": "finance_type_group",
       "type": "string",
-      "description": "Derived, for map styling only. `finance_type` lower-cased, trimmed, and bucketed: the 7 most common values on the mapped rows (`not available`, `equity`, `loan`, `fixed income`, `syndicated loan`, `standby letter of credit`, `incentivized debentures`) are kept, every other value (including GEM's free-text outliers) becomes `other`. `finance_type` itself is unchanged. Not a GEM column. Source column: `finance_type`."
+      "description": "Derived, for map styling only. `finance_type` lower-cased, trimmed, and bucketed: the 7 most common values on the mapped rows (`not available`, `equity`, `loan`, `syndicated loan`, `fixed income`, `standby letter of credit`, `incentivized debentures`) are kept, every other value (including GEM's free-text outliers) becomes `other`. `finance_type` itself is unchanged. Not a GEM column. Source column: `finance_type`."
     },
     {
       "name": "bbox",

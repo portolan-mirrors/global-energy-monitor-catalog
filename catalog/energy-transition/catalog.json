@@ -7,7 +7,7 @@
   "id": "energy-transition",
   "title": "Energy transition trackers",
   "description": "GEM's Global Integrated Power Tracker merges its single-fuel power trackers into one release, so that one query can compare coal, gas, oil, nuclear, hydro, wind, solar, geothermal and bioenergy on the same columns. That release is the [power plants](power-plants/README.md) collection, the largest in this catalog. Start here for any question that crosses fuels, such as what is under construction in a country, or how a company's fleet divides by technology. Go to the matching collection under [renewables and other power](../renewables-and-other-power/README.md) or [oil and gas](../oil-and-gas/README.md) when you need a column GEM publishes only for one technology. GEM's own IDs join the two directions.",
-  "updated": "2026-12-02T14:47:29Z",
+  "updated": "2026-12-03T16:26:22Z",
   "links": [
     {
       "rel": "root",

@@ -5,7 +5,7 @@
 Where are the world's iron ore mines, and which are still operating? This collection holds every mine in
 Global Energy Monitor's September 2026 release of the Global Iron Ore Mines Tracker: 980 mines in
 77 countries and areas. Countries with the most mines are India (252), China (210), Australia (99). Status counts:
-operating 701, proposed 174, mothballed 70, retired 22, unknown 6, shelved 6, cancelled 1.
+operating 701, proposed 174, mothballed 70, retired 22, shelved 6, unknown 6, cancelled 1.
 
 GEM's own scope note on its [Global Iron Ore Mines Tracker](https://globalenergymonitor.org/projects/global-iron-ore-mines-tracker/): "This database includes iron ore mines of all size that are operating, proposed, shelved, retired or mothballed mines since 2023." Unlike the Global Iron
 and Steel Tracker, which only tracks plants above a 0.5 mtpa crude iron/steelmaking capacity floor, GEM states

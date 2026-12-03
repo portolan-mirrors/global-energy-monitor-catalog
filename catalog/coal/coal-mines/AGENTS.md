@@ -192,10 +192,11 @@ LIMIT 10;
 
 ### Recipe 5: Mines within 50 km of a point (needs the spatial extension)
 
-A `bbox` prefilter first, then exact great-circle distance. The point is Newcastle, New South Wales. Returned 9 rows when tested.
+A `bbox` prefilter first, then exact great-circle distance. The point is Newcastle, New South Wales. Returned 10 rows when tested.
 
 ```sql
 INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 SELECT gem_mine_id, mine_name, mine_status,
        round(ST_Distance_Sphere(geometry, ST_Point(151.78, -32.93)) / 1000, 1) AS km
 FROM read_parquet('https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/coal/coal-mines/coal-mines.parquet')

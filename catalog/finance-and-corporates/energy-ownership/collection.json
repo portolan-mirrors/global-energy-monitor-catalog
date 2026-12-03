@@ -63,7 +63,7 @@
       ]
     }
   },
-  "updated": "2026-12-02T14:41:54Z",
+  "updated": "2026-12-03T16:23:58Z",
   "gem:release": "November 2026",
   "gem:source_file": "Global-Energy-Ownership-Tracker-November-2026-V1.xlsx",
   "table:primary_geometry": "geometry",
@@ -178,8 +178,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 34542833,
-      "file:checksum": "1220a5e57a08d211d3256750139e991e4f6348580f437523041cdcf42cc0c421761c",
+      "file:size": 34542937,
+      "file:checksum": "12207686bbf9dd547a7ae10f9bc58be52c08315c27b0802097ff0e1cc568321cd9a6",
       "table:primary_geometry": "geometry",
       "table:row_count": 50655,
       "description": "GeoParquet 1.1, one row per mapped asset (50,655 rows, 50,442 distinct assets: 213 rows repeat a coal-mines asset's ownership rollup across that mine's separate project-phase points, so count assets with count(DISTINCT ...), never count(*); see AGENTS.md), 49,873 with geometry. Geometry is borrowed, unchanged, from whichever host collection the asset belongs to (`host_collection` says which); this file mixes Point and MultiLineString geometry. Ownership (owner count, majority owner, state-owned share) is rolled up here from the tracker's edge-level Asset_Ownership sheet, republished in full, unrolled, as asset-ownership.parquet."
@@ -191,8 +191,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 47067228,
-      "file:checksum": "12200d46b8ca34f83eff21879d4dc2145f4487a4570ed1d297ee48f0891209921649",
+      "file:size": 47066142,
+      "file:checksum": "12209276a1bab377673957279c954e74fa4e1e0b677667f4f82501bf3ed25b5da8f7",
       "pmtiles:layers": [
         "energy-ownership"
       ],
@@ -250,8 +250,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 220479,
-      "file:checksum": "12205109b830a129c53f402af01549b21726e3c2b0457d7d179f3f0f394c5ffd2c36",
+      "file:size": 220411,
+      "file:checksum": "1220285fe28c2b5c9559a823862955ff59c579694c2254ca8647572cd4c10d7e054d",
       "description": "Preview image rendered from the default style, \"Asset type\"."
     },
     "asset-ownership": {

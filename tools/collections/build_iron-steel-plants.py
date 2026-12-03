@@ -213,7 +213,7 @@ def build_parquet() -> dict:
     OUT.mkdir(parents=True, exist_ok=True)
     TMP.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect()
-    con.execute("INSTALL spatial; LOAD spatial;")
+    con.execute("INSTALL spatial; LOAD spatial; SET geometry_always_xy = true;")
     src = RAW_PLANT.as_posix()
     raw_cols = con.execute(f"DESCRIBE SELECT * FROM '{src}'").fetchall()
     sections = load_metadata_sections(RAW_METADATA)

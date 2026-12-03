@@ -125,7 +125,7 @@ def build_parquet() -> dict:
     OUT.mkdir(parents=True, exist_ok=True)
     TMP.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect()
-    con.execute("INSTALL spatial; LOAD spatial;")
+    con.execute("INSTALL spatial; LOAD spatial; SET geometry_always_xy = true;")
     src = RAW_SHEET.as_posix()
     raw_cols = con.execute(f"DESCRIBE SELECT * FROM '{src}'").fetchall()
     dic = gem_dictionary()
@@ -584,6 +584,7 @@ LIMIT 15;"""),
     ("Phases within 100 km of a point (needs spatial)",
      "Great-circle distance query using the spatial extension, over the Texas Panhandle wind corridor.",
      """INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 SELECT project_name, phase_name, status, country_area,
        round(ST_Distance_Sphere(geometry, ST_Point(-101.8, 35.2)) / 1000) AS km_from_point
 FROM read_parquet('{url}')

@@ -169,6 +169,7 @@ Great-circle distance query using the spatial extension.
 
 ```sql
 INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 SELECT plant_name_english, country_area, operating_status,
        round(ST_Distance_Sphere(geometry, ST_Point(-95.0, 29.7)) / 1000) AS km_from_houston
 FROM read_parquet('https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/heavy-industry/chemical-plants/chemical-plants.parquet')

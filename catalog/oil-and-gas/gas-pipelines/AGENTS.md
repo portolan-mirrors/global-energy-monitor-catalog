@@ -146,6 +146,7 @@ Geodesic length of the drawn route against `length_estimate_km`. Flip coordinate
 
 ```sql
 INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 SELECT project_id, pipeline_name, route_accuracy,
        round(ST_Length_Spheroid(ST_FlipCoordinates(geometry)) / 1000, 1) AS km_measured,
        length_estimate_km

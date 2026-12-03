@@ -103,7 +103,7 @@ def run(cmd: list, **kw) -> subprocess.CompletedProcess:
 
 def connect() -> duckdb.DuckDBPyConnection:
     con = duckdb.connect()
-    con.execute("INSTALL spatial; LOAD spatial;")
+    con.execute("INSTALL spatial; LOAD spatial; SET geometry_always_xy = true;")
     return con
 
 

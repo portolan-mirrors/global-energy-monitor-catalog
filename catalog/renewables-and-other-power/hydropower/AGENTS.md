@@ -162,11 +162,12 @@ Great-circle distance query using the spatial extension.
 
 ```sql
 INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 SELECT project_name, status, country_area_1,
-       round(ST_Distance_Sphere(geometry, ST_Point(-59.0, -3.1)) / 1000) AS km_from_point
+       round(ST_Distance_Sphere(geometry, ST_Point(85.3, 27.7)) / 1000) AS km_from_point
 FROM read_parquet('https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/hydropower/hydropower.parquet')
-WHERE bbox.xmin BETWEEN -62 AND -56 AND bbox.ymin BETWEEN -6 AND 0
-  AND ST_Distance_Sphere(geometry, ST_Point(-59.0, -3.1)) < 100000
+WHERE bbox.xmin BETWEEN 84 AND 87 AND bbox.ymin BETWEEN 26 AND 29
+  AND ST_Distance_Sphere(geometry, ST_Point(85.3, 27.7)) < 100000
 ORDER BY km_from_point
 LIMIT 10;
 ```

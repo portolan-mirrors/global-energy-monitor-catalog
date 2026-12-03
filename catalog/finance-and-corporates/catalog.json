@@ -7,7 +7,7 @@
   "id": "finance-and-corporates",
   "title": "Finance and corporates trackers",
   "description": "GEM treats the money behind energy infrastructure as a lever in its own right, and publishes trackers that name the owners and the lenders. The [energy ownership](energy-ownership/README.md) collection is the join hub of this whole catalog: it maps an asset to the company that runs it and up the chain to the ultimate parent, and GEM's `E…` entity IDs appear in the owner and parent columns of nearly every other collection here. The [coal finance](coal-finance/README.md) and [gas finance](gas-finance/README.md) collections hold project-level financing deals, with lenders, underwriters, amounts and dates. Read the scope note in each finance collection before you total anything: GEM states the countries and the asset classes each finance tracker covers, and neither one covers the whole world.",
-  "updated": "2026-12-02T14:47:29Z",
+  "updated": "2026-12-03T16:26:22Z",
   "links": [
     {
       "rel": "root",

@@ -8,7 +8,7 @@ Public files: `https://data.source.coop/portolan-mirrors/global-energy-monitor-c
 ## What a row is
 
 One row per **mine**: 980 rows, 77 countries and areas. Geometry is a Point
-in OGC:CRS84 (longitude, latitude). Status counts: operating 701, proposed 174, mothballed 70, retired 22, unknown 6, shelved 6, cancelled 1.
+in OGC:CRS84 (longitude, latitude). Status counts: operating 701, proposed 174, mothballed 70, retired 22, shelved 6, unknown 6, cancelled 1.
 
 ### GEM's status definitions, quoted verbatim
 
@@ -151,6 +151,7 @@ LIMIT 10;
 
 ```sql
 INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 SELECT asset_name_english, operating_status, country_area,
        round(ST_Distance_Sphere(geometry, ST_Point(118.6, -22.6)) / 1000) AS km_from_point
 FROM read_parquet('https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/heavy-industry/iron-ore-mines/iron-ore-mines.parquet')

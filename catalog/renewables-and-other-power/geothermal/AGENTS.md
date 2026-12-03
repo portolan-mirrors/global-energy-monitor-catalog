@@ -42,11 +42,11 @@ Latitude and Longitude. Those two columns are not kept in the file.
 - **Start year is often missing.** 222 of 835 rows have no `start_year`
   (range 1958-2045 where present); GEM does not give a start year for
   cancelled or shelved units. `start_era` buckets it for styling and mixes commissioned and planned starts:
-  no start year 222, 2010-2019 157, 2020-2026 106, before 1990 102, 2027 or later 94, 2000-2009 77, 1990-1999 77.
+  no start year 222, 2010-2019 157, 2020-2026 106, before 1990 102, 2027 or later 94, 1990-1999 77, 2000-2009 77.
 - **Retired year is rare.** Only 22 of 835 rows carry a `retired_year`;
   GEM's definition covers mothballed units too, whenever a unit stops operating.
 - **Three-state flags, not booleans.** `green_hydrogen_producing` holds `yes`, `no`, `not found` or null
-  (not found 59, no 18, yes 7), and `data_center_ppa` holds `yes` or null (18 rows `yes`); neither
+  (no 18, yes 7, not found 59), and `data_center_ppa` holds `yes` or null (18 rows `yes`); neither
   is a true/false column.
 - **Locations are partly approximate.** `location_accuracy` is `exact` or `approximate`
   (280 of 835 rows not exact). Units of the same plant often share one point.
@@ -136,6 +136,7 @@ Great-circle distance query using the spatial extension.
 
 ```sql
 INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 SELECT project_name, unit_name, status, country_area,
        round(ST_Distance_Sphere(geometry, ST_Point(-155.3, 19.4)) / 1000) AS km_from_point
 FROM read_parquet('https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/geothermal/geothermal.parquet')

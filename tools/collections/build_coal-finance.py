@@ -270,7 +270,7 @@ def build_parquet() -> dict:
     OUT.mkdir(parents=True, exist_ok=True)
     TMP.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect()
-    con.execute("INSTALL spatial; LOAD spatial;")
+    con.execute("INSTALL spatial; LOAD spatial; SET geometry_always_xy = true;")
     n_raw, n_fixed = build_fixed_view(con)
 
     # NULL-safe: every branch resolves to TRUE/FALSE, never NULL, so NOT(...) below is well-defined.
@@ -837,6 +837,7 @@ LIMIT 10;
 
 ```sql
 INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 SELECT plant_name, unit_name, status_norm, country_area,
        round(ST_Distance_Sphere(geometry, ST_Point(107.0, 16.0)) / 1000) AS km_from_point
 FROM read_parquet('{url}')

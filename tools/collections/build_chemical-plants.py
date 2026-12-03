@@ -140,7 +140,7 @@ def build_parquet() -> dict:
     OUT.mkdir(parents=True, exist_ok=True)
     TMP.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect()
-    con.execute("INSTALL spatial; LOAD spatial;")
+    con.execute("INSTALL spatial; LOAD spatial; SET geometry_always_xy = true;")
     src = RAW_SHEET.as_posix()
     cc = RAW_CAPACITIES.as_posix()
     raw_cols = con.execute(f"DESCRIBE SELECT * FROM '{src}'").fetchall()
@@ -517,6 +517,7 @@ LIMIT 10;"""),
     ("Plants within 100 km of a point (needs spatial)",
      "Great-circle distance query using the spatial extension.",
      """INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 SELECT plant_name_english, country_area, operating_status,
        round(ST_Distance_Sphere(geometry, ST_Point(-95.0, 29.7)) / 1000) AS km_from_houston
 FROM read_parquet('{url}')

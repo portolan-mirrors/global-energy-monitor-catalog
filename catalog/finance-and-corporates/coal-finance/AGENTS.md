@@ -31,7 +31,7 @@ Geometry is a Point in OGC:CRS84 (longitude, latitude), built from GEM's own Lat
 sheet (joined in by GEM from its Global Coal Plant Tracker). Those two columns are not kept in the file.
 
 **6 of 6,745 rows have NULL `geometry` and NULL `bbox`.** GEM's cell for
-Latitude or Longitude on these rows is text or blank instead of a number: unknown/unknown 3, approximate/(blank) 3.
+Latitude or Longitude on these rows is text or blank instead of a number: approximate/(blank) 3, unknown/unknown 3.
 Plant status of the null-geometry rows: announced 3, pre-construction 3. They are kept, with GEM's original
 cell in `latitude_text` or `longitude_text`, so `table:row_count` matches GEM's own 6,745-row
 sheet; the PMTiles carry only the 6,739 rows that have a point (tylertoo skips a null
@@ -174,6 +174,7 @@ LIMIT 10;
 
 ```sql
 INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 SELECT plant_name, unit_name, status_norm, country_area,
        round(ST_Distance_Sphere(geometry, ST_Point(107.0, 16.0)) / 1000) AS km_from_point
 FROM read_parquet('https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/finance-and-corporates/coal-finance/coal-finance.parquet')

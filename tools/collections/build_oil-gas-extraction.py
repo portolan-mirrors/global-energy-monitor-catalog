@@ -90,7 +90,7 @@ def run(cmd: list, **kw) -> subprocess.CompletedProcess:
 
 def connect() -> duckdb.DuckDBPyConnection:
     con = duckdb.connect()
-    con.execute("INSTALL spatial; LOAD spatial;")
+    con.execute("INSTALL spatial; LOAD spatial; SET geometry_always_xy = true;")
     return con
 
 
@@ -706,6 +706,7 @@ LIMIT 10;""", False),
      "Great-circle-corrected area in square kilometres, summed across the mapped outlines only; "
      "this is not an estimate for every field, see AGENTS.md.",
      """INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 SELECT fuel_type,
        count(*) AS outlines,
        round(sum(ST_Area_Spheroid(geometry)) / 1e6) AS total_km2
@@ -716,6 +717,7 @@ ORDER BY total_km2 DESC;""", False),
      "A `bbox` prefilter first, then exact great-circle distance. The point is Midland, Texas, in "
      "the Permian Basin.",
      """INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 SELECT unit_id, unit_name, status, basin,
        round(ST_Distance_Sphere(geometry, ST_Point(-102.08, 31.99)) / 1000, 1) AS km
 FROM read_parquet('@MAIN@')

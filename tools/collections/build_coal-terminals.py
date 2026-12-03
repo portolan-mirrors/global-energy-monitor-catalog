@@ -131,7 +131,7 @@ def build_parquet() -> dict:
     OUT.mkdir(parents=True, exist_ok=True)
     TMP.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect()
-    con.execute("INSTALL spatial; LOAD spatial;")
+    con.execute("INSTALL spatial; LOAD spatial; SET geometry_always_xy = true;")
     src = RAW_SHEET.as_posix()
     raw_cols = con.execute(f"DESCRIBE SELECT * FROM '{src}'").fetchall()
     log(f"raw sheet: {len(raw_cols)} columns")
@@ -649,6 +649,7 @@ LIMIT 10;
 
 ```sql
 INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 SELECT coal_terminal_name, status, country_area,
        round(ST_Distance_Sphere(geometry, ST_Point(103.8, 1.3)) / 1000) AS km_from_singapore
 FROM read_parquet('{url}')

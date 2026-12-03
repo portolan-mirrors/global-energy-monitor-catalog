@@ -7,7 +7,7 @@
   "id": "heavy-industry",
   "title": "Heavy industry trackers",
   "description": "GEM puts steel, cement and chemicals at about 70 percent of industrial carbon dioxide emissions, and argues that cutting them needs asset-level data on production routes, fuels and new technology. This subcatalog mirrors four GEM trackers: [iron and steel plants](iron-steel-plants/README.md), [cement plants](cement-plants/README.md), [iron ore mines](iron-ore-mines/README.md) and [chemical plants](chemical-plants/README.md). These trackers describe a plant and its separate production units, so several collections here publish both levels and the README says which level a row is. Production route matters more than capacity alone in this theme: a blast furnace and an electric arc furnace of the same size have very different emissions, and GEM records the route per unit.",
-  "updated": "2026-12-02T14:47:29Z",
+  "updated": "2026-12-03T16:26:22Z",
   "links": [
     {
       "rel": "root",

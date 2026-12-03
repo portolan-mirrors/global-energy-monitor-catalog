@@ -32,7 +32,7 @@ By bucket on the points file: `Operating` (10,398), `Unknown` (2,603), `Proposed
 
 **Rows without usable geometry are kept, not dropped.** `methane-emitters.parquet`:
 **813 of 16,453 rows have NULL `geometry` and NULL `bbox`**, because GEM
-gives no usable coordinate: `Oil and Gas Extraction Areas` (750), `Oil and Gas Reserves` (59), `LNG Terminals` (4). `methane-emitters-pipelines.parquet`:
+gives no usable coordinate: `Oil and Gas Reserves` (59), `Oil and Gas Extraction Areas` (750), `LNG Terminals` (4). `methane-emitters-pipelines.parquet`:
 **840 of 3,908 rows have NULL `geometry` and NULL
 `bbox`**, split between 191 rows with a blank `WKTFormat` cell and
 649 rows holding GEM's own `--` "no route" sentinel (kept readable in
@@ -148,9 +148,9 @@ Attribute as "© Global Energy Monitor, CC BY 4.0".
   corresponds closely to GEM's own `RouteAccuracy = "no route"` note on the equivalent Global Gas
   Infrastructure Tracker pipeline sheets, which `gas-pipelines` keeps the same way (712 null-geometry
   rows there). Status of the 840 no-route rows here:
-  `operating` (482), `proposed` (220), `construction` (88), `cancelled` (25), `shelved` (22), `mixed status` (1), `idle` (1), `retired` (1). Geometry types actually present on the
+  `operating` (482), `proposed` (220), `construction` (88), `cancelled` (25), `shelved` (22), `retired` (1), `mixed status` (1), `idle` (1). Geometry types actually present on the
   3,068 rows that do have a route:
-  LINESTRING (2,730), MULTILINESTRING (338).
+  MULTILINESTRING (338), LINESTRING (2,730).
 - `TerminalID`/`ComboID` on LNG terminal rows are GEM's short-code scheme for this tracker's own
   vintage; they do not match the long-form IDs in this catalog's separately published
   `lng-terminals` collection (a different, newer GEM release). Join by name or location if a link is

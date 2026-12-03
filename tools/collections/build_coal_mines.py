@@ -78,7 +78,7 @@ def run(cmd: list, **kw) -> subprocess.CompletedProcess:
 
 def connect() -> duckdb.DuckDBPyConnection:
     con = duckdb.connect()
-    con.execute("INSTALL spatial; LOAD spatial;")
+    con.execute("INSTALL spatial; LOAD spatial; SET geometry_always_xy = true;")
     return con
 
 
@@ -1011,6 +1011,7 @@ LIMIT 10;""", False),
     ("Mines within 50 km of a point (needs the spatial extension)",
      "A `bbox` prefilter first, then exact great-circle distance. The point is Newcastle, New South Wales.",
      """INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 SELECT gem_mine_id, mine_name, mine_status,
        round(ST_Distance_Sphere(geometry, ST_Point(151.78, -32.93)) / 1000, 1) AS km
 FROM read_parquet('@MAIN@')

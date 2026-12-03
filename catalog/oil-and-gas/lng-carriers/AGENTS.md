@@ -129,6 +129,7 @@ LIMIT 10;
 
 ```sql
 INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 SELECT DISTINCT shipbuilder, shipbuilder_yard_country_area,
        round(ST_Distance_Sphere(geometry, ST_Point(129.0, 35.1)) / 1000) AS km_from_busan
 FROM read_parquet('https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/lng-carriers/lng-carriers.parquet')

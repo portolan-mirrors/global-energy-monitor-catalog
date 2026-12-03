@@ -7,7 +7,7 @@
   "id": "coal",
   "title": "Coal trackers",
   "description": "GEM calls coal the world's most carbon-intensive fuel, burned mainly for electricity and steel, with emissions released at every step from the mine face to the furnace. This subcatalog mirrors the GEM trackers that follow that chain. The [coal mines](coal-mines/README.md) collection holds mine-level capacity, owner and status, with GEM's own mapped mine boundaries as a second layer. The [coal terminals](coal-terminals/README.md) collection holds the ports that load and unload the coal. The [methane emitters](methane-emitters/README.md) collection holds GEM's facility-level methane estimates for coal and for other fossil fuels. Mine IDs join the three, and they join on to the finance and ownership collections. GEM's Global Coal Plant Tracker is not mirrored here, because the [power plants](../energy-transition/power-plants/README.md) collection already carries every coal unit from GEM's Integrated Power release.",
-  "updated": "2026-12-02T14:47:29Z",
+  "updated": "2026-12-03T16:26:22Z",
   "links": [
     {
       "rel": "root",

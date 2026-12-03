@@ -7,7 +7,7 @@
   "id": "renewables-and-other-power",
   "title": "Renewables and other power trackers",
   "description": "GEM frames wind and solar as the core of the goal to triple renewable capacity by 2030, with hydropower, geothermal, bioenergy and nuclear alongside them. This subcatalog mirrors one GEM tracker per technology: [solar](solar/README.md), [wind](wind/README.md), [hydropower](hydropower/README.md), [nuclear](nuclear/README.md), [geothermal](geothermal/README.md) and [bioenergy](bioenergy/README.md). GEM sets an inclusion threshold per tracker, and states it on each tracker page; the collection README repeats the threshold GEM states for that release. Every row carries capacity, status, owner, start year and GEM's own IDs. Those IDs join each single-fuel collection to the combined [power plants](../energy-transition/power-plants/README.md) collection, which holds the same assets from GEM's Integrated Power release. Use a single-fuel collection when you want the columns GEM only publishes for that technology, and use power plants when you want every fuel in one table.",
-  "updated": "2026-12-02T14:47:29Z",
+  "updated": "2026-12-03T16:26:22Z",
   "links": [
     {
       "rel": "root",

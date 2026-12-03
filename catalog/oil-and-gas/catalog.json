@@ -7,7 +7,7 @@
   "id": "oil-and-gas",
   "title": "Oil and gas trackers",
   "description": "GEM puts more than half of world energy supply on oil and gas, and treats each new field and pipeline as both a climate risk and a stranded-asset risk. This is the largest subcatalog here, and it follows the fuel end to end. [Oil and gas extraction](oil-gas-extraction/README.md) holds the fields, with GEM's own field outlines as a polygon layer where it publishes them. [Gas pipelines](gas-pipelines/README.md) and [oil and NGL pipelines](oil-ngl-pipelines/README.md) hold the routes as lines, from GEM's own GeoPackage. [LNG terminals](lng-terminals/README.md) holds the import and export terminals, [LNG carriers](lng-carriers/README.md) the ships that run between them, and [oil and gas plants](oil-gas-plants/README.md) the power stations that burn the fuel. GEM publishes the pipelines, the terminals and the carriers as one tracker, the Global Gas Infrastructure Tracker, and splits the oil and NGL pipelines into the Global Oil Infrastructure Tracker. Each is a separate collection here because each has its own geometry and its own row unit.",
-  "updated": "2026-12-02T14:47:29Z",
+  "updated": "2026-12-03T16:26:22Z",
   "links": [
     {
       "rel": "root",
